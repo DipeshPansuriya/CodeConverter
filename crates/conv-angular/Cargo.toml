@@ -10,7 +10,7 @@ license.workspace = true
 conv-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-oxc_parser = "=0.163.0"
+oxc_parser = "=0.164.0"
 oxc_allocator = "=0.163.0"
 oxc_ast = "=0.163.0"
 oxc_span = "=0.163.0"
