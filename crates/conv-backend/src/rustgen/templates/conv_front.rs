@@ -63,7 +63,7 @@ pub(crate) fn report_file(named: Option<String>) -> String {
 
 /// The security review of the front. Until it has said yes, this is `false`
 /// and `CONV_OLD_APP` is ignored.
-const KARAN_REVIEWED_FRONT: bool = false;
+const REVIEWED_FRONT: bool = false;
 
 const SIDE: &str = "x-conv-side";
 const URI_LIMIT: usize = 8 * 1024;
@@ -495,7 +495,7 @@ pub fn front(router: axum::Router, listen: SocketAddr) -> Result<axum::Router, S
     let Some(old) = std::env::var_os("CONV_OLD_APP").filter(|v| !v.is_empty()) else {
         return Ok(router);
     };
-    if !KARAN_REVIEWED_FRONT {
+    if !REVIEWED_FRONT {
         println!(
             "CONV_OLD_APP is ignored: the front to the old app is switched off until its security \
              review. Routes that are not converted answer 501."

@@ -1,4 +1,4 @@
-//! LINQ over a list the body holds (row 2920): `Where`, `Select`,
+//! LINQ over a list the body holds: `Where`, `Select`,
 //! `OfType<string>` and `Distinct`, ended by `ToArray` or `ToList`, written out
 //! as loops. Only the end makes a list: a chain kept without it is run again at
 //! each use in .NET. A lambda may not call, fail or wait, so running one step

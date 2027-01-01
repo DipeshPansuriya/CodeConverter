@@ -1,4 +1,4 @@
-//! What a written type name means where two types share it (row 3039): the C#
+//! What a written type name means where two types share it: the C#
 //! order of namespaces, aliases and `using` lines, over the projects the file's
 //! project references. The repository classes, the mapping reader and the type
 //! lookup all ask here, so that they agree.
@@ -362,7 +362,7 @@ mod tests {
         );
     }
 
-    /// Row 3043 (N1): `namespace Core { using Model; }` means `Core.Model`,
+    /// N1: `namespace Core { using Model; }` means `Core.Model`,
     /// also beside a root `Model`.
     #[test]
     fn a_relative_using_is_not_taken_for_the_root_one() {

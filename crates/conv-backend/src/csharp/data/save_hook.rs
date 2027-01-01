@@ -1,4 +1,4 @@
-//! The one `SaveChangesAsync` override that is converted (row 2920): it calls
+//! The one `SaveChangesAsync` override that is converted: it calls
 //! the base and answers a known unique index with the project's own error.
 //! Anything that differs from this shape by one token is not it.
 

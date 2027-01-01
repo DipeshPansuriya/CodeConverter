@@ -1,6 +1,6 @@
 #!/bin/sh
-# Row 3004: every judge that has a SQL Server side, in one go, from a throwaway copy of HEAD
-# with KARAN_REVIEWED_SAVING on (in the copy only). One SQL Server at a time: each judge starts
+# Every judge that has a SQL Server side, in one go, from a throwaway copy of HEAD
+# with REVIEWED_SAVING on (in the copy only). One SQL Server at a time: each judge starts
 # its own with db.sh and stops it. The image is never pulled here.
 #   ./all.sh            all three: b2q (reads), b2w (saves), b2wo (what EF does in one save)
 #   ./all.sh b2w        only the ones named
@@ -21,9 +21,9 @@ git -C "$root" archive HEAD | tar -x -C "$copy/src"
 # `git archive` gives old times: cargo would take an older build for these files.
 find "$copy/src/crates" -type f -exec touch {} +
 saving=$copy/src/crates/conv-backend/src/csharp/rules/saving.rs
-sed 's/^\(pub(super) const KARAN_REVIEWED_SAVING: bool = \)false;/\1true;/' "$saving" >"$copy/saving.rs"
+sed 's/^\(pub(super) const REVIEWED_SAVING: bool = \)false;/\1true;/' "$saving" >"$copy/saving.rs"
 cp "$copy/saving.rs" "$saving"
-grep -q '^pub(super) const KARAN_REVIEWED_SAVING: bool = true;' "$saving" ||
+grep -q '^pub(super) const REVIEWED_SAVING: bool = true;' "$saving" ||
   { echo "the switch was not found in $saving" >&2; exit 2; }
 
 export CARGO_TARGET_DIR="$copy/target" CARGO_NET_OFFLINE=true

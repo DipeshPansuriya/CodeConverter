@@ -1,6 +1,6 @@
 # Gap coverage (tick off during the build)
 
-Owner: Mahesh. Date: 2026-12-23. Steps are in [PLAN-V2.md](PLAN-V2.md) section 12; picks in [DECISIONS.md](DECISIONS.md).
+Date: 2026-12-23. Steps are in [PLAN-V2.md](PLAN-V2.md) section 12; picks in [DECISIONS.md](DECISIONS.md).
 Status: **Parked** out of scope for now; **Open** not started; **Partly** some of it is in the code; **Verify** a fix was committed, not re-checked by me; **Done** only with evidence.
 "Cannot" rows say what the tool does instead. No row may be removed.
 
@@ -30,7 +30,7 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 | 3c | GUID storage form | V5 | Binary or text per engine and column | old rows found by id | read original rows | Open |
 | 3d | Null versus empty | V5 | Nullable taken from project file and model | same stored value | write then compare rows | Partly |
 | 3e | Collation, case sensitivity, ordering, culture | V5 | Comparisons left to database; in-code culture compare flagged | same search and sort results | non-ASCII set | Partly |
-| 3f | Integer overflow and checked settings from project file | S1 | Project settings passed to rules | checked math where asked | overflow test | Done (row-2770-s1) |
+| 3f | Integer overflow and checked settings from project file | S1 | Project settings passed to rules | checked math where asked | overflow test | Done |
 | 3g | Request and upload size limits | B3 | 30,000,000 and 134,217,728 bytes unless the source sets others | same accept and reject | upload at both edges | Open |
 
 ## 2. What real APIs contain
@@ -165,7 +165,7 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 | P12 | Local guard stays strict | M1 | Unchanged guard | existing tests pass | `llm::` tests | Partly |
 | P13 | Other local servers may forward code (cannot detect) | M2 | Said in setup screen | text shown | snapshot | Open |
 | P14 | Abandoned call keeps model busy; two processes not coordinated; no lock on one output folder | U2 | Lock file, note | second run refused | two-process test | Open |
-| P15 | Hosted routes must not weaken the local guard; hosted needs its own review | M2 | Separate client type, fixed hosts, consent required to construct | local path cannot reach a non-loopback host; Karan passes | guard tests; request log | Open |
+| P15 | Hosted routes must not weaken the local guard; hosted needs its own review | M2 | Separate client type, fixed hosts, consent required to construct | local path cannot reach a non-loopback host; security review passes | guard tests; request log | Open |
 | P16 | Subscription users with no allowed route (Claude, Gemini, ChatGPT) | M5 | Task pack export and import | imported reply passes the same checks | hostile reply import | Open |
 
 ## 8. Current code: rules and limits (`row-step7a-handoff.md`, `CONVERSION_RULES.md`, `API.md`)
@@ -179,7 +179,7 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 | C5 | `try`/`catch`/`finally`, filters | B4 | Result matching | same status paths | exception fixture | Open |
 | C6 | Calls and constructors across files are holes | B1 | Resolved from graph | rule output | fixture | Open |
 | C7 | No `Program.cs` means no routes | R3 | Old `Startup` and other entry styles | routes registered | fixture | Open |
-| C8 | `Param` default, `.csproj` nullable and overflow not passed | S1 | Project settings in plan | W013 only where true | fixtures | Done (row-2770-s1) |
+| C8 | `Param` default, `.csproj` nullable and overflow not passed | S1 | Project settings in plan | W013 only where true | fixtures | Done |
 | C9 | Warnings that cannot be reached: W016 Location, W017 `x!`, W010 casts | B3, B4 | Rules for them | emitted or converted exactly | rule tests | Open |
 | C10 | Strict JSON input (W002), error body (W003), URL case (W004) | B3 | Lenient reader, full error body, case handling | same as original | contract tests | Open |
 | C11 | Shared object copies (W005), map order (W008), static data (W019), static constructor (W021), `Dispose` (W015) | B4 | Order-keeping maps, lazy init, drop | behaviour equal or flagged | unit vectors | Partly |
@@ -187,7 +187,7 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 | C13 | Flags enum, events, delegates, `yield`, `lock`, operators, indexers, `unsafe` | R1 | Rules (flags, lock, yield, operators); events by model; `unsafe` cannot: prepared stub | each listed | fixture per construct | Open |
 | C14 | `long` and typed values (`TimeSpan`, `byte[]` in JSON, `object`) | B1 | Type table extended | converts | fixtures | Open |
 | C15 | Ignored source folders, non-UTF-8 files, size caps | S2 | Listed in analysis with reason | no silent skip | scan fixture | Partly |
-| C16 | `translate.rs` statements not fully second-reviewed | S1 | Varun review against rule 3.6 | findings closed | review report | Verify |
+| C16 | `translate.rs` statements not fully second-reviewed | S1 | Code review against rule 3.6 | findings closed | review report | Verify |
 | C17 | Linux and Windows untested; Mac only | Z1 | Statement and CI matrix or stated limit | documented | CI | Open |
 
 ## 9. Every manual code
@@ -201,7 +201,7 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 | X005 | Configuration | V2 | Typed settings | starts with same config | config test | Open |
 | X006 | virtual, override, abstract | B1, B4 | Traits and copy; runtime dispatch via trait objects | converts or listed | fixture | Open |
 | X007 | No rule, NuGet package | B0, B4 | Mapping and model | only no-equivalent stays | fixture | Open |
-| X008 | Unmapped type, lost signature | S1, B1 | Lookup fix, types, placeholder | no lost signature | probe test | Done (row-2770-s1) |
+| X008 | Unmapped type, lost signature | S1, B1 | Lookup fix, types, placeholder | no lost signature | probe test | Done |
 | X009 | Route Axum cannot express | B3 | Custom matcher | same matching | route matrix | Open |
 | X010 | Unknown guard, route closed | V1 | Converted guards; unknown stays closed by design | never more open | deny tests | Partly |
 | X011 | Validation attributes | B3 | Validation rules | same 400/422 | validation matrix | Open |
@@ -214,20 +214,20 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 
 | ID | Gap | Step | What is built | Done when | Test | Status |
 |---|---|---|---|---|---|---|
-| K1 | row-2706 findings 1-5, 8 (duplicate paths, lost functions, same ids, loop) | S1 | Regression tests with the review's inputs | all pass | review probes | Done (row-2770-s1) |
-| K2 | row-2706 6, 7 (exit code, Ctrl-C) | S1 | Tests | pass | review probes | Done (row-2770-s1) |
-| K3 | row-2706 9-12 (`#else`, `Bin` folder, missing brace, `*Tests` name) | S1 | Tests | pass | review probes | Done (row-2770-s1) |
-| K4 | row-2706 13, 14 (warnings per function, code on stub) | S1 | Tests | pass | review probes | Done (row-2770-s1) |
+| K1 | first review findings 1-5, 8 (duplicate paths, lost functions, same ids, loop) | S1 | Regression tests with the review's inputs | all pass | review probes | Done |
+| K2 | first review 6, 7 (exit code, Ctrl-C) | S1 | Tests | pass | review probes | Done |
+| K3 | first review 9-12 (`#else`, `Bin` folder, missing brace, `*Tests` name) | S1 | Tests | pass | review probes | Done |
+| K4 | first review 13, 14 (warnings per function, code on stub) | S1 | Tests | pass | review probes | Done |
 | K5 | GATE-1: no remote, no CI, no code scanning | Z1 (earlier if a remote exists) | CI files | check runs on push | CI run | Open |
-| K6 | step 7a review 1, 2 (critical: route more open) | S1 | Re-run probes | routes closed | review inputs | Done (row-2770-s1) |
-| K7 | step 7a review 3-13 (high: wrong but green) | S1 | Re-run probes | no green difference | review inputs | Done (row-2770-s1) |
-| K8 | step 7a review 14-22 (formatting, list change, route names, empty query, crash, HEAD) | S1 | Re-run probes; fix what still fails | pass | review inputs | Done (row-2770-s1) |
-| K9 | Security F1-F3, F5 | S1 | Security re-check by Karan | confirmed closed | security cases | Done by test (row-2770-s1); Karan 2781 |
+| K6 | step 7a review 1, 2 (critical: route more open) | S1 | Re-run probes | routes closed | review inputs | Done |
+| K7 | step 7a review 3-13 (high: wrong but green) | S1 | Re-run probes | no green difference | review inputs | Done |
+| K8 | step 7a review 14-22 (formatting, list change, route names, empty query, crash, HEAD) | S1 | Re-run probes; fix what still fails | pass | review inputs | Done |
+| K9 | Security F1-F3, F5 | S1 | Security re-check by the security reviewer | confirmed closed | security cases | Done by test |
 | K10 | Security F4: cache entries not signed | M2 | Cache kept in app folder, not in output | planted entry ignored | planted file test | Open |
 | K11 | Build check has a clean environment but no sandbox | O2, Z0 | macOS sandbox for check, tests, sidecar, graph helper; required before other users | no read or write outside project, no network | canary test | Open |
-| K12 | One flaky `llm::` test | S1 | Fix | 20 runs pass | loop | Done (row-2770-s1) |
-| K13 | Security N1: build files in output folder run a program | S1 | Refuse foreign build files at every controlled level | planted `.cargo/config.toml` refused | planted folder | Done (row-2770-s1) |
-| K14 | Rules writer (C# text into Rust) not security reviewed | Z0 | Karan review done (rows 2768, 2779); row 2780 gate fixes not re-reviewed | findings closed | review inputs | Verify |
+| K12 | One flaky `llm::` test | S1 | Fix | 20 runs pass | loop | Done |
+| K13 | Security N1: build files in output folder run a program | S1 | Refuse foreign build files at every controlled level | planted `.cargo/config.toml` refused | planted folder | Done |
+| K14 | Rules writer (C# text into Rust) not security reviewed | Z0 | security review done; later gate fixes not re-reviewed | findings closed | review inputs | Verify |
 | K15 | Proxy password visible to the build check | Z0 | Fetch with proxy, check offline without it | check environment has no proxy variable | environment probe | Open |
 
 ## 11. Other languages
@@ -246,10 +246,10 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 | ID | Gap | Step | What is built | Done when | Test | Status |
 |---|---|---|---|---|---|---|
 | N1 | Something missing is found mid-run | O1 | Preflight and one "Before we start" screen | no question after the "Before we start" screen | fixtures with missing feed, key, tool | Open |
-| N2 | Old app's build and run execute its code | O2 | Locked box, consent, work copy (D3 approved 2026-12-23; end-user consent default No; Karan review still required) | nothing outside is read, written or sent; Karan passes | canary build script | Open |
+| N2 | Old app's build and run execute its code | O2 | Locked box, consent, work copy (D3 approved 2026-12-23; end-user consent default No; security review still required) | nothing outside is read, written or sent; security review passes | canary build script | Open |
 | N3 | Old app cannot build or start | O3 | Plain reason; run goes on, no forwarding, nothing proven | reported | broken fixture | Open |
 | N4 | No running app until all is converted | O4 | Rust front, forwarding, route labels and a Rust-only build (D13 approved 2026-12-23) | all routes answer as before | sample through the front | Open |
-| N5 | Front changes who the old app thinks is calling | O4 | Refuse forwarding on address, host, header, certificate or Windows checks; strip client headers; loopback listen | Karan passes | address allow-list fixture | Open |
+| N5 | Front changes who the old app thinks is calling | O4 | Refuse forwarding on address, host, header, certificate or Windows checks; strip client headers; loopback listen | security review passes | address allow-list fixture | Open |
 | N6 | State split between two processes (cache, singletons, jobs, cookies) | O4 | Linked routes switch together; jobs stay old; cookie routes forwarded | no divergence | cache write and read fixture | Open |
 | N7 | Forwarded, wrapped or stubbed shown as converted | S4, B5 | Separate counts, five-rung ladder | never in a converted count | report test | Open |
 | N8 | Small sample flatters | every gate | 10K+ line project | counts written, or said missing | gate report | Open |
@@ -285,7 +285,7 @@ Status: **Parked** out of scope for now; **Open** not started; **Partly** some o
 | Q5 | Check run touches a real store | O2, O3 | Test store only; configured address blocked | no connection outside the box | canary address | Open |
 | Q6 | Document and key changes not compared | V3 | Snapshot and difference of documents and keys | planted change found | planted extra field | Open |
 
-## 16. Found by the Phase 1 gate (row 2817)
+## 16. Found by the Phase 1 gate
 
 | ID | Gap | Step | What is built | Done when | Test | Status |
 |---|---|---|---|---|---|---|

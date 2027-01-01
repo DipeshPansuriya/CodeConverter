@@ -16,7 +16,7 @@ macro_rules! judged {
         run::<src_models::$message>($body, |m, f| src_models::$validator::new()?.conv_validate(m, "", f))
     };
 }
-// The binder of a route (row 2983): the body through `RawBody::read`, with the
+// The binder of a route: the body through `RawBody::read`, with the
 // table the converter writes for `Change` (every member nullable).
 use crate::conv_runtime::{Shape, member};
 const BOUND: crate::conv_runtime::Types = &[

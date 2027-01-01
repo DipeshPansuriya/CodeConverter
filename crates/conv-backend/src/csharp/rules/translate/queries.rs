@@ -1,4 +1,4 @@
-//! Read queries on a `DbSet` (row 2905), and `Select(..).ToList()` on a list
+//! Read queries on a `DbSet`, and `Select(..).ToList()` on a list
 //! the body holds. A step, a condition or a type that is not known here gives
 //! `None`: the whole body is then a hole and the old app serves it.
 
@@ -808,7 +808,7 @@ impl<'f, 'a, 't> Tx<'f, 'a, 't> {
                         .push((field.column.clone(), name.ends_with("Descending")));
                 }
                 // Without an order the rows are the engine's choice, as with
-                // the statement EF sends (row 3039): the report says so.
+                // the statement EF sends: the report says so.
                 ("Skip", [only]) if !paged => {
                     if select.order.is_empty() {
                         self.codes.insert("BE-W024");

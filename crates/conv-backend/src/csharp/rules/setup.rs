@@ -22,11 +22,11 @@ mod tests;
 
 pub(super) use database::Database;
 
-/// Every acceptance of row 2921. Karan reviews before it is turned on.
-pub(super) const KARAN_REVIEWED_ROW_2921: bool = true;
+/// Every startup acceptance. A security review comes before it is turned on.
+pub(super) const REVIEWED_STARTUP: bool = true;
 
 pub(super) fn reviewed() -> bool {
-    KARAN_REVIEWED_ROW_2921 || cfg!(test)
+    REVIEWED_STARTUP || cfg!(test)
 }
 
 #[cfg(test)]
@@ -41,7 +41,7 @@ pub(super) fn walk_all() -> bool {
     if WALK_ALL.get() {
         return true;
     }
-    KARAN_REVIEWED_ROW_2921
+    REVIEWED_STARTUP
 }
 
 impl Setup {
@@ -59,19 +59,19 @@ pub(in crate::csharp) struct Setup {
     pub(super) pipeline: BTreeSet<String>,
     /// Methods called by the program that are not, with the reason.
     pub(super) left: BTreeMap<String, String>,
-    /// The database set-up the program calls (row 2921).
+    /// The database set-up the program calls.
     pub(super) database: Option<Database>,
     /// The login set-up the program calls was read: neutral without
-    /// `Authorization` (row 2921).
+    /// `Authorization`.
     pub(super) login: bool,
-    /// The login set-up is converted (row 2914): `conv_login_options` of the
+    /// The login set-up is converted: `conv_login_options` of the
     /// new app. `login` is then false.
     pub(super) jwt: Option<String>,
     /// The new app has a database module that reads the claims.
     pub(super) jwt_database: bool,
-    /// A bare `AddAuthorization()` adds no policy (row 2921).
+    /// A bare `AddAuthorization()` adds no policy.
     pub(super) authorization: bool,
-    /// Statements written in `Program.cs` that are accepted (row 3009).
+    /// Statements written in `Program.cs` that are accepted.
     pub(super) program: BTreeSet<String>,
     /// Those of them that add nothing to the new app, by name, with what is
     /// not carried over.

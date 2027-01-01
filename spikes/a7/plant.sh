@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3067: four differences planted in a copy of the converted sample, to show
+# Four differences planted in a copy of the converted sample, to show
 # that compare.mjs finds each one: a text, a missing header, a wrong redirect,
 # an extra request.
 #   spikes/a7/plant.sh <converted sample with node_modules> <new folder>

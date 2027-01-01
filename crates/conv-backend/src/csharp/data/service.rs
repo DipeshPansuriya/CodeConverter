@@ -1,4 +1,4 @@
-//! Which classes a saving body may call (rows 2920, 2934). The class is read
+//! Which classes a saving body may call. The class is read
 //! whole from the syntax tree and everything in it is on a short list: claims
 //! of `HttpContext.User`, string and number work, and its own methods, read the
 //! same way. Anything else refuses the class.
@@ -575,7 +575,7 @@ mod tests {
         apart(&[&file]).iter().any(|c| c == "Current")
     }
 
-    /// Row 2969, L4: a name is what C# reads, and a base that any class has
+    /// L4: A name is what C# reads, and a base that any class has
     /// is not an interface.
     #[test]
     fn a_hidden_name_or_base_class_is_refused() {

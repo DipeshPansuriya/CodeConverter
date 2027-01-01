@@ -134,7 +134,7 @@
 "parallel": {"rounds": 5, "requests": 50, "source": "DBContextTransactionPipelineBehavior.cs + ConduitContext.cs BeginTransactionAsync (serializable): writes run one after another, each answers as if alone"},
 
 "accepted": {
- "about": "Differences Mira accepted by name: a form field named like a route value. MVC binds the form before the route; the new app refuses (BE-X007, 501). Accepted only while the answer is 501 and no row changed.",
+ "about": "Differences accepted by name: a form field named like a route value. MVC binds the form before the route; the new app refuses (BE-X007, 501). Accepted only while the answer is 501 and no row changed.",
  "names": ["bodies: form-slug-art-del",
   "ownership: art-del: form-route-name", "ownership: art-del: form-route-name-upper", "ownership: art-del: form-route-name-encoded", "ownership: art-del: multipart-route-name",
   "ownership: com-del: form-route-name", "ownership: com-del: form-route-name-upper", "ownership: com-del: form-route-name-encoded", "ownership: com-del: multipart-route-name",

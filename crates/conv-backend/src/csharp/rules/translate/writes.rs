@@ -1,4 +1,4 @@
-//! Writes of a `DbContext` (row 2920): what EF tracks is written out, statement
+//! Writes of a `DbContext`: what EF tracks is written out, statement
 //! by statement. Only a body where every tracked object can be followed is
 //! taken; anything else gives `None` and the old app serves it.
 

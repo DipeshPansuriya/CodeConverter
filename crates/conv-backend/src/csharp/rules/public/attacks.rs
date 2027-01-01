@@ -1,4 +1,4 @@
-//! Cases that attack the reach walk (row 2926): the 82 of the security review,
+//! Cases that attack the reach walk: the 82 of the security review,
 //! new ones against the allow list, and a generated one.
 
 use conv_core::model::{Project, SourceFile};
@@ -614,7 +614,7 @@ fn a_skipped_file_is_unknown() {
     assert_ne!(reach(&project, "src/A.cs", "C", "Get"), Reach::Clean);
 }
 
-/// Row 2926's own attacks on the allow list and on the positive proof.
+/// Own attacks on the allow list and on the positive proof.
 fn attacks() -> Vec<Case> {
     let w = WRITES;
     let t = |name: &'static str, body: &str, class: &str| shut(name, "", body, class);
@@ -1664,7 +1664,7 @@ public string NumberFormat { get; set; } }\n";
     ]);
 }
 
-/// Row 2921: with every action walked, deep code must not stall a conversion.
+/// With every action walked, deep code must not stall a conversion.
 #[test]
 fn code_nested_too_deep_is_not_read() {
     let arms: String = (1..3000)

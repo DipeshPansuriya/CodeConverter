@@ -1,4 +1,4 @@
-//! Lists of rows of a tracked collection (row 3014): a private static helper
+//! Lists of rows of a tracked collection: a private static helper
 //! that gives the new rows for the strings not in the collection, or the
 //! tracked rows whose string is not in the list, and `AddRange`/`RemoveRange`
 //! of such a list. The helper is taken only in the exact shape and is written

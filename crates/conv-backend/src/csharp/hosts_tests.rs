@@ -543,7 +543,7 @@ fn a_sign_of_a_front_outside_the_folder_is_told_before_sharing() {
     assert!(none.is_empty(), "{none:?}");
 }
 
-/// The shapes of the security review of row 3019, written again from its
+/// The shapes of an earlier security review, written again from its
 /// one-line descriptions: a guard the split must not lose sight of.
 #[test]
 fn a_guard_in_a_library_or_added_from_outside_still_closes() {
@@ -607,7 +607,7 @@ fn a_guard_in_a_library_or_added_from_outside_still_closes() {
     );
 }
 
-/// Row 3024 (L12): ways to send a request on that no list of words names.
+/// L12: Ways to send a request on that no list of words names.
 #[test]
 fn a_second_web_program_that_is_not_wholly_known_closes_the_routes() {
     // A client library, a sidecar, a client made by a tool.

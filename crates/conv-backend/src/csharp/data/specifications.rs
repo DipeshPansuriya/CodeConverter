@@ -1,4 +1,4 @@
-//! Ardalis specification classes (row 3028). The package applies what a
+//! Ardalis specification classes. The package applies what a
 //! specification's constructor writes to the `DbSet`, so each repository call
 //! is written here as that very chain: one method on the made repository class
 //! per (specification constructor, call). The ordinary rules then convert it.
@@ -155,7 +155,7 @@ pub(super) fn desugar(
     if types.contains_key("Specification") || types.contains_key("RepositoryBase") {
         return notes;
     }
-    // One declaration is read (row 3043): another part of a `partial` class may
+    // One declaration is read: another part of a `partial` class may
     // override a method or filter rows, so none of a split one is rewritten.
     let split = |name: &str| types.get(name).is_some_and(|found| found.len() > 1);
     repos.retain(|r| {
@@ -1205,7 +1205,7 @@ public interface IRepo_Item : IRepositoryBase<Item> { }
         );
     }
 
-    /// Row 3043 (S1): the other part may hold a filter the chain would lose.
+    /// S1: The other part may hold a filter the chain would lose.
     #[test]
     fn a_class_split_in_parts_stays_as_written() {
         let plain = spec("Query.Where(x => x.A == a);");

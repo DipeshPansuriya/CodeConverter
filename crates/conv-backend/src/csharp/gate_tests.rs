@@ -1,4 +1,4 @@
-//! Row 2890: which test projects the gate may leave unread.
+//! Which test projects the gate may leave unread.
 
 use conv_core::model::{Project, SourceFile};
 

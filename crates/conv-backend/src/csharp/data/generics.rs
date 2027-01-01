@@ -1,4 +1,4 @@
-//! Generic repositories (row 3007): `Repository<T>` has no type to write, so one
+//! Generic repositories: `Repository<T>` has no type to write, so one
 //! ordinary class is made per used `T`, and the ordinary rules convert it. The
 //! class is the template's own text with `T` replaced, put after the text of its
 //! file, so every node and symbol is a real one.
@@ -806,7 +806,7 @@ public class Items(Ctx context) : Repository<Item>(context) { }
         expand(&project, &here)
     }
 
-    /// Row 3039: two types of one name, told apart as the compiler does.
+    /// Two types of one name, told apart as the compiler does.
     #[test]
     fn two_types_of_one_name_are_told_apart() {
         let core = "namespace Core; public class Item { public int Id { get; set; } }";

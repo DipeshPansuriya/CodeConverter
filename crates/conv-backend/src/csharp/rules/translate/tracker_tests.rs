@@ -1,4 +1,4 @@
-//! RealWorld's delete handlers (row 2920): a row read with `Include`, its owner
+//! RealWorld's delete handlers: a row read with `Include`, its owner
 //! asked through the navigation, then removed.
 
 use conv_core::model::SourceFile;

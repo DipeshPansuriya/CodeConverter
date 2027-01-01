@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 2935: the converted RealWorld GET /api/tags against an EF Core judge with default settings,
+# The converted RealWorld GET /api/tags against an EF Core judge with default settings,
 # then the same converted copy with the proposed database settings (trial.py).
 #   ./run.sh            rows 1000 and 100000; 1, 10, 60, 200 calls at once; SQLite and PostgreSQL
 #   ./run.sh million    the same on 1000000 rows (long; a memory guard stops a server)
@@ -78,7 +78,7 @@ server() {
 start_postgres() {
   [ -z "$container" ] || return 0
   password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
-  container="row2935-pg-$$"
+  container="conv-load-pg-$$"
   POSTGRES_PASSWORD="$password" docker run -d --rm --pull never --name "$container" --cpus "${B2_DB_CPUS:-2}" \
     --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD -p 127.0.0.1:0:5432 \
     sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f >/dev/null
@@ -129,7 +129,7 @@ load() {
 }
 
 follow() {
-  rw="$root/spikes/b2wr/rw2966"
+  rw="$root/spikes/b2wr/writes"
   rm -rf "$work/judge-follow" && cp -R "$rw/judge" "$work/judge-follow" && rm -rf "$work/judge-follow/bin" "$work/judge-follow/obj"
   for engine in $engines; do
     convert $engine

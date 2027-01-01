@@ -236,7 +236,7 @@ fn what_to_check_by_hand_is_listed_for_a_web_app_with_routes() {
     assert!(!report::markdown(&empty()).contains("Check by hand"));
 }
 
-/// Row 2931, P7: said beside the open addresses, and only there.
+/// P7: Said beside the open addresses, and only there.
 #[test]
 fn what_is_not_checked_is_said_beside_the_open_routes() {
     let mut report = empty();
@@ -347,7 +347,7 @@ fn a_route_that_stops_on_a_part_not_converted_is_not_called_open() {
     assert!(report::sharing_line(&report).is_some());
 }
 
-/// Row 2914: with login converted the report says how to run the app and names
+/// With login converted the report says how to run the app and names
 /// each setting it needs, with what happens without it. Never a value.
 #[test]
 fn the_settings_the_login_needs_are_named_in_before_you_share() {
@@ -376,7 +376,7 @@ fn the_settings_the_login_needs_are_named_in_before_you_share() {
     assert!(!report::markdown(&report).contains("Settings the login needs"));
 }
 
-/// Row 3018: who may change data was carried over, not proven. Each address
+/// Who may change data was carried over, not proven. Each address
 /// that writes is listed to be checked before the app is shared.
 #[test]
 fn every_open_write_is_listed_to_be_checked_before_you_share() {

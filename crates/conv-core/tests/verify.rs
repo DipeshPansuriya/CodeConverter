@@ -941,7 +941,7 @@ fn a_file_the_user_edited_is_left_alone_and_reported() {
     );
 }
 
-// ---- the review of row 2706 ----
+// ---- review findings on verification ----
 
 fn file(path: &str, parts: Vec<Part>) -> OutputFile {
     OutputFile {
@@ -1184,7 +1184,7 @@ fn alive(pid: &str) -> bool {
         .success()
 }
 
-/// Row 2713 review, F2: compile-time code of an output project could read any
+/// Review F2: compile-time code of an output project could read any
 /// variable of the converter process.
 #[test]
 fn a_check_command_does_not_inherit_the_environment() {
@@ -1235,7 +1235,7 @@ fn a_check_command_does_not_inherit_the_environment() {
     }
 }
 
-/// Row 2766 retest, F2: a proxy may carry a password.
+/// Retest F2: a proxy may carry a password.
 #[test]
 fn only_a_download_gets_the_proxy_settings() {
     const NAME: &str = "only_a_download_gets_the_proxy_settings";

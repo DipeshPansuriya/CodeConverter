@@ -1,4 +1,4 @@
-//! Article edit (row 3014): the helpers that give lists of rows, `AddRange`
+//! Article edit: the helpers that give lists of rows, `AddRange`
 //! and `RemoveRange` of them.
 
 use conv_core::model::SourceFile;

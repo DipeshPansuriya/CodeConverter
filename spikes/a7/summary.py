@@ -1,4 +1,4 @@
-# Row 3067: the kinds of difference over all screens, most frequent first.
+# The kinds of difference over all screens, most frequent first.
 #   python3 -I summary.py report.json [lines per category]
 import collections
 import json

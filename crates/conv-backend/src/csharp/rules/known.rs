@@ -1,4 +1,4 @@
-//! Two facts about the source that a write route needs (row 2983). Each is
+//! Two facts about the source that a write route needs. Each is
 //! worked out once at analysis, only with saving reviewed, and kept with the
 //! application: the `[GeneratedRegex]` methods the translator writes out, and
 //! where a request marker of the Mediator packages means the package's own.
@@ -404,7 +404,7 @@ mod tests {
         }
     }
 
-    /// Row 2983: the walk lets a `[GeneratedRegex]` member by only when it is
+    /// The walk lets a `[GeneratedRegex]` member by only when it is
     /// one the translator writes out: the same proof, asked in one place.
     #[test]
     fn a_pattern_the_translator_refuses_is_not_let_by_the_walk() {

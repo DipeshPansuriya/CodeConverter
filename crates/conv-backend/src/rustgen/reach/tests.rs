@@ -263,7 +263,7 @@ fn a_function_that_writes_and_then_meets_a_stub_is_named_even_through_a_call() {
     assert_eq!(found, vec![id("A.after"), id("A.through")]);
 }
 
-/// Row 2983: `send_*` on the converter's own `Sender` is followed to the one
+/// `send_*` on the converter's own `Sender` is followed to the one
 /// handler it was written for, also through a transaction's `Arc::get_mut`.
 #[test]
 fn a_send_is_followed_to_its_one_handler() {
@@ -331,7 +331,7 @@ fn a_send_is_followed_to_its_one_handler() {
     assert!(reach(&with(fine), "C.Post").is_none());
 }
 
-/// Row 2983: calling a closure of the same body adds nothing, its body is
+/// Calling a closure of the same body adds nothing, its body is
 /// read where it is written. A function kept in a value is still unknown.
 #[test]
 fn a_closure_of_the_same_body_is_not_an_unknown_call() {
@@ -357,7 +357,7 @@ fn a_closure_of_the_same_body_is_not_an_unknown_call() {
     assert_eq!(unknown("let h = |n: i32| n; let h = g; h();"), ["h"]);
 }
 
-/// Row 2998: a closure's name is one only inside its block.
+/// A closure's name is one only inside its block.
 #[test]
 fn a_closure_of_an_inner_block_does_not_hide_a_function_value() {
     let f = file(
@@ -374,7 +374,7 @@ fn a_closure_of_an_inner_block_does_not_hide_a_function_value() {
     assert_eq!(reach(&[f], "A.f").unwrap().unknown, ["g"]);
 }
 
-/// Row 2998: the three answers of a route, behind a send: it answers, it
+/// The three answers of a route, behind a send: it answers, it
 /// stops behind one branch of a repository call, or it cannot be told.
 #[test]
 fn a_mediator_and_a_repository_give_the_three_answers() {

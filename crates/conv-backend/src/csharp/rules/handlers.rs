@@ -15,13 +15,13 @@ use super::types::{Ty, attribute_names, generic, has};
 use crate::csharp::mapped::{Mapped, Mapping};
 use crate::rustgen::{Route, Verb};
 
-/// Stays `false` until karan-security has reviewed these handlers: no address
+/// Stays `false` until a security review of these handlers: no address
 /// of a minimal API opens.
-pub(super) const KARAN_REVIEWED_MINIMAL_API: bool = false;
+pub(super) const REVIEWED_MINIMAL_API: bool = false;
 
 #[cfg(test)]
 std::thread_local! {
-    static OPEN: std::cell::Cell<bool> = const { std::cell::Cell::new(KARAN_REVIEWED_MINIMAL_API) };
+    static OPEN: std::cell::Cell<bool> = const { std::cell::Cell::new(REVIEWED_MINIMAL_API) };
 }
 
 /// Runs `test` as if the switch said `on`.
@@ -37,7 +37,7 @@ pub(super) fn opens() -> bool {
     #[cfg(test)]
     let on = OPEN.get();
     #[cfg(not(test))]
-    let on = KARAN_REVIEWED_MINIMAL_API;
+    let on = REVIEWED_MINIMAL_API;
     on
 }
 

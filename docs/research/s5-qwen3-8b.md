@@ -1,6 +1,6 @@
 # Third real-model run (qwen3:8b), after S5
 
-Date: 2026-12-23. Row 2804. Run by the developer (arjun-fullstack), so the verdicts below are not an independent review. Code: commit `59e3c31`. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, temperature 0, only through the app's `convert`, into new output folders. Earlier runs: `baseline-qwen3-8b.md`, `s1b-qwen3-8b.md`. Behaviour was not compared by test; the C# app was not run.
+Date: 2026-12-23. Run by the developer, so the verdicts below are not an independent review. Code: commit `59e3c31`. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, temperature 0, only through the app's `convert`, into new output folders. Earlier runs: `baseline-qwen3-8b.md`, `s1b-qwen3-8b.md`. Behaviour was not compared by test; the C# app was not run.
 
 ## The same 20 functions
 

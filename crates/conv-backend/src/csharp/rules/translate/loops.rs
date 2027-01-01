@@ -1,4 +1,4 @@
-//! The loops of a tracked session (row 2920, slice 3b): a `foreach` that finds
+//! The loops of a tracked session (slice 3b): a `foreach` that finds
 //! a row by its key or adds and saves it, and a `for` that asks a query until
 //! it says no. Each is read whole; anything else in it gives `None`.
 

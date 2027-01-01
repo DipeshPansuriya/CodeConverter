@@ -1,4 +1,4 @@
-//! Row 2890: what stands around a request.
+//! What stands around a request.
 
 use conv_core::model::{AroundState, RouteAccess, SourceFile};
 
@@ -289,7 +289,7 @@ fn only_the_filter_list_itself_is_a_filter_and_an_alias_is_not_understood() {
     );
 }
 
-/// Row 2914: EF's `[NotMapped]` says nothing about a request. One of the
+/// EF's `[NotMapped]` says nothing about a request. One of the
 /// project's own with that name may.
 #[test]
 fn not_mapped_on_a_request_type_does_not_close() {

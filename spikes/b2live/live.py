@@ -1,4 +1,4 @@
-"""Row 2988: live checks of the converted RealWorld app. cases.json holds the cases and where
+"""Live checks of the converted RealWorld app. cases.json holds the cases and where
 each expected answer comes from. Usage: live.py APP_BINARY WORK_DIR [GROUP ...]
 Loopback only, synthetic data; keys, names and passwords are made here, in the run."""
 import base64, collections, concurrent.futures, datetime, hashlib, hmac, http.client, json
@@ -138,7 +138,7 @@ def row_difference(want, got):
             parts.append(f"{t} is missing {r}")
     return "; ".join(parts[:4]) + (f" (+{len(parts) - 4} more)" if len(parts) > 4 else "")
 
-# ---- SQL Server (row 3024): B2LIVE_ENGINE=sqlserver -----------------------------
+# ---- SQL Server: B2LIVE_ENGINE=sqlserver -----------------------------
 # The same rows through spikes/b2sql's container, asked with its own sqlcmd, so no password
 # stands on a command line here. Dates are read back in the text form that SQLite holds.
 SERVER = os.environ.get("B2LIVE_ENGINE") == "sqlserver"

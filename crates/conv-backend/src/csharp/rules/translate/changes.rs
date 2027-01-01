@@ -1,4 +1,4 @@
-//! A method that changes the objects of a list given to it (row 2919): the
+//! A method that changes the objects of a list given to it: the
 //! change reaches the caller's objects, as in C#.
 
 use tree_sitter::Node;

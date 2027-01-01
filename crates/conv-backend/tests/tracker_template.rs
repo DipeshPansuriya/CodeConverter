@@ -1,7 +1,7 @@
 //! Runs the change tracker of the generated app (`conv_db_track.rs`) against a
 //! database that only records, in the shapes the translator writes: a lock
 //! held while something that needs it is evaluated would never come back, so
-//! the program has a time limit (row 2920).
+//! the program has a time limit.
 
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};

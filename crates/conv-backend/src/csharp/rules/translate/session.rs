@@ -1,5 +1,5 @@
 //! Several tracked reads of one row each, then `Add` or `Remove` and one save,
-//! through the change tracker of `conv_db` (row 2920, slice 2 of
+//! through the change tracker of `conv_db` (slice 2 of
 //! `docs/plan/SAVING-DESIGN.md`). The whole function is read first; anything
 //! outside this shape gives `None`.
 //!

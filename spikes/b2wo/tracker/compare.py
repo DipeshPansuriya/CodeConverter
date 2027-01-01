@@ -1,4 +1,4 @@
-# Row 2966: what the tracker driver sent, answered and left against ../expected/<engine>.txt.
+# What the tracker driver sent, answered and left against ../expected/<engine>.txt.
 #   python3 -I compare.py <engine> <expected.txt> <dir with NAME.said and NAME.tables> <names file>
 import re, sys
 
@@ -37,7 +37,7 @@ def statement(sql, values):
         verb, table, cols = 'INSERT', i.group(1), re.findall(r'"(\w+)"', i.group(2))
     return f'{verb} {table} ' + ' '.join(sorted(f'{c}={v}' for c, v in zip(cols, values)))
 
-# "order only" (row 2966): the same rows, the same answers and the same statements, but
+# "order only": the same rows, the same answers and the same statements, but
 # inserts of one table inside one transaction go in the ordinal order of a string key,
 # where EF sorts by culture. Only tables of ../judge/Model.cs with a string in the key;
 # every key value sent by the application (nothing generated); that model has no trigger

@@ -1,5 +1,5 @@
 -- Tables of RealWorld's SQLite database, as EF Core 10 makes them for the model: dumped from
--- spikes/b2wr/rw2966/judge (EnsureCreated), without its write-log triggers. Same tables, keys and
+-- spikes/b2wr/writes/judge (EnsureCreated), without its write-log triggers. Same tables, keys and
 -- indexes as RealWorld's Infrastructure/Migrations/Sqlite (InitialSchema, UniqueIdentities).
 PRAGMA journal_mode = wal;
 CREATE TABLE "Persons" (

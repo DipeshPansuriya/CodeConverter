@@ -1,10 +1,10 @@
 #!/bin/sh
-# Row 2988: converts RealWorld with KARAN_REVIEWED_SAVING on (in a throwaway copy of HEAD only),
+# Converts RealWorld with REVIEWED_SAVING on (in a throwaway copy of HEAD only),
 # builds the new app and runs the live checks of cases.json against it on loopback and SQLite.
-# Row 3025: the copy has KARAN_REVIEWED_ACCOUNTS on too, and accounts.py runs after them (on
+# The copy has REVIEWED_ACCOUNTS on too, and accounts.py runs after them (on
 # SQLite, with no group named or the group "accounts").
 #   sh spikes/b2live/run.sh [group ...]      exit 0 only when every check is as expected
-#   B2LIVE_ENGINE=sqlserver  (row 3024) on spikes/b2sql's throwaway SQL Server: in the copies only,
+#   B2LIVE_ENGINE=sqlserver on spikes/b2sql's throwaway SQL Server: in the copies only,
 #                RealWorld's default database is SQL Server and that dialect is opened for writing. Groups
 #                writes, tokens and ownership know this engine.
 #   B2LIVE_REV   commit to test, default HEAD
@@ -37,14 +37,14 @@ git -C "$root" archive "$rev" -- . ':(exclude)fixtures/heldout' | tar -x -C "$wo
 ln -s "$root/.tools" "$work/src/.tools"
 ln -s "$root/fixtures/cache" "$work/src/fixtures/cache"
 saving=$work/src/crates/conv-backend/src/csharp/rules/saving.rs
-sed 's/^\(pub(super) const KARAN_REVIEWED_SAVING: bool = \)false;/\1true;/' "$saving" >"$work/saving.rs"
+sed 's/^\(pub(super) const REVIEWED_SAVING: bool = \)false;/\1true;/' "$saving" >"$work/saving.rs"
 cp "$work/saving.rs" "$saving"
-grep -q '^pub(super) const KARAN_REVIEWED_SAVING: bool = true;' "$saving" ||
+grep -q '^pub(super) const REVIEWED_SAVING: bool = true;' "$saving" ||
   { echo "the switch was not found in $saving" >&2; exit 2; }
 accounts=$work/src/crates/conv-backend/src/csharp/rules/accounts.rs
-sed 's/^\(pub(super) const KARAN_REVIEWED_ACCOUNTS: bool = \)false;/\1true;/' "$accounts" >"$work/accounts.rs"
+sed 's/^\(pub(super) const REVIEWED_ACCOUNTS: bool = \)false;/\1true;/' "$accounts" >"$work/accounts.rs"
 cp "$work/accounts.rs" "$accounts"
-grep -q '^pub(super) const KARAN_REVIEWED_ACCOUNTS: bool = true;' "$accounts" ||
+grep -q '^pub(super) const REVIEWED_ACCOUNTS: bool = true;' "$accounts" ||
   { echo "the switch was not found in $accounts" >&2; exit 2; }
 if [ "${B2LIVE_ENGINE:-}" = sqlserver ]; then
   sed 's/^\(const OPEN_DIALECTS: &\[Dialect\] = &\[Dialect::Sqlite, Dialect::Postgres\)\];/\1, Dialect::SqlServer];/' \

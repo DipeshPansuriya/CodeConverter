@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 2920: converts RealWorld, calls its delete and favourite handlers on SQLite and PostgreSQL and compares the
+# Converts RealWorld, calls its delete and favourite handlers on SQLite and PostgreSQL and compares the
 # rows and writes with what EF gave for the b2wr case of the same name. The databases
 # are the judge's own (EF made, same seed), with RealWorld's extra columns added: the
 # converted app never creates or changes a table. RealWorld is read from a copy and

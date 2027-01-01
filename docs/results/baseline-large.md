@@ -1,6 +1,6 @@
 # First counts on two large projects ("before S7")
 
-Date: 2026-12-23. Row 2820. By Aditya (QA). Code: snapshot of commit `d6ffcc8` (its `crates/` includes `0ad36a2`; uncommitted builder work left out). No model (`--no-llm`).
+Date: 2026-12-23. By QA. Code: snapshot of commit `d6ffcc8` (its `crates/` includes `0ad36a2`; uncommitted builder work left out). No model (`--no-llm`).
 
 ## Short answer
 

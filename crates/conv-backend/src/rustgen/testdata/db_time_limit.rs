@@ -1,4 +1,4 @@
-//! Row 3030 (L14): `Command Timeout` of the address on the databases that `sqlx`
+//! L14: `Command Timeout` of the address on the databases that `sqlx`
 //! speaks to: 30 seconds where the address says nothing and 0 for no limit, as
 //! Npgsql and Microsoft.Data.Sqlite have it. A stopped statement leaves its
 //! connection good for the next request.

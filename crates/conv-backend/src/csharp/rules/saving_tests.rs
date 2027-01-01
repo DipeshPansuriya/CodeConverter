@@ -1,4 +1,4 @@
-//! Row 2983: the transaction behaviour of a write, and the switch for writes.
+//! The transaction behaviour of a write, and the switch for writes.
 
 use conv_core::model::AroundState;
 use conv_core::model::SourceFile;

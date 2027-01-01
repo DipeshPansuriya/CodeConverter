@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3010: FastEndpoints classes (rule 2.15b) judged against FastEndpoints 9.0.0
+# FastEndpoints classes (rule 2.15b) judged against FastEndpoints 9.0.0
 # from the local package cache; nothing is downloaded. B2F_TOOL is a `codeconverter` binary; with
 # the switch of `rules/fast.rs` off every converted case answers 501.
 #   same / stricter / lenient / refused (501) / different, per line of cases.txt

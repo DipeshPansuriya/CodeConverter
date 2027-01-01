@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 2987: validators and setter binding against .NET with FluentValidation 12.2.0,
+# Validators and setter binding against .NET with FluentValidation 12.2.0,
 # the same bodies through both. No server, no network: packages from the NuGet folder.
 # B2V_WORK (default: a new temporary folder) holds everything built.
 set -eu

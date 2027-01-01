@@ -1,4 +1,4 @@
-# Row 3067: an npm lock from a project's bun.lock, so that `npm ci` fetches the
+# An npm lock from a project's bun.lock, so that `npm ci` fetches the
 # very versions bun.lock names, from the npm registry, checked by their hashes.
 # Only what the named roots need.
 #   python3 -I bunlock.py <project> <out folder> <root package>...

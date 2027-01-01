@@ -1,6 +1,6 @@
-# Gap research: Angular to React (ledger row 2764)
+# Gap research: Angular to React
 
-Researcher: Neha. Date: 2026-12-23. Reader: Mahesh (PLAN-V2.md, GAPS.md). No code was run, installed or cloned. "Confirmed" means I opened the source on 2026-12-23; `[Sn]` points to the list at the end. `[vendor]` is a seller's claim, `[opinion]` is judgement (mine unless said), `[UNVERIFIED]` could not be checked. LLM quality, provider terms and backend graphs are in `gap-research-backend.md`.
+Date: 2026-12-23. Reader: the architect (PLAN-V2.md, GAPS.md). No code was run, installed or cloned. "Confirmed" means I opened the source on 2026-12-23; `[Sn]` points to the list at the end. `[vendor]` is a seller's claim, `[opinion]` is judgement (mine unless said), `[UNVERIFIED]` could not be checked. LLM quality, provider terms and backend graphs are in `gap-research-backend.md`.
 
 ## Page one: ten findings that should change the design
 

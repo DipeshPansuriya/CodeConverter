@@ -1449,7 +1449,7 @@ mod tests {
         }
     }
 
-    /// Row 2713 review, F1: `!` written apart from the macro name, joined
+    /// Review F1: `!` written apart from the macro name, joined
     /// again by an internal arm of `json!`.
     #[test]
     fn a_macro_call_put_together_during_expansion_is_refused() {
@@ -1611,7 +1611,7 @@ mod tests {
         ]);
     }
 
-    /// Row 2713 review, F5: a block there runs while the compiler checks.
+    /// Review F5: a block there runs while the compiler checks.
     #[test]
     fn blocks_in_type_and_const_positions_are_refused() {
         refused(

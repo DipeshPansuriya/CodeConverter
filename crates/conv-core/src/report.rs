@@ -1015,7 +1015,7 @@ proxy, gateway or firewall: none is carried over.\n\
 - `applicationUrl` of a launch profile gives the port only: its host name and an https address \
 are not served.\n";
 
-/// What an open address does not tell by itself (row 2931, P7).
+/// What an open address does not tell by itself (P7).
 const NOT_CHECKED_AT_START: &str = "\
 - Where login is not converted, a signing key is not checked when the program starts.\n\
 - Database migrations are not run. Create or update the database before you start the program.\n\

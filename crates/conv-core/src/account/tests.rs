@@ -288,7 +288,7 @@ fn broken_text_does_not_panic() {
     }
 }
 
-// ---- a weaker or different check of the same value (row 2846) ----
+// ---- a weaker or different check of the same value ----
 
 fn checking(checks: Checks) -> Facts {
     let mut facts = facts(0);

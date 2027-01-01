@@ -1,4 +1,4 @@
-//! The extension methods of the project (row 2920). The index does not say
+//! The extension methods of the project. The index does not say
 //! which first parameter has `this`, so it is read from the syntax tree.
 
 use conv_core::model::SourceFile;

@@ -1,4 +1,4 @@
-# App window: design decisions (row 2840)
+# App window: design decisions
 
 Prototype: [app-window.html](app-window.html) (offline; the strip under the window is for the prototype only). Pictures: [app-window/](app-window/). Design only, no code under `crates/` changed.
 
@@ -57,7 +57,7 @@ Counts: eShopOnWeb third run ([phase1.md](../results/phase1.md), causes from its
 **Toolkit: stay with egui 0.38** (0.38.1, MIT or Apache-2.0). It can draw both: frames with shadows, `animate_bool`/`animate_value` for motion, Modal sheets, coloured code with `LayoutJob` or `egui_extras` highlighting, sharper text since 0.34/0.35, AccessKit on by default in eframe. Costs: rings, dots, journey and icons are painted by us and need `widget_info` labels; centring is manual; no system font by default (bundling one is a new asset, ask). B costs more than A (side bar, list with detail). Shadow, Modal and highlighter details were not checked in current docs: spike in U1.
 Fallback only if the spike fails: **Slint** 1.19.1 (mature; GPL-3.0, or royalty-free if the app says it uses Slint, or paid; a second UI language to learn and more work to join to our code). Not iced 0.14.0 (MIT): its own README says experimental.
 
-## Built (row 2880, `crates/conv-window`)
+## Built (`crates/conv-window`)
 Look A with egui 0.38.1: `cargo run -p conv-window` (binary `codeconverter-window`, optional folder argument). Pictures: [app-window-u1/](app-window-u1/), drawn without a window by the UI tests (`CONV_PICTURES=<folder> cargo test -p conv-window pictures -- --ignored`, then bmp to png; `small-*` are 600x480). `--shots` still takes them from a real window.
 
 Differences from the prototype, because the tool does not know or cannot do these yet:

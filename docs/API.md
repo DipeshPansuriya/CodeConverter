@@ -107,7 +107,7 @@ For the Rust target the commands are `cargo fetch`, then `cargo check --offline`
 - **A `Cargo.lock`** may be changed by the user (`cargo update`) as long as every dependency stays on crates.io.
 - **Parent workspaces** do not apply: the written `Cargo.toml` is its own `[workspace]`.
 - **The user's cargo config** (`~/.cargo/config.toml`, or `CARGO_HOME`) is left alone and applies to both commands, with its registry mirror, proxy and wrapper.
-- **Build output** is never read from `<out>/target`, by the check, the comparison or Run in the window (`conv_runner::newapp`, row 2894 N10). `cargo run` typed by the user still uses that folder. Each build folder holds a file `origin` naming its output folder, rewritten at every check.
+- **Build output** is never read from `<out>/target`, by the check, the comparison or Run in the window (`conv_runner::newapp`, N10). `cargo run` typed by the user still uses that folder. Each build folder holds a file `origin` naming its output folder, rewritten at every check.
 - **Disk space:** at every check, build folders are removed whose output folder is gone or that no check used for 30 days. Only a folder whose `origin` gives its own name is touched.
 - **`CONV_BUILD_DIR`:** an absolute folder outside `<out>` that takes the build folders instead (the C# `checks` use it too, so a test that runs the command itself does). `.cargo/config.toml` of this repository points tests (and `cargo run`) at `target/output-builds`.
 - A command gets only the environment variables of `CHECK_ENV` (plus `NETWORK_ENV` for a download) in `conv-core/src/verify.rs`. Relative entries, and entries inside `<out>`, are dropped from `PATH` and from the folder variables, so no tool is run from the output folder.
@@ -363,7 +363,7 @@ A server that times out, refuses the connection or is refused (remote or cloud m
 
 The C# converter adds the setting `behaviours` (why no request may be sent: a pipeline behaviour that is not a plain validation behaviour, or its registration) to the facts of every source file; while it is set no request is sent to a handler (CONVERSION_RULES 2.15a).
 
-## Row 2890 third part and row 2898
+## CORS, input filters and related behaviour
 
 - `RouteAccess.around` has a new step kind `request body` (converted, or not converted with the
   reason).
@@ -373,41 +373,41 @@ The C# converter adds the setting `behaviours` (why no request may be sent: a pi
   `not read for safety: test project <path>`.
 - `Counts::sentence` and `REPORT.md` say "converted", "written, please check", "left for you". The
   JSON keys (`converted`, `needs_review`, `manual`) did not change.
-- Row 2991: the terminal, `REPORT.md` and the window give the same four plain lines
+- The terminal, `REPORT.md` and the window give the same four plain lines
   (`shares::plain`): addresses that answer; API code converted, written and left; not part of an API,
   taken over and the total of all three; what to do next. `REPORT.md` lists under "What each address
   waits for" every known blocker. The old total (`Counts::sentence`) stays.
 
 
-Row 2890: a generated app whose C# program allows any origin, header and method passes every
+A generated app whose C# program allows any origin, header and method passes every
 request through `conv_runtime::cors_any` (CONVERSION_RULES 2.13g).
 
-Row 2890: where the registered filter of CONVERSION_RULES 2.13h answers a refused input, a
+Where the registered filter of CONVERSION_RULES 2.13h answers a refused input, a
 generated route without `[ApiController]` answers 422 `application/json`
 `{"errors":{"name":["message"],"bound":[]}}` before the action; 415 with no body for a content type
 that is not read; 501 for a form content type on an action with no body parameter.
 
-## The database module of a generated project (row 2901)
+## The database module of a generated project
 
 - Files: `src/conv_db.rs`, `mod conv_db;` and the driver crates in `Cargo.toml`; only for a project with a certain database.
 - `connection_string(name, fallback)`: `ConnectionStrings__<name>`, then `appsettings.<environment>.json`, then `appsettings.json`, then the fallback.
 - `Db::open(address)` takes a .NET connection string. An unknown part is an error with its name, never its value.
 - `session()`, `begin(serializable)`, `commit`, `rollback`, `fetch`, `execute`, `param(n, kind)`; errors are `Unique`, `Settings`, `Other`.
 - `address(keys, fallback)`: the first of the source's configuration keys that has a value (environment with `__`, then the settings files), else the fallback. `connection_string` is `address` with one `ConnectionStrings:` key.
-- `Context<C>::new(keys, fallback)` and `fetch(sql, values)`: the `DbContext` of one request (row 2905). Setting `data_model` carries tables and the address to the rules.
+- `Context<C>::new(keys, fallback)` and `fetch(sql, values)`: the `DbContext` of one request. Setting `data_model` carries tables and the address to the rules.
 
-Row 2909: a generated route with a body answers 400 for a value `System.Text.Json` would not
+A generated route with a body answers 400 for a value `System.Text.Json` would not
 read (the table in CONVERSION_RULES 2.13f), and takes a number written as text where the type is a
 number. A query `int` or `long` also takes `0x1F`, `#1F` and `&h1F`.
 
-- Writes (row 2920): `Context<C>` also has `execute(sql, values)`, `begin(serializable)`, `commit()`, `rollback()`, `begin_save() -> bool` (true: began here, so commit here). A context dropped with a transaction open never commits.
+- Writes: `Context<C>` also has `execute(sql, values)`, `begin(serializable)`, `commit()`, `rollback()`, `begin_save() -> bool` (true: began here, so commit here). A context dropped with a transaction open never commits.
 
-## Row 2921: database, login and read-through set-up
+## Database, login and read-through set-up
 
-On (`KARAN_REVIEWED_ROW_2921`, rule book 2.13, "Row 2921"); login itself has its own switch (below). A written server whose source has JWT login that is **not converted** answers **501 to every request with an `Authorization` header**, stops at start when an `Authentication__` variable is set, and stops at start when the configured database provider is not the one it was built for. `around` of a route may hold `walk of the code` with why the address did not open.
+On (`REVIEWED_STARTUP`, rule book 2.13, "Database, login, read-through"); login itself has its own switch (below). A written server whose source has JWT login that is **not converted** answers **501 to every request with an `Authorization` header**, stops at start when an `Authentication__` variable is set, and stops at start when the configured database provider is not the one it was built for. `around` of a route may hold `walk of the code` with why the address did not open.
 
-## Row 2914: login
+## Login
 
 With a login converted, `report.json` `sharing.settings[]` (`{name, what, missing}`, absent otherwise) names each setting the written app reads, never a value; `REPORT.md` lists them under "Before you share this app" with how to run the app, and the command line names them.
 
-On (`KARAN_REVIEWED_LOGIN`, rule book 2.17); routes that write open only for a SQLite or PostgreSQL project (rule book, "Saving"). A written server whose login is converted takes the signing key from the setting the source names, stops at start when it is missing or fails the source's own check, answers 401 and 403 as JwtBearer does (also 401 when the source's `OnTokenValidated` refuses the user, and 500 when its query fails), and has no 501 for `Authorization`. The `why` of such a route is `the token is checked before the action, as `[Authorize]` asks`.
+On (`REVIEWED_LOGIN`, rule book 2.17); routes that write open only for a SQLite or PostgreSQL project (rule book, "Saving"). A written server whose login is converted takes the signing key from the setting the source names, stops at start when it is missing or fails the source's own check, answers 401 and 403 as JwtBearer does (also 401 when the source's `OnTokenValidated` refuses the user, and 500 when its query fails), and has no 501 for `Authorization`. The `why` of such a route is `the token is checked before the action, as `[Authorize]` asks`.

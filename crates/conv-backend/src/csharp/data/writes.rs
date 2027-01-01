@@ -1,4 +1,4 @@
-//! What may be written (row 2920): per table, the column the database fills,
+//! What may be written: per table, the column the database fills,
 //! the tables it points to, and why no write of it is converted. A write that
 //! is not exactly EF's is worse than none, so a doubt refuses it.
 

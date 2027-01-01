@@ -1,4 +1,4 @@
-// Row 3067: the same steps in the old Angular build and in the converted React
+// The same steps in the old Angular build and in the converted React
 // build, one after the other on the same address, each against a fresh copy of
 // the same made-up database; then what differs.
 //   node spikes/a7/compare.mjs <old dist> <new dist> <api binary> <run folder> [out.json] [only,names]

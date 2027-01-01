@@ -1,4 +1,4 @@
-// Row 3024 (L13): what EF Core says when a trigger does `ROLLBACK; BEGIN TRAN`.
+// L13: What EF Core says when a trigger does `ROLLBACK; BEGIN TRAN`.
 // The trigger is not named in the model; keys are given, so no OUTPUT is sent.
 using Microsoft.EntityFrameworkCore;
 

@@ -1553,7 +1553,7 @@ public class Together
     }
 }
 
-// ---- source text never becomes code (security review, row 2768) ----
+// ---- source text never becomes code (security review) ----
 
 /// The identifiers of every written file: comments and strings are not code.
 fn idents(converted: &Converted) -> BTreeSet<String> {
@@ -1677,7 +1677,7 @@ fn code_that_fails_the_safety_check_becomes_a_stub_or_stops_the_run() {
     assert!(why.contains("src/A.rs"), "{why}");
 }
 
-// ---- what closes every route (security review, row 2768) ----
+// ---- what closes every route (security review) ----
 
 /// Whether the plain action is served, and what the report says closed the
 /// routes.
@@ -2283,7 +2283,7 @@ fn code_that_does_more_than_schema_work_stays_manual() {
     }
 }
 
-/// Row 2804: rules record what each statement became, holes carry what the
+/// Rules record what each statement became, holes carry what the
 /// source does, and the model is told how to answer 204.
 #[test]
 fn statements_are_accounted_for_by_rule_and_numbered_for_the_model() {
@@ -2342,7 +2342,7 @@ fn statements_are_accounted_for_by_rule_and_numbered_for_the_model() {
     );
 }
 
-/// Row 2969: a start value is read with what its literal holds.
+/// A start value is read with what its literal holds.
 #[test]
 fn a_start_value_of_spaces_is_not_empty_text() {
     let done = convert(&one(

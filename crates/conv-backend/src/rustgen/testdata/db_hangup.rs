@@ -1,4 +1,4 @@
-//! Row 3024 (M3) on the databases that `sqlx` speaks to: a caller hangs up
+//! M3 on the databases that `sqlx` speaks to: a caller hangs up
 //! while its statement runs or waits. Are later requests answered, and what is
 //! left on the server? Every check is printed.
 #![allow(dead_code)]

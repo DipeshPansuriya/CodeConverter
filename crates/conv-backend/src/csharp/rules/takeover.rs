@@ -1,4 +1,4 @@
-//! Which functions are not API code (rows 2991): those the project proves are
+//! Which functions are not API code: those the project proves are
 //! never behind an address, and those the new program does by itself because
 //! the converter read them. An unsure one is left out, and stays API code.
 

@@ -51,10 +51,10 @@ pub(in crate::csharp) struct Application {
     pub(super) constants: BTreeMap<String, String>,
     /// What is checked of a body before an action.
     pub(super) inputs: Inputs,
-    /// The walk of each action (row 2921): `file|class|method|line` and why it may
+    /// The walk of each action: `file|class|method|line` and why it may
     /// not open, empty when it touches nothing that keeps it closed.
     pub(super) reach: BTreeMap<String, String>,
-    /// The same for a route that writes, with saving reviewed (row 2983).
+    /// The same for a route that writes, with saving reviewed.
     #[serde(default)]
     pub(super) reach_writes: BTreeMap<String, String>,
     /// The actions whose token goes all the way (the hang-up rule), keyed as
@@ -82,13 +82,13 @@ pub(in crate::csharp) struct Application {
 }
 
 impl Application {
-    /// Whether an acceptance of row 2921 is used in this project.
+    /// Whether a startup acceptance is used in this project.
     pub(super) fn accepted_2921(&self) -> bool {
         self.setup.login || self.setup.database.is_some() || !self.pipeline.through.is_empty()
     }
 }
 
-/// With row 2921 on every action is walked: no address opens to the public on
+/// With the startup acceptances on, every action is walked: no address opens to the public on
 /// the set-up alone. With it off no acceptance is in use and nothing changes.
 fn walked_at_all(application: &Application) -> bool {
     setup::walk_all() || application.accepted_2921() || super::fast::opens()
@@ -929,7 +929,7 @@ pub(in crate::csharp) fn application(
             .filter(|s| s.kind == "save hook")
             .map(|s| s.name.clone())
             .collect();
-        // The one transaction behaviour read whole (row 2983).
+        // The one transaction behaviour read whole.
         let converted: Vec<String> = match super::saving::opens() && out.pipeline.writes.len() == 1
         {
             true => out.pipeline.writes.keys().cloned().collect(),
@@ -1131,7 +1131,7 @@ pub(super) fn of_route(
         let at = file.project.path(&class.id).unwrap_or_default();
         let line = method.span.start_line;
         let key = format!("{at}|{}|{}|{line}", class.name, method.name);
-        // A route that writes is read for what a write is for (row 2983).
+        // A route that writes is read for what a write is for.
         let dialect = file.project.facts().map(|f| f.dialect());
         let saving = writes && super::saving::opens_on(dialect);
         let reach = match saving {
@@ -1144,13 +1144,13 @@ pub(super) fn of_route(
             // Login converted (mode B): the caller is the verified one, so
             // reading it does not close. `READS_CALLER` is the whole walk
             // saying that nothing on the way writes, so for a GET no save
-            // hook runs either (row 2914, part 4).
+            // hook runs either (part 4).
             Some(why)
                 if only_get && application.setup.jwt.is_some() && why.starts_with(READS_CALLER) =>
             {
                 unsaved(&mut out);
             }
-            // A route that writes, saving reviewed (row 2983): that it writes
+            // A route that writes, saving reviewed: that it writes
             // and who calls is what it is for. The walk still closes on what
             // it does not follow and on more of the request than the caller.
             Some(why)
@@ -1198,7 +1198,7 @@ pub(super) fn of_route(
 }
 
 /// Whether the walk of this route that writes, saving reviewed, met a read of
-/// who calls (row 2983). The converted code then has to read it too.
+/// who calls. The converted code then has to read it too.
 pub(super) fn reads_caller(
     file: &File<'_, '_>,
     application: &Application,

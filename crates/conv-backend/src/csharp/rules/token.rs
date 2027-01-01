@@ -1,5 +1,5 @@
-//! The token writer and the password hasher of the app, by exact shape (row
-//! 2914). The whole project is read once, as the set-up of the writer stands in
+//! The token writer and the password hasher of the app, by exact shape.
+//! The whole project is read once, as the set-up of the writer stands in
 //! another file than the writer; what is found goes to each file as one fact.
 //! Names are free; every other token must be the one of the shape. No key is
 //! kept: the signing key and the key of old password rows come from settings.
@@ -488,7 +488,7 @@ pub(in crate::csharp) fn found(project: &Sources, files: &BTreeSet<String>) -> O
 }
 
 /// Whether `class` is the hasher, whose body is written by rule and only reads
-/// what it is given. Only while account handlers are written (row 3025).
+/// what it is given. Only while account handlers are written.
 pub(super) fn is_hasher(project: &super::types::Project<'_>, class: &Symbol) -> bool {
     project.accounts()
         && project.token().is_some_and(|found| {
@@ -518,7 +518,7 @@ impl Found {
 
 /// The classes of `found` the walk of the code does not read, as their bodies
 /// are written by rule: each by its file and where it starts. The hasher only
-/// while account handlers are read (row 3025).
+/// while account handlers are read.
 pub(super) fn written_at(found: &str, database: Option<Dialect>) -> Vec<(String, usize)> {
     let Ok(found) = serde_json::from_str::<Found>(found) else {
         return Vec::new();
@@ -644,7 +644,7 @@ fn hashed(rounds: u32, word: &str) -> String {
 
 fn checked(hasher: &Secrets, word: &str, kept: &str, salt: &str, open: bool) -> String {
     // A missing setting is an error of the set-up. `not_converted` would also
-    // stub every writer that checks a password (row 3025).
+    // stub every writer that checks a password.
     let missing = match open {
         true => "internal",
         false => "not_converted",
@@ -686,7 +686,7 @@ pub(super) fn hashes_passwords(found: &str) -> bool {
 
 /// The set-up of the login with the key of the old password rows asked for as
 /// the signing key is: without it the program does not start, where otherwise
-/// only the old users fail and the answer tells them apart (row 3025, A3).
+/// only the old users fail and the answer tells them apart (A3).
 pub(super) fn at_start(found: &str, options: &str) -> Option<String> {
     let old = serde_json::from_str::<Found>(found).ok()?.hasher?.old;
     let before = "        let mut options =";

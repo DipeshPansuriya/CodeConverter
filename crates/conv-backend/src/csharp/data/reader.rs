@@ -1,5 +1,5 @@
-//! A service that reads through the request's own context after the save (row
-//! 2920): `ProfileReader.ReadProfile` of RealWorld. The class is read whole from
+//! A service that reads through the request's own context after the save:
+//! `ProfileReader.ReadProfile` of RealWorld. The class is read whole from
 //! the syntax tree, and only these are taken: reads without tracking; reads with
 //! tracking of which only a key of an included collection is asked (the tracker
 //! and the database agree on those after a save); calls to what `reader_call`

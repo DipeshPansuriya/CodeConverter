@@ -1,4 +1,4 @@
-//! The set-up method that registers the JWT bearer login (row 2921, rule book
+//! The set-up method that registers the JWT bearer login (rule book
 //! 2.13e). Reading it makes login neutral for a request **without** an
 //! `Authorization` header and nothing more: such a request gets 501
 //! (`start.rs`). What that rests on, read in the source of ASP.NET Core 10:

@@ -710,7 +710,7 @@ mod setting_tests {
         vec![serde_json::from_value(file).unwrap()]
     }
 
-    /// Row 2914: each setting the written login reads, by name.
+    /// Each setting the written login reads, by name.
     #[test]
     fn the_settings_of_the_written_login_are_named() {
         let text = r#"
@@ -742,7 +742,7 @@ let conv_key = crate::conv_auth::setting("PasswordHasher:LegacyKey").ok();
         assert!(super::login_settings(&written(plain)).is_empty());
     }
 
-    /// Row 2914, P1: the database module of the written app builds a name from
+    /// P1: The database module of the written app builds a name from
     /// a template. That is not a setting.
     #[test]
     fn a_template_of_the_database_module_is_no_setting() {
@@ -763,7 +763,7 @@ match crate::conv_db::address(&["ConnectionStrings:Kind"], None) {
         );
     }
 
-    /// Row 2914, P2: a text of the source is not a setting name, and a name
+    /// P2: A text of the source is not a setting name, and a name
     /// that is not a plain one is not printed, in whole or in part.
     #[test]
     fn a_text_of_the_source_is_not_printed_as_a_setting() {

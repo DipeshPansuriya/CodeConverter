@@ -1,4 +1,4 @@
-// Row 2966. ../cases.tsv: name, fault, steps "op,slug,commentId,person" (space between steps).
+// ../cases.tsv: name, fault, steps "op,slug,commentId,person" (space between steps).
 // Create ops ("comnew", "artnew") name a payload of ../payloads.json instead of a slug;
 // "name@x" puts x for {n} in its texts. RW_CASES names another case file.
 //   left    <engine> <base> <out>          row counts of the race database

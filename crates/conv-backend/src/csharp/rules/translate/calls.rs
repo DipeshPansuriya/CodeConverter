@@ -1,5 +1,5 @@
-//! A call of a static or extension method that another file declares (row
-//! 2920): the method C# binds, or nothing.
+//! A call of a static or extension method that another file declares:
+//! the method C# binds, or nothing.
 
 use conv_core::model::{Symbol, SymbolKind};
 use tree_sitter::Node;

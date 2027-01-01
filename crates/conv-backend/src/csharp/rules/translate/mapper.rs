@@ -1,4 +1,4 @@
-//! A Mapperly mapper (row 2919): `partial T Name(S source)` of a `[Mapper]`
+//! A Mapperly mapper: `partial T Name(S source)` of a `[Mapper]`
 //! class, only for members of one name and one plain type. An attribute or an
 //! option not named here leaves a stub.
 

@@ -181,6 +181,7 @@ fn nothing_can_be_sent_and_other_loopback_ports_are_closed() {
     let script = r#"
 nc -z -w2 127.0.0.1 "$1" 2>/dev/null && echo "LEAK loopback port"
 nc -z -w2 ::1 "$1" 2>/dev/null && echo "LEAK loopback v6"
+nc -z -n -w2 ::ffff:127.0.0.1 "$1" 2>/dev/null && echo "LEAK loopback mapped v4"
 nc -z -w2 0.0.0.0 "$1" 2>/dev/null && echo "LEAK any address"
 nc -z -w2 192.0.2.1 80 2>/dev/null && echo "LEAK internet"
 curl -s -m3 http://example.invalid/ && echo "LEAK name"

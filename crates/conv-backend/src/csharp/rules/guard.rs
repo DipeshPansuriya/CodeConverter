@@ -428,8 +428,8 @@ fn call(file: &File<'_, '_>, program: &mut Program, node: Node<'_>, nested: bool
             return false;
         }
         if MAPPINGS.contains(&method) {
-            // The walk reads controller actions only: beside an acceptance of
-            // row 2921 no mapped handler opens, and so nothing does.
+            // The walk reads controller actions only: beside a startup
+            // acceptance no mapped handler opens, and so nothing does.
             let kept = file.index.settings.get(path::AROUND).map(String::as_str);
             let read = path::read(kept);
             if read.accepted_2921() || read.setup.jwt.is_some() {

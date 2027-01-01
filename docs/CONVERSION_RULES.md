@@ -1,6 +1,6 @@
 # Conversion rules: C# ASP.NET to Rust Axum (POC)
 
-Rule book for PLAN step 6 (Rust writer) and step 7 (C# rules). Owner: Mahesh. Row 2694. Date: 2026-12-22.
+Rule book for PLAN step 6 (Rust writer) and step 7 (C# rules). Date: 2026-12-22.
 If a shape is not here, do not invent one: leave a stub (`BE-X007`) and add the rule here first. A rule change updates this file in the same commit (PLAN 10).
 
 **How it was checked.** Rust shapes were built in a scratch project with rustc 1.100.1 and the exact crates of PLAN 8.2 (`cargo clippy -- -D warnings` clean, key behaviour called over HTTP). C# behaviour: **[doc]** = read on Microsoft Learn (list at the end); **[U]** = UNVERIFIED (.NET was not run).
@@ -269,7 +269,7 @@ pub type AppResult<T> = Result<T, AppError>;
 | `e.Message` / own status property | `e.message` / `e.status`; other members: X007 |
 | `try`/`finally` | run the `try` body in an `async` block, then the finally code, then return the result. `return` or `break` inside `try` makes it a hole |
 
-**Constructors (row 2879).** An `AppError` holds a status, a kind and a message. A constructor that keeps more than that is a stub (X007).
+**Constructors.** An `AppError` holds a status, a kind and a message. A constructor that keeps more than that is a stub (X007).
 
 | C# constructor | Output |
 |---|---|
@@ -517,7 +517,7 @@ EF Core's `[NotMapped]` on a request type closes nothing: neither the binder
 nor the JSON reader looks at it. If the project declares or aliases that name,
 it closes.
 
-#### 2.13e2 Which method is called (row 2911)
+#### 2.13e2 Which method is called
 
 A set-up or middleware method counts only when C# would call it: its name is no step or
 registration of the framework, it is a public or internal static method of a static class that is
@@ -526,7 +526,7 @@ namespace is global, around the call, imported by `using` / `global using` of th
 one that `ImplicitUsings` imports. Else the routes close. `<Using Include>` in a project file is not
 read (closes).
 
-#### 2.13i Settings keys and `AllowedHosts` (row 2911)
+#### 2.13i Settings keys and `AllowedHosts`
 
 One reader (`csharp/appsettings.rs`) for every settings key the converter looks at. As .NET:
 `appsettings.json` and `appsettings.{Environment}.json`, comments skipped, one trailing comma,
@@ -546,7 +546,7 @@ sections joined by `:`, no difference of case, a key twice is an error. What it 
 Source: [HostFilteringMiddleware](https://github.com/dotnet/aspnetcore/blob/main/src/Middleware/HostFiltering/src/HostFilteringMiddleware.cs),
 [JsonConfigurationFileParser](https://github.com/dotnet/runtime/blob/main/src/libraries/Microsoft.Extensions.Configuration.Json/src/JsonConfigurationFileParser.cs).
 
-#### 2.13j Finding the route, and route values (row 2911)
+#### 2.13j Finding the route, and route values
 
 `conv_runtime::front` stands before the router and rewrites the path to the registered route:
 
@@ -563,7 +563,7 @@ case, a path with a `.` or `..` segment (also `%2e`): 404 here, ASP.NET takes th
 ### 2.15 Minimal APIs and top-level statements (X013, X014)
 Each `MapGet`, `MapPost`, `MapPut`, `MapDelete`, `MapPatch` call, on the app or on a `MapGroup`, in top-level code or in a method, is a symbol (kind `endpoint`, id `path#MapGet "/x"~1`, or `path#Type.MapGet "/x"~1` inside a type; route text as written; `attributes` = its `MapGroup("..")` prefixes, outermost first; span = the call).
 
-POC: **X013**. Register the route (prefixes joined, template rules of 2.13, verb as mapped) with a handler that only returns `Err(AppError::not_converted("BE-X013"))`. Never drop it, never call the C# handler. A route or prefix that is not a string literal cannot be registered: X009, and the symbol stays Manual. Two mappings with one verb and shape: one handler (2.13). The prefixes are read over the whole project (row 2818, `csharp/mapped.rs`), from the start-up code through the project's own helpers, groups passed as parameters and endpoint classes found by reflection; FastEndpoints classes are read the same way. A prefix or pattern that the source does not say is not guessed: the route is not registered and is listed as "this route could not be read" with the unknown part. A mapping that names a method is no function of its own. `MapIdentityApi<T>()` under a known prefix registers its ten addresses (POST register, login, refresh, resendConfirmationEmail, forgotPassword, resetPassword, manage/2fa, manage/info; GET confirmEmail, manage/info; from [ASP.NET Core 10](https://github.com/dotnet/aspnetcore/blob/release/10.0/src/Identity/Core/src/IdentityApiEndpointRouteBuilderExtensions.cs)): they answer 501, never 404, and are listed one by one, not counted as addresses of the source (row 2928). Other framework route sets (`MapOpenApi`, health checks and the like, or `MapIdentityApi` under a prefix that is not known), Razor Pages, MVC views and Blazor components are listed as "found, not converted". A check counts only for the group or chain it is written on.
+POC: **X013**. Register the route (prefixes joined, template rules of 2.13, verb as mapped) with a handler that only returns `Err(AppError::not_converted("BE-X013"))`. Never drop it, never call the C# handler. A route or prefix that is not a string literal cannot be registered: X009, and the symbol stays Manual. Two mappings with one verb and shape: one handler (2.13). The prefixes are read over the whole project (`csharp/mapped.rs`), from the start-up code through the project's own helpers, groups passed as parameters and endpoint classes found by reflection; FastEndpoints classes are read the same way. A prefix or pattern that the source does not say is not guessed: the route is not registered and is listed as "this route could not be read" with the unknown part. A mapping that names a method is no function of its own. `MapIdentityApi<T>()` under a known prefix registers its ten addresses (POST register, login, refresh, resendConfirmationEmail, forgotPassword, resetPassword, manage/2fa, manage/info; GET confirmEmail, manage/info; from [ASP.NET Core 10](https://github.com/dotnet/aspnetcore/blob/release/10.0/src/Identity/Core/src/IdentityApiEndpointRouteBuilderExtensions.cs)): they answer 501, never 404, and are listed one by one, not counted as addresses of the source. Other framework route sets (`MapOpenApi`, health checks and the like, or `MapIdentityApi` under a prefix that is not known), Razor Pages, MVC views and Blazor components are listed as "found, not converted". A check counts only for the group or chain it is written on.
 
 Handler names are `map_{verb}_{words of the prefixes and the route}` (`MapGet("/todos/{id}")` is `map_get_todos_id`, `MapGet("/")` is `map_get_root`), with `_2` when taken.
 
@@ -577,13 +577,13 @@ A route template joins the prefixes and the route, empty segments dropped. Const
 
 A top-level local function is a symbol (kind `function`): **X014**, stub `pub fn Name() -> AppResult<()>`. All other top-level statements are listed once per file with their lines (X014).
 
-#### 2.15a Handlers that are methods (`rules/handlers.rs`, row 3006)
+#### 2.15a Handlers that are methods (`rules/handlers.rs`)
 A mapping that names a **public static method** gets the handler `route_{Class}_{Method}`; the method itself is converted like any other. A lambda is still X013.
 - **Return types** `IResult`, `Results<..>`, `Ok<T>`, `Created<T>`, `NoContent`, `NotFound`, `BadRequest`, `UnauthorizedHttpResult`, `Conflict`, `UnprocessableEntity`, also in `Task`/`ValueTask`. **Helpers** of `TypedResults`/`Results`: `Ok`, `NoContent`, `NotFound`, `BadRequest`, `Unauthorized`, `Conflict`, `UnprocessableEntity`, `Created(string, value)`. No problem body; a value is JSON, a string too; a null value writes no body.
 - **Binding**: route (by name), else query, for `string`, `bool`, `int`/`long`, `Guid`; several values are joined with `,`; `T?` and a literal default may be missing, else 400 with no body; a constrained route value is 404. `ISender`/`IMediator` from the services; `CancellationToken` is dropped. A project class is the JSON body: 415 for another content type, else 400, with no body. Every other attribute or type refuses the handler with its code.
 - **Answers**: `string` is `text/plain`; an object is JSON 200; nothing is an empty 200; HEAD on a GET is 405.
 - **Stays closed** (the report says why): any check or filter on the mapping or its groups, `AllowAnonymous`, another attribute on the method, sign-in set up, a shared or conditional route, a walk of the code that is not clean.
-- **Switch** `KARAN_REVIEWED_MINIMAL_API` is `false`: every such route answers 501 until karan-security has looked. Behind it too: the start-up gate takes a program that maps without controllers, and nested `MapGroup`.
+- **Switch** `REVIEWED_MINIMAL_API` is `false`: every such route answers 501 until the security reviewer has looked. Behind it too: the start-up gate takes a program that maps without controllers, and nested `MapGroup`.
 - **Walk** (only while these handlers are judged): the result types above, in a file with `using Microsoft.AspNetCore.Http.HttpResults;`, and the helpers above of `TypedResults`/`Results` are known; a project type or member of the same name is read as the project's.
 - Judge: `spikes/b2m` (43 same, 3 stricter, 0 more lenient, 31 refused, with the switch on). Stricter: `on=TRUE`, a `null` or repeated property of a body.
 
@@ -594,7 +594,7 @@ The converter does not evaluate `#if` conditions. The first branch counts as com
 - A route of a controller or action declared inside `#if` answers 501 (2.13).
 - Types, fields, properties and enum members marked `#else` are not emitted when an unmarked one has the same name; else they are emitted as usual.
 
-**Several programs in one solution** (2.13k, `csharp/hosts.rs`, row 2997). A program is a web,
+**Several programs in one solution** (2.13k, `csharp/hosts.rs`). A program is a web,
 worker or console project that holds its own `Program.cs`; test, Aspire and browser projects are
 not programs. A program is built from its folder and the projects it reaches by
 `ProjectReference`. With two or more, **one Rust app** is written, for the program with the most
@@ -611,7 +611,7 @@ not found; a `Compile Include`, `Import`, `Link` or `Reference` item or a shared
 application part. A step that a library writes outside a method the program calls (a filter or a
 behaviour it registers) still counts for every program that references it: it only closes.
 
-*A program in front* (row 3020). A login may be done by another program that forwards to the one
+*A program in front*. A login may be done by another program that forwards to the one
 converted. **No route of the converted program opens**, and the reason names that program, when
 another program (web, console, worker or Aspire host; test and browser projects apart) holds a
 reverse proxy (`ReverseProxy`, `HttpForwarder`, `MapForwarder`, `Ocelot`, `Yarp`, `ProxyKit`,
@@ -656,7 +656,7 @@ start value, and the class has no base and no constructor. A validator reads suc
 backing field. A route with such a body opens only once the class also counts as readable.
 
 **Each value of a body is read as .NET reads it, or refused.** `System.Text.Json` with ASP.NET's
-web defaults, judged by the same calls on ASP.NET 10 (row 2909). Checked before the reader here:
+web defaults, judged by the same calls on ASP.NET 10. Checked before the reader here:
 
 | Type | Taken |
 |---|---|
@@ -790,11 +790,11 @@ Named differences: an integer written as `0x1F`, `#1F` or with a trailing NUL is
 reads it); a request with a form content type to an action with parameters and no body answers 501
 (ASP.NET would also take values from the form).
 
-**Row 2921: database, login, read-through** (on since the security review:
-`KARAN_REVIEWED_ROW_2921 = true`, `rules/setup.rs`; `KARAN_REVIEWED_LOGIN = true`,
-`rules/auth.rs`, since its review at 33007ac, so a login that is read in full is
+**Database, login, read-through** (on since the security review:
+`REVIEWED_STARTUP = true`, `rules/setup.rs`; `REVIEWED_LOGIN = true`,
+`rules/auth.rs`, since its security review, so a login that is read in full is
 converted and routes that only read may ask for it; routes that write open only as
-"Saving" says, row 3018). An address opens only when everything below holds for it; in doubt it
+"Saving" says). An address opens only when everything below holds for it; in doubt it
 answers 501.
 
 - *Database set-up method* (`setup/database.rs`): `this IServiceCollection,
@@ -820,10 +820,10 @@ answers 501.
   answers 501.
 - *Reach walk*: with any of the three in use, every action is walked
   (`rules/public.rs`), and an address opens in one of two modes.
-  - **A, login not converted** (switch `KARAN_REVIEWED_ROW_2921`): only an
+  - **A, login not converted** (switch `REVIEWED_STARTUP`): only an
     action the walk calls clean, and only for a request without
     `Authorization`.
-  - **B, login converted in full** (also `KARAN_REVIEWED_LOGIN`): the caller is
+  - **B, login converted in full** (also `REVIEWED_LOGIN`): the caller is
     the verified one, so a walk that says only "reads who calls" does not close,
     for an address that answers `GET` only. That answer means: nothing on the
     way writes, the code was followed, and of the request only the caller is
@@ -847,8 +847,8 @@ answers 501.
     modes unless the walk is clean: for an address that reads the caller it is
     not yet lifted, though nothing on its way writes.
 
-**Statements written in `Program.cs` itself** (row 3009, `rules/setup/program.rs`; `KARAN_REVIEWED_PROGRAM` is
-`false`: none of this is on until karan-security has reviewed it). With the switch on these are accepted, each only
+**Statements written in `Program.cs` itself** (`rules/setup/program.rs`; `REVIEWED_PROGRAM` is
+`false`: none of this is on until the security reviewer has reviewed it). With the switch on these are accepted, each only
 as written here; the walk still decides every address:
 - `AddDbContext<C>(o => o.UseSqlite|UseNpgsql|UseSqlServer(builder.Configuration.GetConnectionString("..")))`, the
   one registration of the project, with the provider of the data layer; a second lambda may only hold
@@ -962,7 +962,7 @@ a lambda or a method not called that way, and a service registered twice. **Clos
 registration whose service cannot be read, `Scan`, `Decorate`, `ServiceDescriptor`, a third-party
 container.
 
-**An interface of the context** (row 3007, `data/layers.rs` `faces`): `IStoreContext` over the
+**An interface of the context** (`data/layers.rs` `faces`): `IStoreContext` over the
 `DbContext` of the data model is that context itself, registered as
 `Add{Scoped,Transient}<I>(p => p.GetRequiredService<C>())` (or `GetService`, of the lambda's own
 parameter and nothing more), or as `Add{Scoped,Transient}<I, C>()`. The second form makes a second
@@ -971,7 +971,7 @@ context object in .NET, so it is taken only where nothing in the program's data 
 member or a member marked `new`; an interface (or a base of it) that gives a member a body, or has
 a base outside the project other than `IDisposable` and `IAsyncDisposable`.
 
-**A generic repository** (row 3007, `data/generics.rs`): a generic class with one type parameter
+**A generic repository** (`data/generics.rs`): a generic class with one type parameter
 that asks its context for `Set<T>()`, with the generic interfaces and classes it shares a base list
 with. For each class of the project used as `T`, one ordinary class is made from the template's own
 text (`Repository_Category`, `IRepository_Category`, and `RepositoryBase_Category` without the
@@ -985,7 +985,7 @@ asked at every use: all must mean one, and the made class writes it in full wher
 would not mean it); `T` with a
 `new` member, an explicit interface member or an operator.
 
-**`FindAsync`** (row 3026): `context.Items.FindAsync(..)` or `context.Set<Item>().FindAsync(..)`, values bare or in
+**`FindAsync`**: `context.Items.FindAsync(..)` or `context.Set<Item>().FindAsync(..)`, values bare or in
 `new object[] { .. }` or `[..]` (a token only after a list; after bare values it is one more key value and EF throws),
 composite keys in the model's order. As EF: the tracked object of the key first, else the row the database has, else
 `null`. An entity with a global filter is refused, so the difference between the two (no filter on a tracked hit) does
@@ -993,7 +993,7 @@ not arise. Refused: a body that saves (but for the loop shape of the writes), an
 body, a value whose type is not the key column's (also a nullable one). The row found is not given to the tracker: it
 is not one a later save writes.
 
-**A predicate parameter** (row 3026): a `public` method `(Expression<Func<E, bool>> p [, CancellationToken t])` whose
+**A predicate parameter**: a `public` method `(Expression<Func<E, bool>> p [, CancellationToken t])` whose
 whole body is one query of a context set with `p` in it once, as `Where(p)` or as the argument of `AnyAsync`,
 `CountAsync`, `First..`, `Single..`; `Where`, `OrderBy..`, `Include..`, `AsNoTracking` as written. The query is written
 at the caller, with the caller's lambda: locals and parameters are values of the caller. Refused: an argument that is
@@ -1019,7 +1019,7 @@ service (ASP.NET refuses that; the lifetime is never widened). A body that uses 
 stays a stub. A call is written only for a public method whose parameters are copied values.
 The guards of 2.13 are judged first and are not changed by wiring.
 
-**Ardalis specifications** (row 3028, `data/specifications.rs`; package 10.0.0, read by running it): a generic
+**Ardalis specifications** (`data/specifications.rs`; package 10.0.0, read by running it): a generic
 repository over `RepositoryBase<T>` with only its constructor. Each call with a specification becomes the chain the
 package runs, as one method of the made class: every `Where` joined with AND; `AsNoTracking`; `Include`/`ThenInclude`;
 `OrderBy` then `ThenBy` (a second `OrderBy` throws in the package: refused); `Skip`/`Take` after ordering, a negative
@@ -1028,16 +1028,16 @@ value left out; `CountAsync` and `AnyAsync` take the conditions only. Also `List
 report: `Search`, `Select` (`Specification<T, TResult>`), post-processing, caching, include strings, a subclass or
 generic specification, other members, a condition around `Query`, a name that is not a parameter, a specification used
 for anything but repository calls, a repository that does more than hand on its context, a repository or
-specification declared in more than one part (row 3043). Paging without an order
+specification declared in more than one part. Paging without an order
 is run as
 EF sends it (W024); the query rules below do the same.
 
-### 2.17 Login: tokens, passwords, access (rows 2910, 2914)
+### 2.17 Login: tokens, passwords, access
 
-On (`KARAN_REVIEWED_LOGIN`, `rules/auth.rs`); it also needs `KARAN_REVIEWED_ROW_2921` (on),
+On (`REVIEWED_LOGIN`, `rules/auth.rs`); it also needs `REVIEWED_STARTUP` (on),
 which reads the login set-up method. Where the login is not converted no token or password code is
 written, and where the login set-up is read a request with an `Authorization` header answers 501.
-Routes that write open only as "Saving" below says (row 3018).
+Routes that write open only as "Saving" below says.
 
 **What is written** when the set-up method, `AddJwtBearer` and the pipeline are all known:
 `src/conv_auth.rs` with its crates; `conv_login_options()`, run at start, which reads the key (and
@@ -1047,7 +1047,7 @@ it is missing or fails the app's own check; a check in front of each written han
 nobody; `HEAD` on a `GET` route goes on to the 405). `[Authorize]` of the class, of its base
 classes and of the action count, `[AllowAnonymous]` wins; an `override` action stays closed.
 With a database the verified claims are set around the handler (`conv_db::SIGNED_IN`), which
-`signed_in_claims` and `Caller` read; no header is read anywhere else. The walk of row 2921 reads
+`signed_in_claims` and `Caller` read; no header is read anywhere else. The walk of the startup acceptances reads
 controllers without their lone `[Authorize..]` lists, which are enforced.
 **Order:** `UseAuthentication` then `UseAuthorization`, each once; else login stays at 501.
 **Not converted, login stays closed:** every event but the three below, a key
@@ -1226,7 +1226,7 @@ Source nested deeper than 48 levels (a sum of hundreds of terms, a long member c
 
 Every `PackageReference` and `GlobalPackageReference` is looked up in one table (`conv-backend/src/csharp/packages.rs`): a Rust crate with its licence, own runtime code, not needed (build, tests, developer host), or no equivalent. A package that is not in the table is listed as no equivalent. The table is a statement of intent: a mapped crate or own code that is not written yet is said so in the effect, and no crate is added to the new project by it.
 
-## 3.10 The database (row 2901)
+## 3.10 The database
 
 - **Model:** read from the source only (`csharp/data`): `DbContext` and `DbSet<T>`, attributes, EF Core's conventions, `OnModelCreating` and `IEntityTypeConfiguration<T>`; owned types, shadow foreign keys, delete behaviour, unique indexes, enum and UTC converters, global filters (kept as written).
 - **Not certain:** anything not understood marks the entity with the reason: many-to-many without a join class, one-to-one with no clear dependent side, unknown calls, attributes, converters or base classes, the tables of ASP.NET Identity. Nothing may be generated for such an entity.
@@ -1234,7 +1234,7 @@ Every `PackageReference` and `GlobalPackageReference` is looked up in one table 
 - **Module:** `src/conv_db.rs` and its crates (`sqlx`, or `tiberius` with `bb8-tiberius`, exact versions) are written only for a certain dialect and at least one certain entity. It is fixed text of the writer; the safety check takes it only unchanged, byte for byte. It never creates, changes or migrates a table.
 - **Proof:** `cargo test -p conv-backend` compares the model with schema text EF Core made. Engines: `cargo test -p conv-backend --lib rustgen::data -- --include-ignored` (PostgreSQL also needs `CONV_TEST_PG`, a .NET connection string of a throwaway server). SQL Server: compiled only.
 
-## 3.11 The injected DbContext and read queries (row 2905)
+## 3.11 The injected DbContext and read queries
 
 - **Context:** a constructor that takes a `DbContext` of the data model is built. The value is `conv_db::Context<C>`, one per request scope (EF's scoped context): address read and session opened at the first statement. A second statement while one runs is an error, as in EF. A singleton that takes a context stays a stub.
 - **Address:** the argument of `UseSqlite` / `UseNpgsql` / `UseSqlServer`: `GetConnectionString("n")`, `configuration["key"]`, a local set once, `??`, a literal fallback, asked in the source's order. Design-time factories are left out. Any other shape, two different addresses, or lazy loading proxies, a command, connection, materialization or query interceptor, or `ReplaceService`: no query is written.
@@ -1242,11 +1242,11 @@ Every `PackageReference` and `GlobalPackageReference` is looked up in one table 
 - **Conditions:** `&&`, `||`, a required `bool`, `!`, `==`, `!=`, `<`, `<=`, `>`, `>=` between a column and a value of the body (`int`, `long`, `bool`, `string`, `Guid`; order comparisons on integers only). Values are always bound.
 - **Null, as C# and EF:** `== null` is `IS NULL`; a value that may be null is asked at run time; `!=` on a nullable column adds `OR column IS NULL`.
 - **Stays a hole:** every other operator; client evaluation; `Count`, `Any`, `First`, `Single` or `Where` after paging; `!(a < b)`; an uncertain entity or one with a global filter; a converted or enum or owned value; `DateTime` with no converter outside PostgreSQL (EF gives no kind); decimal or double order on SQLite; a second tracked entity query in one body; `SaveChanges` and every write.
-- **Paging without an order** (row 3039): sent as EF sends it, `LIMIT`/`OFFSET` on SQLite and PostgreSQL, `TOP` or `ORDER BY (SELECT 1) OFFSET` on SQL Server; the report names the function (W024).
+- **Paging without an order**: sent as EF sends it, `LIMIT`/`OFFSET` on SQLite and PostgreSQL, `TOP` or `ORDER BY (SELECT 1) OFFSET` on SQL Server; the report names the function (W024).
 - **Differences from EF's text:** column order in the list; on PostgreSQL the alias is quoted. Rows are the same (`spikes/b2q/run.sh`).
 - **In memory:** `list.Select(x => ..).ToList()`; `rows?.Select(..).ToList() ?? new List<T>()` where `rows` came from `ToListAsync`.
 
-**Added by row 2913** (proof: `spikes/b2q/run.sh`, SQLite and PostgreSQL same as EF):
+**Added later** (proof: `spikes/b2q/run.sh`, SQLite and PostgreSQL same as EF):
 
 - `Include(x => x.Nav)` of a list or a single row, and `ThenInclude` of a single row under a list. One statement with joins, as EF writes it: the root is limited first when a list is joined; the order is the query's, then every key in the join order without its last column. One object for one row.
 - A navigation back that EF fills by itself must be out of JSON (on itself or on the list that holds it) and not read in the body.
@@ -1258,7 +1258,7 @@ Every `PackageReference` and `GlobalPackageReference` is looked up in one table 
 - A public `const` string, number or bool of another class of the project.
 - Not built: relations in `Where`/`OrderBy`, `Contains`, computed members, `IQueryable` extension methods, all writes.
 
-**A query chain of the project (row 2919).** An extension method with one
+**A query chain of the project.** An extension method with one
 parameter `this DbSet<T>` or `this IQueryable<T>`, returning `IQueryable<T>`,
 whose body is only `Include`, `ThenInclude`, `OrderBy`/`ThenBy` (also
 `Descending`) of one member and `AsNoTracking`, is read in place where it is
@@ -1269,7 +1269,7 @@ leaves the body a stub. The method itself stays as it was (a stub).
 EF orders an `Include` of two lists by only part of the last list's key, so
 the order of that list is the database's in EF too.
 
-**Computed members (row 2919).** A class with get-only computed properties gets
+**Computed members.** A class with get-only computed properties gets
 a written-out `Serialize`: members in the order the C# declares them, each
 computed one from its getter. It is never read from a request. A computed
 property with a `set` leaves the class not serialisable. Getter shapes added:
@@ -1277,7 +1277,7 @@ property with a `set` leaves the class not serialisable. Getter shapes added:
 `v.HasValue` of a local `int?` (and the like), and `v.HasValue && test` where
 the test reads `v.Value`.
 
-**A method that changes a list given to it (row 2919).**
+**A method that changes a list given to it.**
 `static void M(this IEnumerable<E> list, ..)` (also `List`, `IList`,
 `ICollection`) whose body is one `foreach (var x in list)` of `x.Member = ..`
 takes `&mut Vec<E>` and changes the objects where they are. It is called as
@@ -1285,7 +1285,7 @@ takes `&mut Vec<E>` and changes the objects where they are. It is called as
 caller's own afterwards. A use of `x` before the call other than reading a
 member or testing for `null` leaves a stub (a copy would not change).
 
-## 3.12 The current user, Mapperly mappers, `Any` in memory (row 2919)
+## 3.12 The current user, Mapperly mappers, `Any` in memory
 
 Only where the project has a database.
 
@@ -1298,7 +1298,7 @@ Only where the project has a database.
 - A tracked `Include` whose rows EF would also link back is allowed where the result is only compared with `null` or asked `v.List.Any(..)`, and the body never reads the linking property.
 - A registration written with the end of a namespace (`Features.Mapper`) is found where only one type ends so.
 
-## 3.13 Queries built step by step, projections, stub getters (row 2919)
+## 3.13 Queries built step by step, projections, stub getters
 
 - `var q = context.Set.AsNoTracking();`, then `q = q.Where(..)` (also inside `if`), then `q.CountAsync()` or
   `q.OrderBy..Skip..Take.Select(x => new T { .. }).ToListAsync()`. One statement per path, fixed text parts, values bound.
@@ -1310,7 +1310,7 @@ Only where the project has a database.
 - A class with a computed property whose getter is a stub is not written as JSON, so nothing calls the stub
   through its serialiser. Not covered: a converted getter that itself calls a stub.
 
-## 3.14 Saving (row 2920, first slice)
+## 3.14 Saving (first slice)
 
 A body with `SaveChangesAsync` is taken only where every tracked object can be followed; else it is a stub and the old app serves it.
 
@@ -1326,11 +1326,11 @@ A body with `SaveChangesAsync` is taken only where every tracked object can be f
 - Refused for a body: a save with nothing tracked and no change of its own (the changes were made elsewhere), a second tracked query, `Include`, an `OrDefault` row used with no such throw, navigation use, a key assigned, one key added twice or removed and added, a date not proven UTC (not SQLite), a call that could reach the context, `try`.
 - One copy per read, so a change EF would store later is refused where this body does not store it. In a project that saves, a body that sets a stored column or navigation (or calls `Add`, `Remove`, `Clear` and the like on a collection navigation) is a stub unless the object is new here (made, mapped, `AsNoTracking`) or is tracked by this body and a later `SaveChangesAsync` follows with no `return` or `throw` between. The same holds for a list-changing method (2.x) that sets a stored column, and for an entity's own method. A property EF does not store may still be set.
 
-## Saving: when a write may open (row 3018)
+## Saving: when a write may open
 
-On since karan-security's review (`KARAN_REVIEWED_SAVING = true`, `rules/saving.rs`; row 3005). A
+On since the security reviewer's review (`REVIEWED_SAVING = true`, `rules/saving.rs`). A
 route that writes opens only when the project's one certain database is in `OPEN_DIALECTS`:
-**SQLite and PostgreSQL** (rows 3005 and 3019). A SQL Server project, and a source whose database is not certain, keep
+**SQLite and PostgreSQL**. A SQL Server project, and a source whose database is not certain, keep
 every write closed; the reason of the route says so. A source that can use several providers and
 names one as its default is judged by that default, which is what the new app is built for.
 
@@ -1338,7 +1338,7 @@ names one as its default is judged by that default, which is what the new app is
 may do it was carried over from the source, **not proven**. An address whose converted code reads
 who calls without using it is a stub, and says that.
 
-## 3.15 Removes through the change tracker (row 2920, slice 1 of the saving design)
+## 3.15 Removes through the change tracker (slice 1 of the saving design)
 
 A body whose one tracked query has `Include` uses the tracker of `conv_db` (the older rules of 3.14
 do not follow that row as well).
@@ -1387,13 +1387,13 @@ row is copied. A lambda may not call, assign, fail or wait. `x.M!` is taken only
 method of one of those names. A call of one of these names on what is no field does not count as a
 call that could reach the context at a save.
 
-Beside the tracked `Include` query (row 3014): `ctx.Set.AddRange[Async](list.Select(x => new T { K = x }))`
+Beside the tracked `Include` query: `ctx.Set.AddRange[Async](list.Select(x => new T { K = x }))`
 over strings, before the one save. `T` is no class of the query, `K` is its only column and its key, text,
 given by the program, with no parent; SQLite or PostgreSQL. A key already tracked answers
 `InvalidOperationException`, as EF's `AddRange` does, and nothing is saved. The save is `save_ordinal`
 (DECISIONS 24), so only inside the proven transaction. Anything else refuses.
 
-## 3.16 Several tracked reads, then `Add` or `Remove` (row 2920, slice 2 of the saving design)
+## 3.16 Several tracked reads, then `Add` or `Remove` (slice 2 of the saving design)
 
 Taken: two or more `var x = await ctx.Set..First[OrDefault]Async(..)` without `Include`; then, as
 statements of the body or of one `if` of the body with no `else`, `x = new T { .. }` followed at once
@@ -1414,7 +1414,7 @@ Refused besides 3.15: `Include` on one of these reads, a navigation of a tracked
 tracked row, a tracked read after the save, two saves, a loop or `switch`, a table the override of
 `SaveChangesAsync` looks for, a service that may reach the context and is not one of 3.17.
 
-## 3.17 A service that reads through the context after the save (row 2920)
+## 3.17 A service that reads through the context after the save
 
 In a body of 3.16, a call that stands after the save may go to a service holding the same context
 when all of this holds (`data/reader.rs`, `translate/tracker.rs::reads`); anything else refuses.
@@ -1436,7 +1436,7 @@ RealWorld's `ProfileReader` is one, so follow add and follow delete convert.
 
 Not copied: the transaction of a pipeline behaviour around the handler. The save commits by itself.
 
-## 3.18 A new row with a key the database numbers (row 2920)
+## 3.18 A new row with a key the database numbers
 
 In a body of 3.16. RealWorld's comment create converts by it.
 
@@ -1452,7 +1452,7 @@ In a body of 3.16. RealWorld's comment create converts by it.
   that is in JSON refuses, as does such a list.
 - `DateTime.UtcNow` in a tracked body is cut to 100 ns, what .NET holds.
 
-## 3.19 String calls with .NET's meaning (row 2920)
+## 3.19 String calls with .NET's meaning
 
 `translate/strings.rs`; values from .NET 10 in `strings_values.txt`. RealWorld's `GenerateSlug` converts by it.
 
@@ -1472,13 +1472,13 @@ because the saved rows are the same; the order in which a later read without ORD
 differ on PostgreSQL (mixed case, accents, signs, or a culture that moves letters such as da-DK). Each
 function that saves this way is named in REPORT.md (W023). Every other case refuses the handler at conversion time (3.20).
 Deletes of one table that differ only in a string key may be written in ordinal order under the same
-conditions (row 2986). With two or more rows gone the concurrency exception may list other entries, so
+conditions. With two or more rows gone the concurrency exception may list other entries, so
 a handler that reads `ex.Entries` is refused. On PostgreSQL another writer that locks the same rows in
 another order, such as the old app running beside the new one, can deadlock with this one: the database
 ends one of the two with an error and nothing is half saved. No translator asks for ordinal deletes yet.
 The transaction step itself is not part of this rule: until it is converted, such routes stay closed.
 
-## 3.20 A handler that finds or adds rows in a loop, as RealWorld's article create (row 2920)
+## 3.20 A handler that finds or adds rows in a loop, as RealWorld's article create
 
 `translate/loops.rs`, only in a tracked session. Each shape is read whole; anything else in it refuses.
 
@@ -1501,16 +1501,16 @@ The transaction step itself is not part of this rule: until it is converted, suc
 - The context's `SaveChangesAsync` override (the one shape of `data/save_hook.rs`) answers a unique
   index from every tracker save (`take_unique`); on PostgreSQL the override catches nothing, as in C#.
 
-## 3.26 Account handlers: login, registration, one's own user (row 3025)
+## 3.26 Account handlers: login, registration, one's own user
 
-Every part is behind `KARAN_REVIEWED_ACCOUNTS` (`rules/accounts.rs`, shipped off): off, the generated
+Every part is behind `REVIEWED_ACCOUNTS` (`rules/accounts.rs`, shipped off): off, the generated
 code is the same as without these rules.
 
 - A property whose getter only returns a field (`=> _x;`) is read as that field.
 - `a ?? throw e` where `a` is no database read: the value, or the answer of `e`.
 - `[]` where a list or array is expected: a new empty one.
 - `string?` compared with `string?` by `==` or `!=`: ordinal, `null` equals `null`.
-- The hasher (by its shape, row 2914) only reads its arguments, so it takes copies. A `string?`
+- The hasher (by its shape) only reads its arguments, so it takes copies. A `string?`
   that is `null` where it asks for a `string` ends the request with a 500, as .NET throws there.
 - A tracked row may be handed to a converted mapper: it only reads.
 - A `throw` after a change and before the save ends the request with nothing saved, when the body has
@@ -1525,7 +1525,7 @@ code is the same as without these rules.
 - `PasswordVerificationResult.Name` in a handler is the new app's own answer of the hasher.
 - The new app hashes and checks passwords in `block_in_place`, so the worker's other requests
   move to another thread and many logins at once do not stall them.
-- Compared with the C# by the set `users` of `spikes/b2wr/rw2966` (its handlers, EF and hasher).
+- Compared with the C# by the set `users` of `spikes/b2wr/writes` (its handlers, EF and hasher).
 - A missing `PasswordHasher:LegacyKey` answers an old row with a 500, not 501: a handler that checks a
   password and saves is not stubbed for it.
 - `x.User`, `x` a parameter whose written type is a class of the project that declares `User` (or the
@@ -1563,7 +1563,7 @@ A function that names a replaced type is Written, please check. A compiler error
 - **Lost changes (W005, `rules/copies.rs`).** A function that returns a stored object returns a copy. It is Written, please check and names the callers that change the result and those of which this cannot be told. A caller that changes it is not converted, by rule or by model. Callers are found by the call graph and by name; reflection is not seen. The fix (shared ownership or ids) is step B4.
 
 ## 4.1 Names (which type a written name means)
-In this order, the first step with a match decides: types nested in the enclosing types; the enclosing namespace, then each namespace above it; a `using X = ..` alias; `using` and `global using` namespaces and `using static` classes. A name none of these brings in is the one type of that name in the project. Where two types share a name (row 3039, `data/names.rs`), only what the file's project references is seen, and `global using` lines and `<Using>` items hold for their own project. A `using` or alias is also read as relative to each enclosing namespace, and two hits stay two (row 3043). The type lookup, the repository classes and the mapping reader (as the context that declares the set names it) ask the same function. Two or more matches in one step: **not mapped**, both named in the report, never guessed. The parts of a partial class are one type.
+In this order, the first step with a match decides: types nested in the enclosing types; the enclosing namespace, then each namespace above it; a `using X = ..` alias; `using` and `global using` namespaces and `using static` classes. A name none of these brings in is the one type of that name in the project. Where two types share a name (`data/names.rs`), only what the file's project references is seen, and `global using` lines and `<Using>` items hold for their own project. A `using` or alias is also read as relative to each enclosing namespace, and two hits stay two. The type lookup, the repository classes and the mapping reader (as the context that declares the set names it) ask the same function. Two or more matches in one step: **not mapped**, both named in the report, never guessed. The parts of a partial class are one type.
 
 The route guards (2.13, `rules/guard.rs`, base classes in `rules/routes.rs`, checked input bases) keep the narrower rule: a name that two types share is not sure.
 
@@ -1572,7 +1572,7 @@ Schema code, left out because the new project uses the same database and never c
 - every function of a class with base `Migration`, `ModelSnapshot` or `IDesignTimeDbContextFactory<..>` that is not a type of the project, by any part of a partial class;
 - a method that takes a database context, calls `..Database.Migrate`, `MigrateAsync`, `EnsureCreated` or `EnsureCreatedAsync`, and otherwise makes only reading calls of a fixed list, sets `CommandText` to `SELECT` literals only and creates only exceptions. Anything else (seeding, another call) stays to be converted.
 
-## 4.5 Counts: the three groups (row 2991)
+## 4.5 Counts: the three groups
 
 Converted, written and left (declarations and "not needed" are apart from all of it) are split in three groups that add up to that total. A function is moved out of **API code** only by proof from the project; an unsure one stays API code, and a folder or a name proves nothing.
 
@@ -3211,7 +3211,7 @@ pub fn environment_sets(section: &str) -> bool {
 }
 ```
 
-**JSON text (row 2919).** Every JSON answer is written by the module
+**JSON text.** Every JSON answer is written by the module
 `net_json`, added to the end of `conv_runtime.rs` from
 `crates/conv-backend/src/rustgen/templates/conv_json.rs`: the text
 System.Text.Json writes with ASP.NET's defaults. Characters outside the basic

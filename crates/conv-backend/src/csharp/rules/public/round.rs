@@ -1,4 +1,4 @@
-//! Attack rounds written after the fixes of the review's part 2 (row 2931),
+//! Attack rounds written after the fixes of the review's part 2,
 //! many of them two features at once. None of these may be `Clean`.
 
 use conv_core::model::{Project, Skipped, SourceFile};

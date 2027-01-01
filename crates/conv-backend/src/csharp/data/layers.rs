@@ -1,4 +1,4 @@
-//! What a layered project hands on (row 2996): a property that only returns
+//! What a layered project hands on: a property that only returns
 //! what its class keeps, as of a unit of work over repositories, and a method
 //! that only gives a query of its context, which the caller goes on with.
 

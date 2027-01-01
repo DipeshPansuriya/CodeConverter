@@ -1,9 +1,9 @@
 #!/bin/sh
-# Row 3024 (M3): a caller that hangs up, on SQLite and on a throwaway PostgreSQL. SQL Server
+# M3: A caller that hangs up, on SQLite and on a throwaway PostgreSQL. SQL Server
 # has the same case in probe.sh. No image is pulled here.
 #   ./hangup.sh               both
 #   ./hangup.sh sqlite        only the one named
-# Row 3030: B2SQL_TEST=db_time_limit runs the `Command Timeout` probe instead.
+# B2SQL_TEST=db_time_limit runs the `Command Timeout` probe instead.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/b2sql-hangup.XXXXXX")

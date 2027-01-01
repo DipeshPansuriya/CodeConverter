@@ -104,7 +104,7 @@ public class Db(DbContextOptions<Db> options) : DbContext(options)
     public DbSet<FollowedPeople> FollowedPeople => Set<FollowedPeople>();
 
     // As RealWorld's context: a unique error on a known column is a 409. Its SqlException arm
-    // is left out (no SQL Server here); PostgreSQL has no arm there either. Row 2986.
+    // is left out (no SQL Server here); PostgreSQL has no arm there either.
     static readonly string[] UniqueFields = ["Username", "Email", "Slug"];
     int saves;
 

@@ -1,5 +1,5 @@
 //! What no route answers. The expected answers are those the running sample
-//! gave (spikes/p2, row 3035): its own error body, and 405 for HEAD on a GET.
+//! gave (spikes/p2): its own error body, and 405 for HEAD on a GET.
 
 use super::convert_tests::made;
 

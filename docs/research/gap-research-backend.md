@@ -1,6 +1,6 @@
 # Gap research, backend converter (C# first)
 
-Author: Neha. Ledger row "CodeConverter deep research A". All pages opened 2026-12-23. Research only: the designer (Mahesh) decides.
+All pages opened 2026-12-23. Research only: the designer decides.
 Answer first: published systems reach 65 to 99% "compiles" but far less "behaves the same"; we should plan for graph order + compiling skeleton + per-function context + tests, treat SQL Server and EF Core as the main risk, and not rely on any subscription route that the provider's terms forbid.
 
 Tags: **[M]** measured in a paper (not re-run by us). **[D]** official documentation or source. **[V]** vendor claim. **[O]** my opinion or inference. **UNVERIFIED** = not confirmed. [n] = source list at the end. The earlier market scan is not repeated here.

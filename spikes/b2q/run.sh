@@ -1,8 +1,8 @@
 #!/bin/sh
-# Row 2905: the same rows from EF and from the converted handlers, on SQLite and
+# The same rows from EF and from the converted handlers, on SQLite and
 # PostgreSQL (throwaway container, removed at the end). Rust makes no table.
 #   ./run.sh            B2Q_WORK (default: a new temporary folder) holds everything built
-# B2Q_ENGINES="sqlserver" (row 3004) judges SQL Server too, on spikes/b2sql's throwaway one;
+# B2Q_ENGINES="sqlserver" judges SQL Server too, on spikes/b2sql's throwaway one;
 # the default is "sqlite postgres". Never run PostgreSQL and SQL Server side by side.
 # Needs fixtures/cache for the RealWorld part.
 set -eu
@@ -61,7 +61,7 @@ compare() {
   fi
 }
 
-# Row 2930: built queries. A case the converter refuses is a stub: it is printed
+# Built queries. A case the converter refuses is a stub: it is printed
 # as `refused`, taken out of the compare and listed with its reason.
 built() { # engine address
   name="built-$1"
@@ -87,7 +87,7 @@ built() { # engine address
   fi
 }
 
-# Row 2996: controller, service, repository, context. Every call must be answered.
+# Controller, service, repository, context. Every call must be answered.
 layers() { # engine address
   name="layers-$1"
   B2_ADDRESS="$2" dotnet "$work/judge-layers/bin/judge/release/judge.dll" "$1" env >"$work/out/$name.ef"
@@ -98,7 +98,7 @@ layers() { # engine address
   compare "$name"
 }
 
-# Row 3028: Ardalis specifications run through the package's repository.
+# Ardalis specifications run through the package's repository.
 specs() { # engine address
   name="specs-$1"
   B2_ADDRESS="$2" dotnet "$work/judge-specs/bin/judge/release/judge.dll" "$1" env >"$work/out/$name.ef"

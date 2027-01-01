@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3035 (PLAN-V2 P2): the real Python sample runs in the locked box and the
+# The real Python sample runs in the locked box and the
 # converted app is compared with it, on one throw-away PostgreSQL database.
 # The sample's code runs only in the box. Its own migrations make the tables.
 # Use: spikes/p2/run.sh <converted app binary> [sample folder]

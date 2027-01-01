@@ -1,4 +1,4 @@
-// Row 3050: serves a built output on loopback for a look on screen. The page's
+// Serves a built output on loopback for a look on screen. The page's
 // policy lets nothing outside this computer load; what it asked for is written
 // down.  node spikes/a2/look.mjs <dist folder> <port> [api origin]
 import { createServer } from 'node:http';

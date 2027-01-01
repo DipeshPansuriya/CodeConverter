@@ -1,6 +1,6 @@
-# Round 3: whole-app Angular to React, and can it be 100% (ledger row 2783)
+# Round 3: whole-app Angular to React, and can it be 100%
 
-Researcher: Neha. Date: 2026-12-23. Reader: Mahesh. Adds to `gap-research-angular.md`, does not repeat it. Nothing was installed, run, cloned, uploaded or signed up to.
+Date: 2026-12-23. Reader: the architect. Adds to `gap-research-angular.md`, does not repeat it. Nothing was installed, run, cloned, uploaded or signed up to.
 Marks: `[Sn]` = source list at end, opened by me (pages were read through a fetch tool that summarises, so check exact quotes before reusing them). `[vendor]` = seller's claim. `[search]` = seen only as a search summary, treat as UNVERIFIED. `[inference]` = my reasoning. `[UNVERIFIED]` = could not check.
 
 ## Page one
@@ -21,7 +21,7 @@ Marks: `[Sn]` = source list at end, opened by me (pages were read through a fetc
 2. Lovable import: ZIP up to 250 MB, rebuilds (not converts) on TanStack Start, checks it builds and opens pages; moves database and users to Lovable's cloud [S5]. Not Angular-specific, no rates.
 3. Everything else is a paste box, an agent skill with approval steps, or a small script [S6][S7][S16]-[S19].
 
-**Ranked changes to Track A** (facts support the direction; effects are my estimate, Mahesh decides)
+**Ranked changes to Track A** (facts support the direction; effects are my estimate, the designer decides)
 
 | # | Change | Expected effect | Confidence |
 |---|---|---|---|

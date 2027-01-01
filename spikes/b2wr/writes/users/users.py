@@ -1,4 +1,4 @@
-"""Row 3025, set "users": the same requests to RealWorld's own user handlers (host/) and to
+"""Set "users": the same requests to RealWorld's own user handlers (host/) and to
 the converted app; status, body (a token by its claims) and the Persons rows are compared.
 Usage: users.py APP_BINARY HOST_DLL RUN_DIR <sqlite|postgres|sqlserver>; the server's address
 is in B2W_BASIS. Keys and passwords are made here and never printed. RW_ONLY: a case name part."""
@@ -455,7 +455,7 @@ def run():
     if only in "login-old-no-legacy-key":
         name = "login-old-no-legacy-key"
         count += 1
-        # Row 3025, A3: with an old password form the app asks for the key at start,
+        # A3: with an old password form the app asks for the key at start,
         # so it never answers half of its logins.
         stopped = subprocess.run([APP], env={**env, "ADDR": "127.0.0.1:0", "ConnectionStrings__Conduit": address("rs")},
                                  capture_output=True, text=True, timeout=30)

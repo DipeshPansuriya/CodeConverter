@@ -1,4 +1,4 @@
-// Calls the converted actions of the specification project (row 3028).
+// Calls the converted actions of the specification project.
 use crate::Model::{Category, Product, Review};
 use crate::Reads::SpecsController;
 use crate::Repositories::{EfRepository_Product, IRepository_Product as _};

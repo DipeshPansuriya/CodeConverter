@@ -1,4 +1,4 @@
-//! Row 2905: the injected `DbContext` and read queries in converted bodies.
+//! The injected `DbContext` and read queries in converted bodies.
 
 use conv_core::model::SourceFile;
 
@@ -100,7 +100,7 @@ fn values_are_bound_and_a_null_value_is_asked_with_is_null() {
     assert!(!text.contains("unimplemented"), "{text}");
 }
 
-/// Row 3039: the old code sends this statement unordered too, and the note
+/// The old code sends this statement unordered too, and the note
 /// says which rows stand on the page is the database's choice.
 #[test]
 fn paging_without_an_order_is_sent_as_written_and_told() {

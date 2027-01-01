@@ -1,8 +1,8 @@
 # Sixth real-model run (qwen3:8b), independent review
 
-Date: 2026-12-23. Row 2867. Tester: aditya-qa. Code: commit `4d8bd1a`, a `git archive` copy under `/private/tmp` with its own target dir. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, only through the app's `convert`, into new output folders (empty cache), one run at a time. Earlier runs: `baseline-qwen3-8b.md`, `s1b`, `s5`, `s5b`, `row-2838-qwen3-8b.md`. The C# apps were not built or run. **One run; it is not proof of a trend.**
+Date: 2026-12-23. Tester: QA. Code: commit `4d8bd1a`, a `git archive` copy under `/private/tmp` with its own target dir. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, only through the app's `convert`, into new output folders (empty cache), one run at a time. Earlier runs: `baseline-qwen3-8b.md`, `s1b`, `s5`, `s5b`, `full-run-a-qwen3-8b.md`. The C# apps were not built or run. **One run; it is not proof of a trend.**
 
-Independence: `baseline-qwen3-8b.md` (with its verdicts) and the row 2838 summary were read first, as the brief asked. The verdicts below were written from this run's C# and Rust text; no other per-function verdicts were opened.
+Independence: `baseline-qwen3-8b.md` (with its verdicts) and the summary of full run A were read first, as the brief asked. The verdicts below were written from this run's C# and Rust text; no other per-function verdicts were opened.
 
 ## Result
 
@@ -72,11 +72,11 @@ Wrong in the RealWorld section (all on the noisy side, nothing seen missing):
 | mini | 3 / 8 / 22 | 3 / 12 / 18 |
 | RealWorld | 5 / 10 / 87 (17 not needed) | 5 / 14 / 83 (17 not needed) |
 
-All four outputs compile. Model-off totals equal row 2838. With-model totals equal row 2838 run B.
+All four outputs compile. Model-off totals equal full run A. With-model totals equal full run B.
 
 ## Against the earlier runs
 
-| | Baseline | After S1b | After S5 | After S5b | Row 2838 A | Row 2838 B | Row 2867 |
+| | Baseline | After S1b | After S5 | After S5b | Full run A | Full run B | Full run C |
 |---|---|---|---|---|---|---|---|
 | Asked | 20 | 18 | 18 | 18 | 18 | 18 | 18 |
 | Compiled (model) | 4 | 6 | 5 | 6 | 5 (mini 2, sample 3) | 8 (mini 4, sample 4) | 8 (mini 4, sample 4) |
@@ -86,7 +86,7 @@ All four outputs compile. Model-off totals equal row 2838. With-model totals equ
 | Of all 20: in the output and different | 2 | 1 | 1 | 0 | 0 | 1 | 0 (1 as run) |
 | Model calls | 54 | 43 | 49 | 42 | 44 (mini 26, sample 18) | 42 (mini 24, sample 18) | 42 (mini 24, sample 18) |
 
-Earlier columns are copied from row 2838; they were not judged again, and they judged the body text.
+Earlier columns are copied from full run A; they were not judged again, and they judged the body text.
 
 ## Commands and limits
 

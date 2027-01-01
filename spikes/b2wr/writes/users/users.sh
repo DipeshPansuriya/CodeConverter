@@ -1,7 +1,7 @@
 #!/bin/sh
-# Row 3025, set "users": RealWorld's login, registration and own-user change, its own
+# Set "users": RealWorld's login, registration and own-user change, its own
 # handlers, EF and password hasher (host/) against the converted app with
-# KARAN_REVIEWED_ACCOUNTS on in a throwaway copy, both over HTTP (users.py).
+# REVIEWED_ACCOUNTS on in a throwaway copy, both over HTTP (users.py).
 #   users.sh <sqlite|postgres|sqlserver> <work> [connection base of the server]
 # Normally through ../run.sh with RW_SETS=users. USERS_TARGET: a warm cargo target.
 set -eu
@@ -32,9 +32,9 @@ mkdir -p "$work/users-conv"
 cp -R "$root/Cargo.toml" "$root/Cargo.lock" "$root/crates" "$work/users-conv/"
 [ ! -e "$root/.tools" ] || ln -s "$root/.tools" "$work/users-conv/.tools"
 switch=$work/users-conv/crates/conv-backend/src/csharp/rules/accounts.rs
-sed 's/^\(pub(super) const KARAN_REVIEWED_ACCOUNTS: bool = \)false;/\1true;/' "$switch" >"$work/accounts.rs"
+sed 's/^\(pub(super) const REVIEWED_ACCOUNTS: bool = \)false;/\1true;/' "$switch" >"$work/accounts.rs"
 cp "$work/accounts.rs" "$switch"
-grep -q '^pub(super) const KARAN_REVIEWED_ACCOUNTS: bool = true;' "$switch" || { echo "the switch was not found"; exit 2; }
+grep -q '^pub(super) const REVIEWED_ACCOUNTS: bool = true;' "$switch" || { echo "the switch was not found"; exit 2; }
 # SQL Server is judged with it among the opened databases, in the copy, until it is shipped so.
 if [ "$engine" = sqlserver ]; then
   sed 's/^\(const OPEN_DIALECTS: &\[Dialect\] = &\[Dialect::Sqlite, Dialect::Postgres\)\];/\1, Dialect::SqlServer];/' \

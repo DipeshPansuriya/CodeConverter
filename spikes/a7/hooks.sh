@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3067: fixtures/angular/hooks built by the real Angular (in the box of
+# Fixtures/angular/hooks built by the real Angular (in the box of
 # spikes/a2/old.sh), and the converted one, each with a door to its HTML
 # cleaner for spikes/a7/cleaner.mjs. Test copies only.
 #   spikes/a7/hooks.sh <work folder with node_modules> <converted hooks folder>

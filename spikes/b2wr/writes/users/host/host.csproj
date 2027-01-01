@@ -1,4 +1,4 @@
-<!-- Row 3025: RealWorld's own user handlers, validators, hasher, token writer,
+<!-- RealWorld's own user handlers, validators, hasher, token writer,
      controllers, error handling and model, compiled from a copy of its source. Only
      what is not in the offline feed is replaced (Shims.cs). -->
 <Project Sdk="Microsoft.NET.Sdk.Web">

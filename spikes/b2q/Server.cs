@@ -1,4 +1,4 @@
-// Row 3004: what a judge needs to seed a SQL Server database. Seeds give keys by
+// What a judge needs to seed a SQL Server database. Seeds give keys by
 // hand, which SQL Server refuses on an identity column.
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;

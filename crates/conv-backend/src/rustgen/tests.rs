@@ -1472,9 +1472,9 @@ mod http {
     cargo(folder.path(), &["test", "--quiet"]);
 }
 
-/// Rows 2891 and 2911: the host filtering of `AllowedHosts`, routes found as
+/// The host filtering of `AllowedHosts`, routes found as
 /// ASP.NET finds them and route values as it gives them. Each expected answer
-/// was recorded from ASP.NET 10 (report row-2911).
+/// was recorded from ASP.NET 10.
 #[test]
 fn a_written_project_takes_a_request_as_aspnet_does() {
     let route = |path: &str, verb: Verb, handler: &str, answer: &str| {
@@ -1597,10 +1597,15 @@ mod http {
 }
 
 /// The licence gate of this repository takes a generated project.
+///
+/// It needs `.tools/bin/cargo-deny` (see `CONTRIBUTING.md`) and the network:
+/// the project's newest crates are resolved and downloaded, so the result can
+/// change when a crate is published. CI runs it in the `backend` test group.
 #[test]
 fn a_written_project_passes_the_licence_check() {
     let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let deny = repository.join(".tools/bin/cargo-deny");
+    assert!(deny.is_file(), "install cargo-deny as CONTRIBUTING.md says");
     let folder = tempfile::tempdir().unwrap();
     write_project(folder.path(), &[]);
     // Online: a computer that built nothing yet has none of these crates.

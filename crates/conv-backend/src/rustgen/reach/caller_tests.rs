@@ -1,4 +1,4 @@
-//! Row 2983, ownership: the route's C# reads the caller, so the converted code
+//! Ownership: the route's C# reads the caller, so the converted code
 //! on the way has to use what it reads of the caller. Each body below is a
 //! shape the translator writes, whole or with one thing lost.
 

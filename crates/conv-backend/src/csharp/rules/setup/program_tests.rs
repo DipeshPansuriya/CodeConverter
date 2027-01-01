@@ -1,4 +1,4 @@
-//! Row 3009: the planted project of `spikes/b2e` and one counter-example per
+//! The planted project of `spikes/b2e` and one counter-example per
 //! accepted shape.
 
 use conv_core::model::SourceFile;

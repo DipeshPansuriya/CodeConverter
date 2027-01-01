@@ -1,4 +1,4 @@
-//! RealWorld's article create (row 2920, slice 3b): labels found or added in a
+//! RealWorld's article create (slice 3b): labels found or added in a
 //! loop, a slug searched until it is free, rows added with the new one.
 
 use conv_core::model::SourceFile;

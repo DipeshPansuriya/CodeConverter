@@ -1,4 +1,4 @@
-//! What the bodies of account handlers need beyond the other rules (row 3025).
+//! What the bodies of account handlers need beyond the other rules.
 //! All of it behind `Project::accounts`.
 
 use conv_core::model::{Symbol, SymbolId, SymbolKind};

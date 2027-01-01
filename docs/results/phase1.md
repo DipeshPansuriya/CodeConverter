@@ -1,8 +1,8 @@
 # Phase 1 gate (step S6): result
 
-Date: 2026-12-23. Row 2817. Checker: Aditya (QA), independent of the builder. Code checked: commit `c96699e`, from a `git archive` snapshot.
+Date: 2026-12-23. Checker: QA, independent of the builder. Code checked: commit `c96699e`, from a `git archive` snapshot.
 
-## In plain English (fourth run, `71abcef`, row 2852)
+## In plain English (fourth run, `71abcef`)
 
 **Phase 1 gate: passed.** All six points of the plan's list pass. The one thing left from the third run, the function total on the graph page, is fixed: all five projects now show the same number on the page and in the report.
 
@@ -35,9 +35,9 @@ Date: 2026-12-23. Row 2817. Checker: Aditya (QA), independent of the builder. Co
 - Nothing was compared with the old app: "compiles" does not mean "behaves the same".
 - Screens (Razor pages, MVC views, Blazor) are not converted.
 
-**Separate condition:** security. Karan's retest (row 2839) was committed during this run (`2fefd31`: eight findings closed, 2 new Low). This page does not judge it.
+**Separate condition:** security. The security retest was committed during this run (`2fefd31`: eight findings closed, 2 new Low). This page does not judge it.
 
-## Fourth run (row 2852)
+## Fourth run
 
 Fresh `git archive` of `71abcef` in a new folder, `fixtures/cache` and `.tools` copied in, own build folders, sources read only, never built or run; file hashes of all five equal before and after. `scripts/check.sh` on the snapshot: exit 0, 448 passed, 2 ignored.
 
@@ -46,7 +46,7 @@ Fresh `git archive` of `71abcef` in a new folder, `fixtures/cache` and `.tools` 
 | Criterion | Pass/Fail | Evidence |
 |---|---|---|
 | 1. D1 to D8 fixed, each with a fixture | Pass | D4 closed: `the_five_places_give_the_same_totals` now reads the page's totals; the other fixtures of the third run's table are in the passing `check.sh` |
-| 2. 20 functions re-run and written | Pass | `docs/research/s5b-qwen3-8b.md`, later run in `row-2838-qwen3-8b.md` |
+| 2. 20 functions re-run and written | Pass | `docs/research/s5b-qwen3-8b.md`, later run in `full-run-a-qwen3-8b.md` |
 | 3. CleanArchitecture routes; no public route shown as protected | Pass | route tables of all five projects are identical to the third run's, where the labels were read against the C# |
 | 4. No wrong link among those marked known | Pass with the second run's note | call edges as in the third run; `eShopOnWeb` has 8 fewer, all from the script now left out |
 | 5. Totals agree; stubs and declarations are not "has code" | Pass | table below |
@@ -104,7 +104,7 @@ The first page of `REPORT.md` and the end-of-run text are true, and the counts a
 - `SimplCommerce`: the reason all 305 routes are closed is that one project file of the source is not referenced by the web project. A user cannot tell why that closes routes, and the next step offered is to write all access checks by hand.
 - "function(s)" and codes such as `BE-X013` still read as internal. "The project compiles" means the new project.
 
-## Third run (row 2836)
+## Third run
 
 Fresh `git archive` of `0649fe5` in a new folder, `fixtures/cache` and `.tools` copied in, own build folder, `--no-llm`, sources read only, never built or run; file hashes of all five equal before and after. `scripts/check.sh` on the snapshot: exit 0, 417 passed, 2 ignored.
 
@@ -170,7 +170,7 @@ The first page of `REPORT.md` and the end-of-run text are true and mostly plain.
 - `eShopOnWeb`: `BuildTestFormat.cs`, a script at the repository root, is converted and counted as app code; it heads "What needs your attention".
 - "function(s)" and codes such as `BE-X013` still read as internal.
 
-## Second run (row 2830)
+## Second run
 
 Snapshot of `8eb7396`, fresh, with `fixtures/cache` copied in; `--no-llm`; sources read only, never built or run; hashes of every file equal before and after. `scripts/check.sh` on the snapshot: exit 0. "Before" is the first run for the sample and `CleanArchitecture` (`c96699e`) and `baseline-large.md` (`d6ffcc8`) for the other two.
 
@@ -254,7 +254,7 @@ None reported open on any of the four, so no C# had to be judged for an open rou
 
 **N1 (new, medium). General pipeline steps count as a check.** "Routes with no check seen before them: 0" on all four projects, although each has public routes. A route with only `middleware` or `global filter` is not counted, and "a mediator behaviour that checks [Authorize]" is put on every `CleanArchitecture` route, also `/`, which sends nothing. Steps: `analyze` CleanArchitecture, read the `ANY /` row and "Risks". Expected: `/` has no check. The `Program.cs` line is `app.Map("/", () => Results.Redirect("/scalar"))`.
 
-Not counted again (row 2831): a 501 stand-in listed as open; a function naming a replaced type counted as converted; copies of shared objects not flagged.
+Not counted again: a 501 stand-in listed as open; a function naming a replaced type counted as converted; copies of shared objects not flagged.
 
 ### Still confusing for an end user (worst first)
 

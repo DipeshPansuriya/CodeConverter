@@ -1,4 +1,4 @@
-//! Saving (row 2983): the transaction a write runs in, read from the source's
+//! Saving: the transaction a write runs in, read from the source's
 //! own behaviour and context, and the switch for routes that write.
 
 use serde::{Deserialize, Serialize};
@@ -9,19 +9,19 @@ use crate::csharp::data::Dialect;
 use crate::csharp::syntax;
 use std::collections::{BTreeMap, BTreeSet};
 
-/// karan-security reviewed saving (row 3005): yes, for the dialects of
+/// A security review passed saving: yes, for the dialects of
 /// [`OPEN_DIALECTS`] only.
-pub(super) const KARAN_REVIEWED_SAVING: bool = true;
+pub(super) const REVIEWED_SAVING: bool = true;
 
-/// The databases a write was judged on and karan-security said yes to
-/// (rows 3005 and 3019), and SQL Server (rows 3023 and 3024).
+/// The databases a write was judged on and that passed a security review,
+/// SQL Server among them.
 const OPEN_DIALECTS: &[Dialect] = &[Dialect::Sqlite, Dialect::Postgres, Dialect::SqlServer];
 
 #[cfg(test)]
 std::thread_local! {
     /// What [`opens`] says in this test: what is shipped, unless the test
     /// asks for the other side with [`with_saving`].
-    static SAVING: std::cell::Cell<bool> = const { std::cell::Cell::new(KARAN_REVIEWED_SAVING) };
+    static SAVING: std::cell::Cell<bool> = const { std::cell::Cell::new(REVIEWED_SAVING) };
 }
 
 /// Runs `test` as if the switch said `on`.
@@ -38,7 +38,7 @@ pub(super) fn opens() -> bool {
     #[cfg(test)]
     let on = SAVING.get();
     #[cfg(not(test))]
-    let on = KARAN_REVIEWED_SAVING;
+    let on = REVIEWED_SAVING;
     on
 }
 

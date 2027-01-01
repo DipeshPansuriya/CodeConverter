@@ -1,4 +1,4 @@
-//! Who calls, followed through the written text (row 2983): where a function
+//! Who calls, followed through the written text: where a function
 //! gets it (`.claim(..)`, or a function that returns it) and whether what it
 //! got goes anywhere: into a comparison, into a call (a query value, a request
 //! sent on), or into a place that is written. A value that is only bound,

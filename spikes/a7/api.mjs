@@ -1,4 +1,4 @@
-// Row 3067: the converted RealWorld API, on a copy of a database of made-up rows.
+// The converted RealWorld API, on a copy of a database of made-up rows.
 //   node spikes/a7/api.mjs seed <binary> <folder>   makes <folder>/seed.db
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
