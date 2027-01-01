@@ -1,6 +1,6 @@
 // Reads Angular templates with Angular's own compiler (ours, never the project's).
 // JSON on stdin, JSON on stdout. Reads only files under `root`; runs nothing of them.
-import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { closeSync, openSync, readFileSync, readSync, realpathSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { emit } from './emit.mjs';
 
@@ -21,8 +21,22 @@ function template(component) {
   if (component.template !== undefined) return component.template;
   const full = realpathSync(resolve(root, component.templatePath));
   if (!full.startsWith(root + sep)) throw new Error('the template is outside the project');
-  if (statSync(full).size > MAX_TEMPLATE) throw new Error('the template is too large');
-  return readFileSync(full, 'utf8');
+  return readUpTo(full, MAX_TEMPLATE);
+}
+
+// The limit is applied to the bytes read, so a file that grows cannot pass it.
+function readUpTo(file, limit) {
+  const bytes = Buffer.alloc(limit + 1);
+  const fd = openSync(file, 'r');
+  let length = 0;
+  try {
+    let read;
+    while (length < bytes.length && (read = readSync(fd, bytes, length, bytes.length - length, null)) > 0) length += read;
+  } finally {
+    closeSync(fd);
+  }
+  if (length > limit) throw new Error('the template is too large');
+  return bytes.toString('utf8', 0, length);
 }
 
 const declarations = new Map(input.declarations.map((d) => [d.id, d]));
