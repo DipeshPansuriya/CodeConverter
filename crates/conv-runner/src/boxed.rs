@@ -361,6 +361,17 @@ impl LockedBox {
             pair.push(value);
             command.arg("-D").arg(pair);
         }
+        // An install in a home folder: .NET walks the path to itself, so the
+        // folders above it are known by name. Nothing in them can be listed or read.
+        let mut profile = profile.to_string();
+        for (i, above) in self.dotnet.ancestors().skip(1).enumerate() {
+            let mut pair = std::ffi::OsString::from(format!("DOTNET_UP{i}="));
+            pair.push(above);
+            command.arg("-D").arg(pair);
+            profile.push_str(&format!(
+                "(allow file-read-metadata (literal (param \"DOTNET_UP{i}\")))\n"
+            ));
+        }
         command.arg("-p").arg(profile).arg(program);
         let mut path = self.dotnet.clone().into_os_string();
         path.push(":/usr/bin:/bin");
