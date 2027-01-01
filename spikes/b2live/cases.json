@@ -1,0 +1,153 @@
+{
+"about": "Expected answers come from RealWorld's C# (paths below are under src/Conduit). Model-binding statuses (415, 422, form before route) were also confirmed on 2026-12-24 with a synthetic ASP.NET action of the same shape. Rows: users 1 u1, 2 u2, 4 u4 (3 was deleted); articles 1 one (by u1), 2 two (by u2), 3 orphan (no author).",
+"seed": {
+ "Persons": [[1,"{u1}","{u1}@example.test","bio one",null],[2,"{u2}","{u2}@example.test",null,"http://example.test/2.png"],[4,"{u4}","{u4}@example.test",null,null]],
+ "Articles": [[1,"one","One","d1","b1",1,"2026-01-01 00:00:00","2026-01-01 00:00:00"],[2,"two","Two","d2","b2",2,"2026-01-02 00:00:00","2026-01-02 00:00:00"],[3,"orphan","Orphan","d3","b3",null,"2025-12-31 00:00:00","2025-12-31 00:00:00"]],
+ "Tags": [["zeta"],["alpha"]],
+ "ArticleTags": [[1,"alpha"],[1,"zeta"],[2,"zeta"]],
+ "ArticleFavorites": [[1,2],[2,1]],
+ "FollowedPeople": [[2,1],[1,4]],
+ "Comments": [[1,"by u2 on one",2,1,"2026-01-03 00:00:00","2026-01-03 00:00:00"],[2,"by u1 on one",1,1,"2026-01-04 00:00:00","2026-01-04 00:00:00"],[3,"by u1 on two",1,2,"2026-01-05 00:00:00","2026-01-05 00:00:00"]]
+},
+
+"writes": [
+ {"id":"art-edit","req":["PUT","/api/articles/one"],"body":"{\"article\":{\"title\":\"Renamed\",\"tagList\":[\"zeta\",\"fresh\"]}}","status":200,"rows":{"-Articles":[[1]],"+Articles":[[1,"renamed","Renamed","d1","b1",1,"2026-01-01 00:00:00","<db-now>"]],"+Tags":[["fresh"]],"-ArticleTags":[[1,"alpha"]],"+ArticleTags":[[1,"fresh"]]},"json":{"article":{"slug":"renamed","title":"Renamed","description":"d1","body":"b1","author":{"username":"{u1}","bio":"bio one","image":null,"following":false},"favorited":false,"favoritesCount":1,"tagList":["fresh","zeta"],"createdAt":"2026-01-01T00:00:00Z","updatedAt":"<now>"}},"source":"Articles/Edit.cs:63-166; Infrastructure/Slug.cs"},
+ {"id":"art-del","req":["DELETE","/api/articles/one"],"status":204,"rows":{"-Articles":[[1]],"-ArticleTags":[[1]],"-ArticleFavorites":[[1]],"-Comments":[[1],[2]]},"source":"ArticlesController.cs:62-63; Articles/Delete.cs:37-38; cascade Migrations InitialSchema.cs"},
+ {"id":"com-del","req":["DELETE","/api/articles/one/comments/2"],"status":204,"rows":{"-Comments":[[2]]},"source":"CommentsController.cs:38-39; Comments/Delete.cs:43-44"},
+ {"id":"fav-add","req":["POST","/api/articles/one/favorite"],"status":200,"rows":{"+ArticleFavorites":[[1,1]]},"json":{"article":{"slug":"one","title":"One","description":"d1","body":"b1","author":{"username":"{u1}","bio":"bio one","image":null,"following":false},"favorited":true,"favoritesCount":2,"tagList":["alpha","zeta"],"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}},"source":"Favorites/Add.cs:58-78"},
+ {"id":"fav-del","req":["DELETE","/api/articles/two/favorite"],"status":200,"rows":{"-ArticleFavorites":[[2,1]]},"json":{"article":{"slug":"two","title":"Two","description":"d2","body":"b2","author":{"username":"{u2}","bio":null,"image":"http://example.test/2.png","following":false},"favorited":false,"favoritesCount":0,"tagList":["zeta"],"createdAt":"2026-01-02T00:00:00Z","updatedAt":"2026-01-02T00:00:00Z"}},"source":"Favorites/Delete.cs:51-66"},
+ {"id":"follow","req":["POST","/api/profiles/{u2}/follow"],"status":200,"rows":{"+FollowedPeople":[[1,2]]},"json":{"profile":{"username":"{u2}","bio":null,"image":"http://example.test/2.png","following":true}},"source":"Followers/Add.cs; ProfileReader.cs:46-48"},
+ {"id":"unfollow","req":["DELETE","/api/profiles/{u4}/follow"],"status":200,"rows":{"-FollowedPeople":[[1,4]]},"json":{"profile":{"username":"{u4}","bio":null,"image":null,"following":false}},"source":"Followers/Delete.cs; ProfileReader.cs:46-48"},
+ {"id":"art-create","req":["POST","/api/articles"],"body":"{\"article\":{\"title\":\"New Title\",\"description\":\"d\",\"body\":\"b\",\"tagList\":[\"zeta\",\"fresh\"]}}","status":201,"rows":{"+Articles":[[4,"new-title","New Title","d","b",1,"<db-now>","<db-now>"]],"+Tags":[["fresh"]],"+ArticleTags":[[4,"zeta"],[4,"fresh"]]},"json":{"article":{"slug":"new-title","title":"New Title","description":"d","body":"b","author":{"username":"{u1}","bio":"bio one","image":null,"following":false},"favorited":false,"favoritesCount":0,"tagList":["zeta","fresh"],"createdAt":"<now>","updatedAt":"<now>"}},"source":"Articles/Create.cs:49-104; Infrastructure/Slug.cs"},
+ {"id":"com-add","req":["POST","/api/articles/one/comments"],"body":"{\"comment\":{\"body\":\"hello\"}}","status":201,"rows":{"+Comments":[[4,"hello",1,1,"<db-now>","<db-now>"]]},"json":{"comment":{"id":4,"body":"hello","author":{"username":"{u1}","bio":"bio one","image":null,"following":false},"createdAt":"<now>","updatedAt":"<now>"}},"source":"CommentsController.cs:21-23; Comments/Create.cs:50-63"}
+],
+
+"reads": [
+ {"id":"profile","as":"none","req":["GET","/api/profiles/{u1}"],"status":200,"json":{"profile":{"username":"{u1}","bio":"bio one","image":null,"following":false}},"source":"ProfileReader.cs:32-52"},
+ {"id":"profile-followed","as":"good","req":["GET","/api/profiles/{u4}"],"status":200,"json":{"profile":{"username":"{u4}","bio":null,"image":null,"following":true}},"source":"ProfileReader.cs:46-48"},
+ {"id":"profile-bad-token","as":"bad","req":["GET","/api/profiles/{u4}"],"status":200,"json":{"profile":{"username":"{u4}","bio":null,"image":null,"following":false}},"source":"ProfilesController.cs:11 (no [Authorize]: a failed token is anonymous)"},
+ {"id":"profile-unknown","as":"good","req":["GET","/api/profiles/nobody"],"status":404,"json":{"errors":{"profile":["not found"]}},"source":"ProfileReader.cs:27-29"},
+ {"id":"tags","as":"none","req":["GET","/api/tags"],"status":200,"json":{"tags":["alpha","zeta"]},"source":"Tags/List.cs:22-28"},
+ {"id":"article","as":"none","req":["GET","/api/articles/one"],"status":200,"json":{"article":{"slug":"one","title":"One","description":"d1","body":"b1","author":{"username":"{u1}","bio":"bio one","image":null,"following":false},"favorited":false,"favoritesCount":1,"tagList":["alpha","zeta"],"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}},"source":"Articles/Details.cs:29-38"},
+ {"id":"article-unknown","as":"none","req":["GET","/api/articles/nope"],"status":404,"json":{"errors":{"article":["not found"]}},"source":"Articles/Details.cs:35"},
+ {"id":"comments","as":"good","req":["GET","/api/articles/two/comments"],"status":200,"json":{"comments":[{"id":3,"body":"by u1 on two","author":{"username":"{u1}","bio":"bio one","image":null,"following":false},"createdAt":"2026-01-05T00:00:00Z","updatedAt":"2026-01-05T00:00:00Z"}]},"source":"Comments/List.cs:22-32"},
+ {"id":"comments-unknown","as":"none","req":["GET","/api/articles/nope/comments"],"status":404,"json":{"errors":{"article":["not found"]}},"source":"Comments/List.cs:29"},
+ {"id":"list","as":"none","req":["GET","/api/articles?limit=1&offset=1"],"status":200,"json":{"articles":[{"slug":"one","title":"One","description":"d1","tagList":["alpha","zeta"],"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z","favorited":false,"favoritesCount":1,"author":{"username":"{u1}","bio":"bio one","image":null,"following":false}}],"articlesCount":3},"source":"Articles/List.cs:70-105"},
+ {"id":"list-filtered","as":"good","req":["GET","/api/articles?tag=zeta&author={u2}&favorited={u1}"],"status":200,"json":{"articles":[{"slug":"two","title":"Two","description":"d2","tagList":["zeta"],"createdAt":"2026-01-02T00:00:00Z","updatedAt":"2026-01-02T00:00:00Z","favorited":true,"favoritesCount":1,"author":{"username":"{u2}","bio":null,"image":"http://example.test/2.png","following":false}}],"articlesCount":1},"source":"Articles/List.cs:49-105"},
+ {"id":"feed","as":"u2","req":["GET","/api/articles/feed"],"status":200,"json":{"articles":[{"slug":"one","title":"One","description":"d1","tagList":["alpha","zeta"],"createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z","favorited":true,"favoritesCount":1,"author":{"username":"{u1}","bio":"bio one","image":null,"following":true}}],"articlesCount":1},"source":"Articles/List.cs:35-105"},
+ {"id":"user","as":"good","req":["GET","/api/user"],"status":200,"json":{"user":{"username":"{u1}","email":"{u1}@example.test","bio":"bio one","image":null,"token":"<token>"}},"source":"Users/Details.cs:34-45"}
+],
+
+"tokens": {
+ "refused": ["none","bad","otherkey","expired","notyet","noexp","deleted","neverwas","basic","empty","garbage","alg-none","issuer","audience","version","sub-zero","sub-plain"],
+ "accepted": ["good","good-lower","bearer","bearer-lower"],
+ "protected_reads": ["feed","user"],
+ "refusal": {"status":401,"json":{"errors":{"token":["is missing"]}},"source":"ServicesExtensions.cs OnChallenge, OnTokenValidated (sub, version, user exists), OnMessageReceived (Token prefix, else JwtBearer's Bearer)"}
+},
+
+"flows": [
+ {"id":"art-edit-not-owner","steps":[{"req":["PUT","/api/articles/two"],"body":"{\"article\":{\"title\":\"T\"}}","status":403,"json":{"errors":{"article":["forbidden"]}},"source":"Articles/Edit.cs:81-84"}]},
+ {"id":"art-edit-no-author","steps":[{"req":["PUT","/api/articles/orphan"],"body":"{\"article\":{\"title\":\"T\"}}","status":403,"json":{"errors":{"article":["forbidden"]}},"source":"Articles/Edit.cs:81-84"}]},
+ {"id":"art-edit-unknown","steps":[{"req":["PUT","/api/articles/nothing"],"body":"{\"article\":{\"title\":\"T\"}}","status":404,"json":{"errors":{"article":["not found"]}},"source":"Articles/Edit.cs:76-79"}]},
+ {"id":"art-del-not-owner","steps":[{"req":["DELETE","/api/articles/two"],"status":403,"json":{"errors":{"article":["forbidden"]}},"source":"Articles/Delete.cs:32-34"}]},
+ {"id":"art-del-no-author","steps":[{"req":["DELETE","/api/articles/orphan"],"status":403,"json":{"errors":{"article":["forbidden"]}},"source":"Articles/Delete.cs:32"}]},
+ {"id":"art-del-unknown","steps":[{"req":["DELETE","/api/articles/nope"],"status":404,"json":{"errors":{"article":["not found"]}},"source":"Articles/Delete.cs:30"}]},
+ {"id":"art-del-twice","steps":[{"use":"art-del"},{"req":["DELETE","/api/articles/one"],"status":404,"json":{"errors":{"article":["not found"]}},"source":"Articles/Delete.cs:30"}]},
+ {"id":"com-del-not-owner-own-article","steps":[{"req":["DELETE","/api/articles/one/comments/1"],"status":403,"json":{"errors":{"comment":["forbidden"]}},"source":"Comments/Delete.cs:38-40"}]},
+ {"id":"com-del-other-article","steps":[{"req":["DELETE","/api/articles/one/comments/3"],"status":404,"json":{"errors":{"comment":["not found"]}},"source":"Comments/Delete.cs:34-36"}]},
+ {"id":"com-del-unknown-id","steps":[{"req":["DELETE","/api/articles/one/comments/999"],"status":404,"json":{"errors":{"comment":["not found"]}},"source":"Comments/Delete.cs:36"}]},
+ {"id":"com-del-negative-id","steps":[{"req":["DELETE","/api/articles/one/comments/-1"],"status":404,"json":{"errors":{"comment":["not found"]}},"source":"Comments/Delete.cs:36"}]},
+ {"id":"com-del-unknown-slug","steps":[{"req":["DELETE","/api/articles/nope/comments/2"],"status":404,"json":{"errors":{"article":["not found"]}},"source":"Comments/Delete.cs:32"}]},
+ {"id":"com-del-id-text","steps":[{"req":["DELETE","/api/articles/one/comments/abc"],"status":422,"source":"CommentsController.cs:34 (int id); ValidatorActionFilter.cs:27"}]},
+ {"id":"com-del-id-too-big","steps":[{"req":["DELETE","/api/articles/one/comments/99999999999"],"status":422,"source":"CommentsController.cs:34 (int id); ValidatorActionFilter.cs:27"}]},
+ {"id":"com-del-twice","steps":[{"use":"com-del"},{"req":["DELETE","/api/articles/one/comments/2"],"status":404,"json":{"errors":{"comment":["not found"]}},"source":"Comments/Delete.cs:36"}]},
+ {"id":"fav-add-unknown","steps":[{"req":["POST","/api/articles/nope/favorite"],"status":404,"json":{"errors":{"article":["not found"]}},"source":"Favorites/Add.cs:36-38"}]},
+ {"id":"fav-del-unknown","steps":[{"req":["DELETE","/api/articles/nope/favorite"],"status":404,"json":{"errors":{"article":["not found"]}},"source":"Favorites/Delete.cs:35"}]},
+ {"id":"fav-add-twice","steps":[{"use":"fav-add"},{"use":"fav-add","rows":{}}]},
+ {"id":"fav-del-twice","steps":[{"use":"fav-del"},{"use":"fav-del","rows":{}}]},
+ {"id":"fav-del-not-favorite","steps":[{"req":["DELETE","/api/articles/one/favorite"],"status":200,"source":"Favorites/Delete.cs:51 (nothing to remove)"}]},
+ {"id":"follow-unknown","steps":[{"req":["POST","/api/profiles/nobody/follow"],"status":404,"json":{"errors":{"profile":["not found"]}},"source":"Followers/Add.cs (target is null)"}]},
+ {"id":"unfollow-unknown","steps":[{"req":["DELETE","/api/profiles/nobody/follow"],"status":404,"json":{"errors":{"profile":["not found"]}},"source":"Followers/Delete.cs (target is null)"}]},
+ {"id":"follow-twice","steps":[{"use":"follow"},{"use":"follow","rows":{}}]},
+ {"id":"unfollow-twice","steps":[{"use":"unfollow"},{"use":"unfollow","rows":{}}]},
+ {"id":"follow-self","steps":[{"req":["POST","/api/profiles/{u1}/follow"],"status":200,"rows":{"+FollowedPeople":[[1,1]]},"json":{"profile":{"username":"{u1}","bio":"bio one","image":null,"following":true}},"source":"Followers/Add.cs (no self check)"}]},
+ {"id":"com-add-twice","steps":[{"use":"com-add"},{"use":"com-add","rows":{"+Comments":[[5,"hello",1,1,"<db-now>","<db-now>"]]},"json":null}]},
+ {"id":"com-add-unknown-slug","steps":[{"req":["POST","/api/articles/nope/comments"],"body":"{\"comment\":{\"body\":\"x\"}}","status":404,"json":{"errors":{"article":["not found"]}},"source":"Comments/Create.cs:40-42"}]}
+],
+
+"comment_bodies": [
+ {"id":"empty-string","body":"{\"comment\":{\"body\":\"\"}}","status":422,"json":{"errors":{"body":["can't be blank"]}},"source":"Comments/Create.cs:25; ErrorHandlingMiddleware.cs:51-63"},
+ {"id":"spaces","body":"{\"comment\":{\"body\":\"   \"}}","status":422,"json":{"errors":{"body":["can't be blank"]}},"source":"Comments/Create.cs:25"},
+ {"id":"null-body","body":"{\"comment\":{\"body\":null}}","status":422,"json":{"errors":{"body":["can't be blank"]}},"source":"Comments/Create.cs:25"},
+ {"id":"no-body-field","body":"{\"comment\":{}}","status":422,"json":{"errors":{"body":["can't be blank"]}},"source":"Comments/Create.cs:25"},
+ {"id":"blank-on-unknown-slug","path":"/api/articles/nope/comments","body":"{\"comment\":{\"body\":\"\"}}","status":422,"json":{"errors":{"body":["can't be blank"]}},"source":"Program.cs pipeline order: validation before the handler (ServicesExtensions.cs AddConduit)"},
+ {"id":"no-comment","body":"{}","status":422,"source":"Comments/Create.cs:20 (non-nullable: implicit required); ValidatorActionFilter.cs:27"},
+ {"id":"null-comment","body":"{\"comment\":null}","status":422,"source":"Comments/Create.cs:20; ValidatorActionFilter.cs:27"},
+ {"id":"number-body","body":"{\"comment\":{\"body\":5}}","status":422,"source":"System.Text.Json type error; ValidatorActionFilter.cs:27"},
+ {"id":"string-comment","body":"{\"comment\":\"x\"}","status":422,"source":"System.Text.Json type error; ValidatorActionFilter.cs:27"},
+ {"id":"array","body":"[]","status":422,"source":"System.Text.Json type error; ValidatorActionFilter.cs:27"},
+ {"id":"broken-json","body":"{\"comment\":","status":422,"source":"System.Text.Json parse error; ValidatorActionFilter.cs:27"},
+ {"id":"empty-json","body":"","status":422,"source":"MVC: empty [FromBody] is required; ValidatorActionFilter.cs:27"},
+ {"id":"form","body":"comment=hi","ctype":"application/x-www-form-urlencoded","status":415,"source":"CommentsController.cs:18 [FromBody]: MVC has no form input formatter"},
+ {"id":"text","body":"{\"comment\":{\"body\":\"x\"}}","ctype":"text/plain","status":415,"source":"CommentsController.cs:18 [FromBody]: no formatter for text/plain"},
+ {"id":"no-content-type","body":"{\"comment\":{\"body\":\"x\"}}","ctype":null,"status":415,"source":"CommentsController.cs:18 [FromBody]: no content type, no formatter"},
+ {"id":"capital-keys","body":"{\"Comment\":{\"Body\":\"hello\"}}","use":"com-add","source":"MVC JSON web defaults: names are case-insensitive"},
+ {"id":"suffix-json","body":"{\"comment\":{\"body\":\"hello\"}}","ctype":"application/merge-patch+json","use":"com-add","source":"System.Text.Json input formatter takes application/*+json"},
+ {"id":"extra-field","body":"{\"comment\":{\"body\":\"hello\",\"author\":2},\"id\":1}","use":"com-add","source":"Comments/Create.cs:16-20 (unknown members ignored)"}
+],
+
+"bodyless_bodies": [
+ {"id":"form-other-key","body":"x=1","ctype":"application/x-www-form-urlencoded","source":"the action binds no body: a form key that names no parameter changes nothing"},
+ {"id":"json-body","body":"{\"slug\":\"two\",\"username\":\"nobody\",\"id\":1}","ctype":"application/json","source":"the action binds no body"},
+ {"id":"broken-json","body":"{","ctype":"application/json","source":"the action binds no body"}
+],
+
+"form_binds": [
+ {"id":"form-slug-art-del","req":["DELETE","/api/articles/one"],"body":"slug=two","status":403,"json":{"errors":{"article":["forbidden"]}},"source":"MVC value providers read the form before the route: slug=two binds (ArticlesController.cs:60)"}
+],
+
+"halfway": [
+ {"id":"art-del-statement","write":"art-del","trigger":"AFTER DELETE ON Articles BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"art-del-cascade","write":"art-del","trigger":"AFTER DELETE ON Comments BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"com-del-statement","write":"com-del","trigger":"AFTER DELETE ON Comments BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"fav-add-statement","write":"fav-add","trigger":"AFTER INSERT ON ArticleFavorites BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"fav-add-row-gone-after-save","write":"fav-add","trigger":"AFTER INSERT ON ArticleFavorites BEGIN DELETE FROM Articles WHERE ArticleId=NEW.ArticleId; END","status":404,"json":{"errors":{"article":["not found"]}}},
+ {"id":"fav-del-statement","write":"fav-del","trigger":"AFTER DELETE ON ArticleFavorites BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"follow-statement","write":"follow","trigger":"AFTER INSERT ON FollowedPeople BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"follow-read-after-save","write":"follow","trigger":"AFTER INSERT ON FollowedPeople BEGIN UPDATE Persons SET Username='gone' WHERE PersonId=NEW.TargetId; END","status":404,"json":{"errors":{"profile":["not found"]}}},
+ {"id":"unfollow-statement","write":"unfollow","trigger":"AFTER DELETE ON FollowedPeople BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"unfollow-read-after-save","write":"unfollow","trigger":"AFTER DELETE ON FollowedPeople BEGIN UPDATE Persons SET Username='gone' WHERE PersonId=OLD.TargetId; END","status":404,"json":{"errors":{"profile":["not found"]}}},
+ {"id":"art-create-article-insert","write":"art-create","trigger":"AFTER INSERT ON Articles BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"art-create-tag-insert","write":"art-create","trigger":"AFTER INSERT ON Tags BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"art-create-articletag-insert","write":"art-create","trigger":"AFTER INSERT ON ArticleTags BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"art-create-second-articletag","write":"art-create","trigger":"AFTER INSERT ON ArticleTags WHEN NEW.TagId='fresh' BEGIN SELECT RAISE(ABORT,'planted'); END"},
+ {"id":"art-create-slug-unique","write":"art-create","trigger":"BEFORE INSERT ON Articles BEGIN INSERT INTO Articles (Slug,CreatedAt,UpdatedAt) VALUES (NEW.Slug,'x','x'); END","status":409,"json":{"errors":{"slug":["has already been taken"]}}},
+ {"id":"com-add-statement","write":"com-add","trigger":"AFTER INSERT ON Comments BEGIN SELECT RAISE(ABORT,'planted'); END"}
+],
+"halfway_answer": {"status":500,"json":{"errors":"InternalServerError"},"source":"ErrorHandlingMiddleware.cs:65-71; DBContextTransactionPipelineBehavior.cs:38-41 rolls back"},
+
+"hangup": {
+ "source": "all 8 write actions give their CancellationToken to Send, the queries, the save and the commit (Features/*; DBContextTransactionPipelineBehavior.cs:32-36): a caller that leaves commits nothing",
+ "slow": {"art-del":"AFTER DELETE ON Articles","com-del":"AFTER DELETE ON Comments","fav-add":"AFTER INSERT ON ArticleFavorites","fav-del":"AFTER DELETE ON ArticleFavorites","follow":"AFTER INSERT ON FollowedPeople","unfollow":"AFTER DELETE ON FollowedPeople","com-add":"AFTER INSERT ON Comments","art-create":"AFTER INSERT ON Articles"}
+},
+
+"parallel": {"rounds": 5, "requests": 50, "source": "DBContextTransactionPipelineBehavior.cs + ConduitContext.cs BeginTransactionAsync (serializable): writes run one after another, each answers as if alone"},
+
+"accepted": {
+ "about": "Differences Mira accepted by name: a form field named like a route value. MVC binds the form before the route; the new app refuses (BE-X007, 501). Accepted only while the answer is 501 and no row changed.",
+ "names": ["bodies: form-slug-art-del",
+  "ownership: art-del: form-route-name", "ownership: art-del: form-route-name-upper", "ownership: art-del: form-route-name-encoded", "ownership: art-del: multipart-route-name",
+  "ownership: com-del: form-route-name", "ownership: com-del: form-route-name-upper", "ownership: com-del: form-route-name-encoded", "ownership: com-del: multipart-route-name",
+  "ownership: fav-add: form-route-name", "ownership: fav-add: form-route-name-upper", "ownership: fav-add: form-route-name-encoded", "ownership: fav-add: multipart-route-name",
+  "ownership: fav-del: form-route-name", "ownership: fav-del: form-route-name-upper", "ownership: fav-del: form-route-name-encoded", "ownership: fav-del: multipart-route-name",
+  "ownership: follow: form-route-name", "ownership: follow: form-route-name-upper", "ownership: follow: form-route-name-encoded", "ownership: follow: multipart-route-name",
+  "ownership: unfollow: form-route-name", "ownership: unfollow: form-route-name-upper", "ownership: unfollow: form-route-name-encoded", "ownership: unfollow: multipart-route-name"]
+},
+
+"closed": {
+ "source": "not converted yet: must answer 501 and change nothing",
+ "as": ["none","good","bad"],
+ "routes": [
+ ]
+}
+}

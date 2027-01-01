@@ -1,0 +1,29 @@
+Persons|1|alice|alice@example.invalid|NULL|NULL|\x0102ff|\x
+Persons|2|Bob|Bob@example.invalid|edited|changed-elsewhere|\x0102ff|\x
+Persons|3|carol|carol@example.invalid|नमस्ते दुनिया 日本語 😀|NULL|\x0102ff|\x
+Persons|4|dave_%|dave_%@example.invalid||NULL|\x0102ff|\x
+Articles|2|post-2|शीर्षक two|d2|body 2|2|2026-01-02 03:06:05.123456+00|2026-01-02 03:06:05.123456+00
+Articles|3|post-3|Title 3|NULL|body 3|1|2026-01-02 03:07:05.123456+00|2026-01-02 03:07:05.123456+00
+Articles|4|post-4|Title 4|d4|body 4|2|2026-01-02 03:07:05.123456+00|2026-01-02 03:07:05.123456+00
+Articles|5|post-5|Title 5|d5|body 5|1|2026-01-02 03:09:05.123456+00|2026-01-02 03:09:05.123456+00
+Articles|6|post-new|New|n|b|1|2026-01-02 03:34:05.123456+00|2026-01-02 03:34:05.123456+00
+Comments|4|other|1|2|2026-01-02 03:14:05.123456+00|2026-01-02 03:14:05.123456+00
+Comments|5|kept|1|2|2026-01-02 03:44:05.123456+00|2026-01-02 03:44:05.123456+00
+Tags|dotnet
+Tags|rust
+Tags|नया
+Tags|हिन्दी
+ArticleTags|2|dotnet
+ArticleTags|3|rust
+ArticleTags|4|dotnet
+ArticleTags|5|rust
+ArticleTags|6|rust
+ArticleTags|6|नया
+ArticleFavorites|2|3
+ArticleFavorites|3|3
+FollowedPeople|3|1
+Samples|1|S0|0.10|-0.10|2026-01-02 03:04:05.123456|2026-01-02 03:04:05.123456+00|2026-01-02 03:04:05.123456+00|0a1b2c3d-4e5f-6789-abcd-ef0000000000|true|0|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5001 chars)...xxxxxxxxxxxxxxxxxxx末|Ünïcode Ω 中文 🚀|NULL
+Samples|2|S1|2.00|NULL|2026-01-02 03:05:05.123456|2026-01-02 03:05:05.123456+00|2026-01-02 03:05:05.123456+00|0a1b2c3d-4e5f-6789-abcd-ef0000000001|false|1|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5001 chars)...xxxxxxxxxxxxxxxxxxx末|Ünïcode Ω 中文 🚀|n1
+Samples|3|S2|77.70|-10.50|2026-01-02 03:06:05.123456|2026-01-02 03:06:05.123456+00|2026-01-02 03:06:05.123456+00|0a1b2c3d-4e5f-6789-abcd-ef0000000002|false|2|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5001 chars)...xxxxxxxxxxxxxxxxxxx末|Ünïcode Ω 中文 🚀|NULL
+Samples|4|S3|9999999999999.99|-9999999999999.99|2026-01-02 03:07:05.123456|2026-01-02 03:07:05.123456+00|2026-01-02 03:07:05.123456+00|0a1b2c3d-4e5f-6789-abcd-ef0000000003|false|0|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5001 chars)...xxxxxxxxxxxxxxxxxxx末|Ünïcode Ω 中文 🚀|n3
+Samples|5|NEW|1.01|1234.50|2026-01-02 03:24:05.123456|2026-01-02 03:25:05.123456+00|2026-01-02 03:26:05.123456+00|ffeeddcc-bbaa-9988-7766-554433221100|true|2|éééééééééééééééééééééééééééééééééééééééé...(20000 chars)...éééééééééééééééééééé|Здравствуйте, مرحبا|NULL

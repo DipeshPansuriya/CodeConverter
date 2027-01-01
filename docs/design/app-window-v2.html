@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>CodeConverter window v2: A Guided, B Studio</title>
+<style>
+/* Flat fills, rounded boxes, soft shadows, lines, arcs, circles, short fades and slides: all drawable in egui. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#c9ced8;font:16px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.win{width:min(1000px,100vw);height:min(700px,calc(100vh - 44px));border-radius:14px;overflow:hidden;position:relative;display:flex;background:var(--bg);color:var(--fg);box-shadow:0 18px 50px rgba(15,20,35,.28)}
+/* A: Guided. B: Studio. */
+.a{--bg:#f4f5fb;--card:#fff;--soft:#eceefa;--fg:#161a2e;--mu:#565d78;--ln:#e0e3f0;--ln2:#8b91ad;--ac:#3d4fd9;--ac-fg:#fff;--ac-soft:#e7e9fd;--ok:#14713f;--ok-soft:#e0f3e8;--warn:#8a5300;--warn-soft:#fdf0d5;--code:#f7f8fd;--kw:#9a2f7a;--ty:#2b50c8;--str:#8a5300;--shadow:0 8px 24px rgba(36,43,96,.09)}
+.a.dark{--bg:#12142099;--bg:#121420;--card:#1b1e2e;--soft:#23273b;--fg:#eceefb;--mu:#a8aeca;--ln:#2e334a;--ln2:#676e8f;--ac:#9aa8ff;--ac-fg:#12152b;--ac-soft:#272d52;--ok:#6fd8a0;--ok-soft:#173326;--warn:#f0bd5c;--warn-soft:#3a2d12;--code:#151827;--kw:#f08fd0;--ty:#9db4ff;--str:#f0bd5c;--shadow:0 8px 24px rgba(0,0,0,.35)}
+.b{--bg:#0e1117;--side:#090b10;--card:#161b24;--soft:#1e2531;--fg:#e8edf5;--mu:#9ba6ba;--ln:#262e3c;--ln2:#5d6980;--ac:#54c7ec;--ac-fg:#06222c;--ac-soft:#12303c;--ok:#68d69c;--ok-soft:#14301f;--warn:#efb854;--warn-soft:#332810;--code:#0a0d12;--kw:#f58fc4;--ty:#7fd4f2;--str:#efc06a;--shadow:0 6px 18px rgba(0,0,0,.3)}
+.b.light{--bg:#f3f5f7;--side:#e8ecf0;--card:#fff;--soft:#eaeef3;--fg:#141b26;--mu:#4f5a6d;--ln:#dbe0e8;--ln2:#828da1;--ac:#08667f;--ac-fg:#fff;--ac-soft:#def0f6;--ok:#16723f;--ok-soft:#e0f2e7;--warn:#845300;--warn-soft:#fbefd3;--code:#f7f9fb;--kw:#9b2d6b;--ty:#08667f;--str:#845300;--shadow:0 6px 18px rgba(20,30,50,.08)}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--ln2);border-radius:10px;min-height:42px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .15s,transform .15s}
+button:hover{background:var(--soft)}
+button:active:not(:disabled){transform:scale(.96)}
+button.primary{background:var(--ac);border-color:var(--ac);color:var(--ac-fg);font-weight:650}
+button.big{min-height:54px;padding:12px 30px;font-size:19px;border-radius:14px}
+button.link{border:0;background:none;color:var(--ac);text-decoration:underline;text-underline-offset:3px;min-height:30px;padding:2px 4px}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1{line-height:1.18;letter-spacing:-.012em;text-wrap:balance}h1:focus{outline:none}
+h2{font-size:17px;line-height:1.3}
+.mu{color:var(--mu)}.small{font-size:14px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ex{display:inline-block;border:1px dashed var(--ln2);border-radius:6px;padding:0 7px;font-size:12px;line-height:18px;color:var(--mu);white-space:nowrap;font-weight:400;letter-spacing:0;vertical-align:middle}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--shadow)}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:1px 10px;font-size:13px;background:var(--soft);white-space:nowrap}
+.badge .ic{width:14px;height:14px}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}.badge.ok{background:var(--ok-soft);color:var(--ok)}.badge.ac{background:var(--ac-soft)}
+.dots{display:grid;grid-template-columns:repeat(13,14px);gap:5px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px dashed var(--ln2)}
+.dot.old{border:0;background:var(--ln2)}
+.dot.ok{border:0;background:var(--ok);border-radius:4px}
+.code{background:var(--code);border-radius:12px;border:1px solid var(--ln);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.code h3{font-size:13px;font-weight:650;padding:7px 12px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.code h3 span{font-weight:400;color:var(--mu);overflow-wrap:anywhere}
+.code pre{font:12.5px/1.7 ui-monospace,Menlo,monospace;padding:8px 0;overflow:auto;white-space:pre-wrap}
+.code pre i{display:block;font-style:normal;padding:0 10px 0 28px;text-indent:-16px;overflow-wrap:anywhere}
+.code pre i.on{background:var(--ac-soft)}
+.k{color:var(--kw)}.t{color:var(--ty)}.s{color:var(--str)}.c{color:var(--mu)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ln2);border-radius:10px;padding:0 12px;min-height:40px}
+.search input{border:0;background:none;outline:0;width:100%;min-width:0}
+.search:focus-within{outline:3px solid var(--ac);outline-offset:2px}
+kbd{font:600 12px system-ui,sans-serif;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:12px;padding:8px 10px 8px 16px;display:flex;gap:14px;align-items:center;z-index:4;width:max-content;max-width:calc(100% - 32px);box-shadow:var(--shadow);font-size:15px}
+.toast button{background:transparent;border-color:currentColor;min-height:32px;padding:2px 12px}
+.toast button:hover{background:rgba(128,128,128,.3)}
+.veil{position:absolute;inset:0;background:rgba(6,8,16,.5);z-index:3;display:grid;place-items:center;padding:20px}
+.sheet{background:var(--card);color:var(--fg);border-radius:18px;border:1px solid var(--ln);padding:20px 22px;width:min(780px,100%);max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.sheet h2{font-size:21px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.choice{display:flex;gap:10px;border:1px solid var(--ln2);border-radius:12px;padding:12px 14px;cursor:pointer;align-items:flex-start}
+.choice:has(input:checked){border-color:var(--ac);background:var(--ac-soft)}
+.choice input{width:18px;height:18px;margin-top:3px;accent-color:var(--ac);flex:none}
+select{background:var(--card);border:1px solid var(--ln2);border-radius:10px;min-height:40px;padding:4px 10px;max-width:100%}
+.answer{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;min-height:104px}
+.spin{animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.enter{animation:in .25s ease-out both}
+
+/* ---------- A ---------- */
+.a .shell{flex:1;display:flex;flex-direction:column;min-width:0}
+.a .top{display:flex;align-items:center;gap:14px;padding:12px 22px;min-height:62px}
+.a .brand{display:flex;gap:9px;align-items:center;font-weight:700}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--ac);color:var(--ac-fg);display:grid;place-items:center;flex:none}
+.mark .ic{width:18px;height:18px;stroke-width:2.4}
+.a .steps{display:flex;gap:6px;list-style:none;margin:0 auto}
+.a .steps li{display:flex;gap:7px;align-items:center;font-size:14px;color:var(--mu);padding:4px 12px 4px 5px;border-radius:20px}
+.a .steps b{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ln2);display:grid;place-items:center;font-size:12px}
+.a .steps b .ic{width:14px;height:14px;stroke-width:2.6}
+.a .steps li[aria-current]{background:var(--ac-soft);color:var(--fg);font-weight:650}
+.a .steps li[aria-current] b,.a .steps li.past b{background:var(--ac);border-color:var(--ac);color:var(--ac-fg)}
+.a .top>button{min-height:34px;border-radius:20px;padding:2px 12px}
+.a main{flex:1;overflow:auto;padding:6px 40px 24px;display:flex;flex-direction:column}
+.a .col{max-width:780px;width:100%;margin:auto;flex:none}
+.a h1{font-size:33px;text-align:center}
+.a .say{font-size:18px;text-align:center;color:var(--mu);margin:8px auto 0;max-width:60ch;text-wrap:pretty}
+.a .foot{display:flex;justify-content:center;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.bridge{display:grid;grid-template-columns:1fr 86px 1fr;align-items:center;margin-top:20px}
+.side{padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.side h2{display:flex;gap:8px;align-items:center}
+.side.new{border:2px dashed var(--ln2);background:transparent;box-shadow:none}
+.arrowbox{display:grid;place-items:center;color:var(--ac)}
+.arrowbox svg{width:64px;height:28px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.fact{display:flex;gap:14px;padding:14px 16px;align-items:center}
+.fact .i{width:44px;height:44px;border-radius:12px;background:var(--ac-soft);color:var(--ac);display:grid;place-items:center;flex:none}
+.fact .i .ic{width:24px;height:24px}
+.fact b{display:block;font-size:18px;line-height:1.3}
+.cando{margin-top:12px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.cando .ic{color:var(--ac);width:26px;height:26px}
+.changes{margin-top:12px;padding:14px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.changes label{display:flex;flex-direction:column;font-size:14px;color:var(--mu);gap:4px}
+.changes select{color:var(--fg);font-size:15px}
+.journey{display:flex;list-style:none;margin:18px 0 16px}
+.journey li{flex:1;text-align:center;font-size:14px;position:relative;color:var(--mu)}
+.journey li::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:3px;background:var(--ln)}
+.journey li:first-child::before{display:none}
+.journey li.past::before,.journey li.now::before{background:var(--ac)}
+.journey span{z-index:1;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:2px solid var(--ln2);display:grid;place-items:center;position:relative}
+.journey li.past span,.journey li.now span{background:var(--ac);border-color:var(--ac);color:var(--ac-fg)}
+.journey li.now{color:var(--fg);font-weight:650}
+.journey li.now span{box-shadow:0 0 0 6px var(--ac-soft)}
+.a .morph{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:4px}
+.a .morph>svg{color:var(--ac);width:30px}
+.a .morph .code{height:238px}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.counts div{padding:8px 16px;display:flex;align-items:baseline;gap:10px}
+.counts b{font-size:28px}
+.next{margin-top:18px;padding:16px 20px;display:flex;gap:16px;align-items:center;border-color:var(--ac)}
+.next .i{color:var(--ac)}.next .i .ic{width:30px;height:30px}
+.next p{flex:1;min-width:0}
+.focus{padding:20px 22px;margin-top:18px}
+.focus .n{font-size:52px;font-weight:700;line-height:1;color:var(--warn)}
+.focus .head{display:flex;gap:18px;align-items:center}
+.focus h2{font-size:21px}
+.then{list-style:none;margin-top:8px}
+.then button{width:100%;justify-content:flex-start;text-align:left;border:0;border-bottom:1px solid var(--ln);background:none;border-radius:0;gap:14px}
+.then button b{min-width:44px;text-align:right}
+.then button span{flex:1}
+
+/* ---------- B ---------- */
+.b .nav{width:196px;flex:none;background:var(--side);border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:14px 10px;gap:4px}
+.b .brand{display:flex;gap:9px;align-items:center;font-weight:700;padding:0 6px 14px}
+.b .nav button{justify-content:flex-start;border:0;background:none;min-height:40px;padding:6px 10px;color:var(--mu)}
+.b .nav button:hover{background:var(--soft)}
+.b .nav button[aria-current]{background:var(--ac-soft);color:var(--fg);font-weight:650}
+.b .nav button span.n{margin-left:auto;font-size:12px;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:0 7px}
+.b .nav .end{margin-top:auto;font-size:13px;color:var(--mu);padding:0 6px;display:flex;flex-direction:column;gap:8px}
+.b .shell{flex:1;min-width:0;display:flex;flex-direction:column}
+.b .top{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--ln);min-height:64px;padding:10px 20px}
+.b .top .title{min-width:0;margin-right:auto}
+.b .top h1{font-size:21px}
+.b .top p{font-size:13px;color:var(--mu);overflow-wrap:anywhere}
+.b main{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.b main>*{flex:none}
+.b .card{border-radius:12px}
+.drop{border:1.5px dashed var(--ln2);border-radius:12px;padding:30px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.over{background:var(--ac-soft);border-color:var(--ac)!important}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{padding:12px 14px}
+.stat b{display:block;font-size:28px;line-height:1.25}
+.stat .row{gap:7px;color:var(--mu);font-size:14px;flex-wrap:nowrap}
+.can{list-style:none;padding:4px 16px}
+.can li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;padding:11px 0;align-items:center}
+.can li+li{border-top:1px solid var(--ln)}
+.stages{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+.stages li{flex:1;min-width:96px;font-size:13px;color:var(--mu);border-top:3px solid var(--ln);padding-top:6px;display:flex;gap:6px;align-items:center}
+.stages li.past{border-color:var(--ac)}.stages li.now{border-color:var(--ac);color:var(--fg);font-weight:650}
+.stages .ic{width:15px;height:15px}
+.b .live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.b .live .code{height:274px}
+.feed{list-style:none;padding:2px 14px}
+.feed li{display:flex;gap:10px;padding:7px 0;align-items:center;font-size:14px}
+.feed li+li{border-top:1px solid var(--ln)}
+.feed code{margin-right:auto;overflow-wrap:anywhere;min-width:0}
+.b .hero{display:flex;gap:22px;align-items:center;padding:16px 20px;flex-wrap:wrap}
+.b .hero .big{font-size:52px;font-weight:700;line-height:1}
+.b .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;flex:1;min-height:0}
+.b .split>.card{overflow:auto;min-height:0}
+.list{list-style:none;padding:6px}
+.list button{width:100%;border:0;background:none;justify-content:flex-start;text-align:left;border-radius:8px;min-height:38px;padding:6px 10px;gap:10px}
+.list button:hover{background:var(--soft)}
+.list button[aria-pressed=true]{background:var(--ac-soft)}
+.list button span.g{flex:1;min-width:0;overflow-wrap:anywhere}
+.verb{font:11px ui-monospace,monospace;font-weight:700;width:44px;flex:none}
+.pane{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.grid3 .card{padding:14px}
+
+/* prototype controls, not part of the app */
+.proto{height:44px;display:flex;gap:12px;align-items:center;font-size:13px;color:#1c2230;width:min(1000px,100vw);padding:0 10px;white-space:nowrap;overflow-x:auto}
+.proto button,.proto select{font:13px system-ui,sans-serif;min-height:28px;padding:1px 10px;background:#fff;color:#1c2230;border:1px solid #6b7489;border-radius:7px}
+.proto button[aria-pressed=true]{background:#1c2230;color:#fff}
+@media(max-width:860px){
+ .a main{padding:4px 22px 20px}.a h1{font-size:28px}.a .steps li span{display:none}.a .steps li[aria-current] span{display:inline}
+ .b .nav{width:62px;padding:14px 8px}.b .nav button{justify-content:center;padding:6px}.b .nav .lbl,.b .nav .end,.b .nav span.n,.b .brand span:last-child{display:none}.b .brand{justify-content:center;padding:0 0 14px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .b .split.res{grid-template-columns:1fr;flex:none}.b .split.res>.card:first-child{max-height:200px}
+}
+@media(max-width:640px){.pair,.facts,.counts,.changes,.b .live,.b .split{grid-template-columns:1fr}.bridge,.a .morph{grid-template-columns:1fr}.arrowbox,.a .morph>svg{display:none}}
+@media(prefers-reduced-motion:reduce){.enter,.spin{animation:none}button{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="proto" role="group" aria-label="Prototype controls, not part of the app">
+  <b>Prototype:</b>
+  <span role="group" aria-label="Direction"><button type="button" id="dA" data-dir="a">A Guided</button> <button type="button" id="dB" data-dir="b">B Studio</button></span>
+  <label>Screen <select id="pScreen"><option value="start">1 Start: no folder</option><option value="found">1 Start: what was found</option><option value="error">1 Start: wrong folder</option><option value="working">2 Working</option><option value="result">3 Result</option><option value="needs">4 What needs you</option></select></label>
+  <label>Result <select id="pResult"><option value="today">Today (measured)</option><option value="good">Later (example)</option></select></label>
+  <button type="button" id="pTheme">Light / dark</button>
+</div>
+<div class="win" id="win"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const S={dir:'a',screen:'start',result:'today',dark:{a:false,b:true},step:0,change:false,sheet:null,toast:null,group:0,q:'',addr:4,tried:false,ai:'local',aiDone:{}};
+
+/* ---- icons (egui: Painter paths) ---- */
+const P={folder:'M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z',globe:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18',db:'M5 6c0-4 14-4 14 0s-14 4-14 0v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0',code:'M8 7l-5 5 5 5M16 7l5 5-5 5',app:'M4 5h16v14H4zM4 9h16',check:'M4 12.5l5 5L20 6',spark:'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z',split:'M3 5h7v14H3zM14 5h7v14h-7z',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5',play:'M7 5l12 7-12 7z',stop:'M6 6h12v12H6z',arrow:'M4 12h15M13 6l6 6-6 6',list:'M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5',map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2',spin:'M12 3a9 9 0 019 9',warn:'M12 4l9 16H3zM12 10v4M12 17v.5',minus:'M6 12h12',dash:'M12 3a9 9 0 100 18 9 9 0 000-18z',screen:'M3 4h18v12H3zM9 20h6M12 16v4',x:'M6 6l12 12M18 6L6 18'};
+const ic=(n,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const btn=(label,act,cls='',arg='')=>`<button type="button" class="${cls}" data-act="${act}" data-arg="${arg}">${label}</button>`;
+const exTag=(t='example')=>`<span class="ex">${t}</span>`;
+
+/* ---- data: eShopOnWeb, third run (docs/results/phase1.md and its report) ---- */
+const GROUPS=[
+ {n:161,t:'No rule for this kind of code yet',w:'The converter has not learnt these patterns.',ai:true,fn:['CatalogItemOrdered.CatalogItemOrdered','JsonExtensions.FromJson','BasketService.DeleteBasketAsync','OrderService.CreateOrderAsync']},
+ {n:108,t:'A type has no Rust match',w:'Choose the Rust type once and many functions can follow.',ai:true,fn:['UserContextEnrichmentMiddleware.InvokeAsync','ServiceDefaultsExtensions.ConfigureOpenTelemetry']},
+ {n:78,t:'Behaviour taken from a parent class',w:'The class replaces or extends what its parent does.',ai:true,fn:['Basket.AddItem','Basket.MergeItem','Basket.RemoveEmptyItems','CatalogBrand.CatalogBrand']},
+ {n:18,t:'Other causes',w:'Smaller causes, listed one by one in the report.',ai:true,fn:['RunAsync','FormatElapsed','ParseTestSummary']},
+ {n:15,t:'Needs a service your app creates at start-up',w:'The converter does not create these services yet.',ai:false,fn:['GetMyOrdersHandler.Handle','BasketService.TransferBasketAsync','CatalogItemService.ListPaged']},
+ {n:7,t:'Start-up lines',w:'Steps your app runs when it starts.',ai:false,fn:['WebApplicationExtensions.UseTroubleshootingMiddlewares']},
+ {n:6,t:'Written, please check',w:'Rust code exists and builds. Nobody has compared it yet.',ai:false,check:true,fn:['Address.Address','ClaimValue.ClaimValue','ICatalogItemService.Create']},
+ {n:5,t:'Database code',w:'Your database stays as it is. This code is not converted yet.',ai:false,fn:['CatalogContext.OnModelCreating','BasketQueryService.CountTotalBasketItems']}
+];
+const ADDR=[['POST','/api/authenticate'],['GET','/api/catalog-brands'],['GET','/api/catalog-types'],['GET','/api/catalog-items/{catalogItemId}'],['GET','/api/catalog-items'],['POST','/api/catalog-items'],['PUT','/api/catalog-items'],['DELETE','/api/catalog-items/{catalogItemId}'],['GET','/api/roles'],['POST','/api/roles'],['GET','/api/users'],['GET','/User'],['POST','/User/Logout']];
+const good=()=>S.result==='good';
+
+/* a function turning into Rust: eShopOnWeb, Address constructor (C# source and converted output, shortened) */
+const CS=['<span class="k">public</span> <span class="t">Address</span>(<span class="k">string</span> street,','    <span class="k">string</span> city, <span class="k">string</span> state,','    <span class="k">string</span> country, <span class="k">string</span> zipcode)','{','    Street = street;','    City = city;','    State = state;','    Country = country;','    ZipCode = zipcode;','}'];
+const RS=['<span class="k">pub fn</span> <span class="t">new_2</span>(street: <span class="t">String</span>,','    city: <span class="t">String</span>, state: <span class="t">String</span>,','    country: <span class="t">String</span>, zipcode: <span class="t">String</span>) -> <span class="t">Self</span>','{ <span class="t">Self</span> {','    Street: street.clone(),','    City: city.clone(),','    State: state.clone(),','    Country: country.clone(),','    ZipCode: zipcode.clone(),','} }'];
+const OLDO=['<span class="k">var</span> specification = <span class="k">new</span>','    <span class="t">CustomerOrdersSpecification</span>(request.UserName);','<span class="k">var</span> orders = <span class="k">await</span> _orderRepository','    .ListAsync(specification, cancellationToken);','<span class="k">return</span> orders.Select(o => <span class="k">new</span> <span class="t">OrderViewModel</span>','{ OrderDate = o.OrderDate, OrderNumber = o.Id,','  ShippingAddress = o.ShipToAddress,','  Total = o.Total() });'];
+const NEWO=['<span class="k">pub async fn</span> <span class="t">Handle</span>(&amp;self, request: <span class="t">GetMyOrders</span>)','    -> <span class="t">AppResult</span>&lt;<span class="t">Vec</span>&lt;<span class="t">OrderViewModel</span>>>','{','    <span class="c">// Not written yet. Calling it stops</span>','    <span class="c">// with "not converted".</span>','    unimplemented!()','}'];
+const code=(title,sub,lines,on=-1,label=title)=>`<section class="code" aria-label="${label}"><h3>${title}<span>${sub}</span></h3><pre tabindex="0">${lines.map((l,i)=>`<i class="${i===on?'on':''}">${l||' '}</i>`).join('')}</pre></section>`;
+const morph=()=>{const n=Math.min(RS.length,S.step+3); return [code('Your C#','Address.cs',CS,Math.min(n-1,9)),code('New Rust','Address.rs',RS.slice(0,n),n-1)];};
+const counts=()=>{const f=Math.min(1,.45+S.step*.05); return {done:Math.round(15*f),check:Math.round(6*f),left:Math.round(392*f),pct:Math.round(f*100)};};
+const elapsed=()=>`0:${String(14+S.step).padStart(2,'0')}`;
+const dots=(kind)=>{const ok=good()?12:0; return `<div class="dots" role="img" aria-label="${kind==='old'?(26-ok)+' addresses answered by your old app':ok+' of 26 addresses answered by the new app'}">${Array.from({length:26},(_,i)=>`<span class="dot ${kind==='old'?(i<ok?'':'old'):(i<ok?'ok':'')}"></span>`).join('')}</div>`;};
+
+/* ---- sheets shared by A and B ---- */
+function tryBody(){
+  const a=ADDR[S.addr], g=good();
+  const old=`200 OK  (example)\n{ "catalogItems": [\n    { "id": 1, "name": "Mug", "price": 8.5 } ],\n  "pageCount": 1 }`;
+  const neu=g?old.replace('  (example)',''):`501 Not Implemented\nnot converted`;
+  const box=(t,sub,body,extra='')=>`<section class="code"><h3>${t}<span>${sub}</span></h3><div class="answer">${S.tried?esc(body):'<span class="mu">Press Send to see the answer.</span>'}</div>${extra}</section>`;
+  return `<div class="row"><label class="row" style="flex:1;flex-wrap:nowrap;min-width:0"><span>Address</span><select id="addr" style="flex:1;min-width:0;width:0">${ADDR.map((x,i)=>`<option value="${i}" ${i===S.addr?'selected':''}>${x[0]} ${x[1]}</option>`).join('')}</select></label>${btn(ic('play')+'Send','send',S.sheet==='try'?'primary':'')}</div>
+   <div class="pair" style="margin-top:12px">${box('Old app','answers today',old)}${box('New app','Rust',neu)}</div>
+   <p class="small" style="margin-top:10px" role="status">${S.tried?(g?`<span class="badge ok">${ic('check')}Same answer on this request</span> ${exTag()}`:`<span class="badge warn">${ic('warn')}Different</span> This address is not converted yet. Your old app still gives its answer.`):' '}</p>`;
+}
+function sheet(){
+  if(!S.sheet) return '';
+  let title='',body='';
+  const g=GROUPS[S.group];
+  if(S.sheet==='try'){title='Try one address'; body=tryBody();}
+  if(S.sheet==='ai'){title=`Let AI try ${g.n} functions`;
+    body=`<div style="display:grid;gap:10px">
+     <label class="choice"><input type="radio" name="ai" value="local" ${S.ai==='local'?'checked':''}><span><b>AI on this computer</b><br><span class="mu small">Free. Your code stays here. Slow, and expect only a few to succeed.</span></span></label>
+     <label class="choice"><input type="radio" name="ai" value="online" ${S.ai==='online'?'checked':''}><span><b>Online AI with your own key</b><br><span class="mu small">About $2.40 ${exTag()} and never more than your limit of $5. The code of these functions is sent to the provider you chose.</span></span></label></div>
+     <p class="small mu" style="margin:10px 0">What AI writes is marked "please check", never "proven". You can undo it.</p>
+     <div class="row">${btn(ic('spark')+(S.ai==='local'?'Start on this computer':'Send code and start'),'runai','primary')}${btn('Cancel','close')}</div>`;}
+  if(S.sheet==='side'){title=g.check?'Order address':'Get my orders';
+    const why=g.check?'Written and it builds. Nobody has compared what it does yet. Read both, then accept it or edit it.'
+      :(S.group===4?'':'A sample from the group "'+GROUPS[4].t+'". ')+'It needs the order store, a service your app creates at start-up. Next: write the Rust body, then run again.';
+    body=`<p class="small mu" style="margin-bottom:10px">${why}</p><div class="pair">${g.check?code('Your C#','Address.cs',CS)+code('New Rust','Address.rs',RS):code('Your C#','GetMyOrdersHandler.cs',OLDO)+code('New Rust','not written yet',NEWO)}</div><div class="row" style="margin-top:12px">${btn(ic('code')+'Open in my editor','editor','primary')}</div>`;}
+  if(S.sheet==='help'){title='Keyboard'; body=`<p><kbd>O</kbd> choose folder &nbsp; <kbd>Enter</kbd> main action &nbsp; <kbd>/</kbd> search &nbsp; <kbd>Esc</kbd> close or go back &nbsp; <kbd>?</kbd> this help${S.dir==='b'?' &nbsp; <kbd>1</kbd> to <kbd>4</kbd> sections':''}</p>`;}
+  return `<div class="veil"><div class="sheet enter" role="dialog" aria-modal="true" aria-labelledby="sh"><header><h2 id="sh">${title}</h2>${btn(ic('x')+'Close','close')}</header>${body}</div></div>`;
+}
+const toast=()=>S.toast?`<div class="toast enter" role="status"><span>${S.toast.text}</span>${S.toast.undo?btn('Undo','undo'):btn('OK','untoast')}</div>`:'';
+
+const CHANGE=[['Which apps','Both of them','Only the shop website','Only the web API'],['Run my old app to compare','No, do not run it','Yes, a locked copy'],['AI may help','Only on this computer','My own online key, with a limit'],['Test database','An empty one you create','My own test copy, never live']];
+const changes=()=>`<div class="card changes enter">${CHANGE.map(c=>`<label>${c[0]}<select>${c.slice(1).map(o=>`<option>${o}</option>`).join('')}</select></label>`).join('')}<p class="small mu" style="grid-column:1/-1">Without running your old app nothing can be compared, so nothing is marked proven.</p></div>`;
+
+const hits=()=>GROUPS.map((g,i)=>[g,i]).filter(([g])=>!S.q||(g.t+' '+g.fn.join(' ')).toLowerCase().includes(S.q.toLowerCase()));
+const search=()=>`<label class="search">${ic('search')}<input id="q" value="${esc(S.q)}" placeholder="Search causes or functions" aria-label="Search causes or functions"><kbd>/</kbd></label>`;
+const actions=g=>`<div class="row">${g.ai?btn(ic('spark')+'Let AI try these','ai','primary'):''}${btn(ic('split')+(g.check?'Check side by side':'Open side by side'),'side',g.ai?'':'primary')}</div>`;
+const aiNote=i=>S.aiDone[i]?`<p class="small"><span class="badge warn">${ic('warn')}${S.aiDone[i]} written by AI, please check</span> ${exTag()}</p>`:'';
+
+/* ================= A: Guided ================= */
+const STEPS=['Look','Convert','Result','Finish'];
+function A(){
+  const at={start:0,found:0,error:0,working:1,result:2,needs:3}[S.screen];
+  let m='';
+  if(S.screen==='start') m=`<div class="col enter"><h1 tabindex="-1" style="margin-top:14px">Let's move your app to Rust</h1>
+    <p class="say">Show me the folder. I look first and change nothing.</p>
+    <div class="bridge"><div class="card side"><span class="mark" style="width:54px;height:54px;border-radius:16px">${ic('app')}</span><h2>Your app today</h2><span class="mu small">C#, keeps working</span></div>
+    <div class="arrowbox"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M3 14h54M45 4l12 10-12 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+    <div class="card side new" id="drop"><span class="mark" style="width:54px;height:54px;border-radius:16px">${ic('folder')}</span><h2>Your new app</h2><span class="mu small">Rust, in a new folder</span></div></div>
+    <div class="foot">${btn(ic('folder')+'Choose folder','choose','primary big')}</div>
+    <p class="small mu" style="text-align:center;margin-top:10px">First time here? Drop a folder anywhere, or press <kbd>O</kbd>.</p></div>`;
+  if(S.screen==='error') m=`<div class="col enter" style="text-align:center"><span class="mark" style="width:64px;height:64px;border-radius:20px;background:var(--warn-soft);color:var(--warn);margin:34px auto 14px">${ic('warn')}</span>
+    <h1 tabindex="-1">I see no C# app in that folder</h1><p class="say">Choose the folder that holds a file ending in <b>.sln</b> or <b>.csproj</b>. Nothing was changed.</p><div class="foot">${btn(ic('folder')+'Choose another folder','choose','primary big')}</div></div>`;
+  if(S.screen==='found'){
+    const f=(i,a,b)=>`<div class="card fact"><span class="i">${ic(i)}</span><span><b>${a}</b><span class="mu small">${b}</span></span></div>`;
+    m=`<div class="col enter"><h1 tabindex="-1">I found your online shop</h1><p class="say">eShopOnWeb, in ~/Projects/eShopOnWeb</p>
+    <div class="facts">${f('app','C# web app','Shop website, web API, admin screens')}${f('globe','26 web addresses','What other programs and browsers call')}${f('db','7 database tables','SQL Server or in memory. Stays as it is')}${f('code','413 functions','In 268 source files')}</div>
+    <div class="card cando">${ic('spark')}<p><b>I can write part of it in Rust now.</b> Most of it will stay with your old app at first. Screens stay as they are.</p></div>
+    ${S.change?changes():''}
+    <div class="foot">${btn('Start','start','primary big')}</div>
+    <p class="small mu" style="text-align:center;margin-top:6px">Using safe choices: both apps, AI on this computer, old app not run. ${btn(S.change?'Done':'Change','change','link')}</p></div>`;
+  }
+  if(S.screen==='working'){
+    const c=counts(), [x,y]=morph();
+    const J=[['search','Read'],['map','Map'],['code','Write Rust'],['gear','Check it builds'],['split','Compare']];
+    m=`<div class="col"><h1 tabindex="-1">I am writing your Rust code</h1><p class="say">You can leave this running. I will not ask anything else.</p>
+    <ol class="journey" aria-label="Steps">${J.map((s,i)=>`<li class="${i<2?'past':i===2?'now':''}" ${i===2?'aria-current="step"':''}><span>${ic(i<2?'check':s[0])}</span>${s[1]}</li>`).join('')}</ol>
+    <div class="morph">${x}${ic('arrow')}${y}</div>
+    <div class="counts"><div class="card"><b>${c.done}</b><span class="mu small">written in Rust</span></div><div class="card"><b>${c.check}</b><span class="mu small">to check</span></div><div class="card"><b>${c.left}</b><span class="mu small">kept for you</span></div></div>
+    <div class="foot">${btn(ic('stop')+'Stop','stop')}<span class="small mu">${elapsed()} so far ${exTag('example timing')}</span></div></div>`;
+  }
+  if(S.screen==='result'){
+    const g=good();
+    m=`<div class="col enter">${g?`<p style="text-align:center">${exTag('example numbers')}</p><h1 tabindex="-1">12 addresses now run on Rust</h1><p class="say">Your old app answers the other 14. Together they work as one app.</p>`
+     :`<h1 tabindex="-1">Your new project is built.<br>It does not answer yet.</h1><p class="say">Keep using your old app. I did not change it.</p>`}
+    <div class="bridge"><div class="card side"><h2>${ic('app')}Your old app</h2>${dots('old')}<b>${g?14:26} addresses</b></div>
+     <div class="arrowbox"><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M3 14h54M45 4l12 10-12 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+     <div class="card side ${g?'':'new'}"><h2>${ic('code')}Your new app</h2>${dots('new')}<b>${g?'12 proven the same':'0 addresses'}</b></div></div>
+    <div class="card next"><span class="i">${ic(g?'play':'spark')}</span><p><b>${g?'Next: run your new app':'Next: get the first address working'}</b><br><span class="mu small">${g?'It starts on this computer only.':'161 functions have no rule yet. AI can try them.'}</span></p>${g?btn(ic('play')+'Run the app','run','primary'):btn('Show me what to do'+ic('arrow'),'needs','primary')}</div>
+    <div class="foot">${btn(ic('split')+'Try one address','try')}${g?btn('See what needs you','needs'):''}${btn(ic('folder')+'Open the folder','folder')}</div></div>`;
+  }
+  if(S.screen==='needs'){
+    const h=hits(), cur=h.find(([,i])=>i===S.group)||h[0];
+    let list;
+    if(good()) list=`<div class="card focus" style="text-align:center"><h2>Only a test key is missing ${exTag()}</h2><p class="mu" style="margin:8px 0">Add it and 2 more addresses can be compared. Until then your old app answers them.</p>${btn('Add the test key','key','primary')}</div>`;
+    else if(!cur) list=`<div class="card focus" style="text-align:center"><h2>Nothing matches "${esc(S.q)}"</h2><p class="mu" style="margin:8px 0">Try a shorter word, or a function name.</p>${btn('Clear search','clear')}</div>`;
+    else{ const [g,i]=cur; list=`<div class="card focus enter"><div class="head"><span class="n">${g.n}</span><div><h2>${g.t}</h2><p class="mu">${g.w}</p></div></div>
+      <p class="small mu" style="margin:10px 0">For example <code>${g.fn[0]}</code></p>${aiNote(i)}${actions(g)}</div>
+      <p class="small mu" style="margin-top:14px">Then, by size</p><ul class="then">${h.filter(x=>x[1]!==i).map(([x,j])=>`<li>${btn(`<b>${x.n}</b><span>${x.t}</span>${ic('arrow')}`,'group','',j)}</li>`).join('')}</ul>`; }
+    m=`<div class="col"><h1 tabindex="-1">${good()?'One thing left for you':'Let\'s do the biggest one first'}</h1><p class="say">${good()?'':'398 functions need you, in 8 groups.'}</p>${good()?'':`<div style="max-width:420px;margin:12px auto 0">${search()}</div>`}${list}</div>`;
+  }
+  return `<div class="shell"><div class="top"><span class="brand"><span class="mark">${ic('arrow')}</span>CodeConverter</span>
+   <ol class="steps" aria-label="Where you are">${STEPS.map((s,i)=>`<li class="${i<at?'past':''}" ${i===at?'aria-current="step"':''}><b>${i<at?ic('check'):i+1}</b><span>${s}</span></li>`).join('')}</ol>
+   ${btn('? Help','help')}</div><main>${m}</main></div>`;
+}
+
+/* ================= B: Studio ================= */
+function B(){
+  const sec=['map','settings'].includes(S.screen)?S.screen:S.screen==='needs'?'needs':'start';
+  const nav=(id,i,l,extra='')=>`<button type="button" data-act="go" data-arg="${id}" ${sec===id?'aria-current="page"':''} aria-label="${l}">${ic(i)}<span class="lbl">${l}</span>${extra}</button>`;
+  const badge=S.screen==='result'||S.screen==='needs'?`<span class="n">${good()?2:398}</span>`:'';
+  let title='Projects', sub='', act='', m='';
+  const proj=['eShopOnWeb','~/Projects/eShopOnWeb'];
+  if(S.screen==='start'){ sub='Convert a C# web app to Rust';
+    m=`<div class="drop enter" id="drop"><span class="mark" style="width:52px;height:52px;border-radius:14px">${ic('folder')}</span><h2 tabindex="-1">Drop your app's folder here</h2><p class="mu small">It is only read. The new code goes to a new folder.</p>${btn('Choose folder','choose','primary')}</div>
+    <p class="small mu">First time here? Drop a folder or press <kbd>O</kbd>. Press <kbd>?</kbd> for all keys.</p>
+    <div><p class="small mu" style="margin-bottom:6px">Recent ${exTag()}</p><div class="card"><ul class="list">${[['eShopOnWeb','~/Projects/eShopOnWeb','0 of 26 answer'],['Conduit sample','~/Projects/aspnetcore-realworld-example-app','0 of 19 answer'],['CleanArchitecture','~/Projects/CleanArchitecture','Not converted yet']].map((r,i)=>`<li>${btn(`${ic('app')}<span class="g"><b>${r[0]}</b><br><span class="mu small">${r[1]}</span></span><span class="badge">${r[2]}</span>`,i?'choose':'go','',i?'':'result')}</li>`).join('')}</ul></div></div>`;
+  }
+  if(S.screen==='error'){ sub='Nothing was changed';
+    m=`<div class="drop enter" style="border-color:var(--warn)"><span class="mark" style="width:52px;height:52px;border-radius:14px;background:var(--warn-soft);color:var(--warn)">${ic('warn')}</span><h2 tabindex="-1">No C# app in this folder</h2><p class="mu">Choose the folder that holds a <b>.sln</b> or <b>.csproj</b> file.</p>${btn('Choose another folder','choose','primary')}</div>`;
+  }
+  if(S.screen==='found'){ [title,sub]=proj; act=btn(ic('play')+'Start converting','start','primary');
+    const st=(i,n,l)=>`<div class="card stat"><b>${n}</b><span class="row">${ic(i)}${l}</span></div>`;
+    const c=(i,a,b,t,cls='')=>`<li>${ic(i)}<span><b>${a}</b><br><span class="mu small">${b}</span></span><span class="badge ${cls}">${t}</span></li>`;
+    m=`<h2 tabindex="-1" class="enter">C# web app: shop website, web API and admin screens</h2>
+    <div class="stats enter">${st('globe',26,'web addresses')}${st('db',7,'database tables')}${st('code',413,'functions')}${st('list',268,'source files')}</div>
+    <div class="card enter"><ul class="can">${c('map','Read and map your app','Addresses, checks, tables and calls','Ready','ac')}${c('code','Write it in Rust','Part of it today, the rest is listed for you','Part','warn')}${c('db','Your database','SQL Server or in memory. Never migrated, never changed','Stays')}${c('screen','Screens','Pages and admin screens are not converted','Stay as they are')}</ul></div>
+    <div class="row small mu">Safe choices: both apps, AI on this computer, old app not run. ${btn(S.change?'Done':'Change','change','link')}</div>${S.change?changes():''}`;
+  }
+  if(S.screen==='working'){ [title,sub]=proj; act=btn(ic('stop')+'Stop','stop');
+    const c=counts(), [x,y]=morph();
+    const J=['Read','Map','Write Rust','Check build','Compare'];
+    m=`<ol class="stages" aria-label="Steps">${J.map((s,i)=>`<li class="${i<2?'past':i===2?'now':''}" ${i===2?'aria-current="step"':''}>${i<2?ic('check'):i===2?ic('spin','spin'):ic('dash')}${s}</li>`).join('')}</ol>
+    <h2 tabindex="-1">Writing the order address, a part of your business rules</h2>
+    <div class="live">${x}${y}</div>
+    <div class="row"><span class="badge ac">${ic('code')}${c.done} written</span><span class="badge warn">${ic('warn')}${c.check} to check</span><span class="badge">${ic('minus')}${c.left} kept for you</span><span class="small mu" style="margin-left:auto">${elapsed()} so far ${exTag('example timing')}</span></div>
+    <div class="card"><ul class="feed" aria-label="Last functions">${[['Address.Address','Written, please check','warn','warn'],['CacheHelpers.GenerateBrandsCacheKey','Written','ac','code'],['GetMyOrdersHandler.Handle','Kept for you','','minus']].map(f=>`<li><code>${f[0]}</code><span class="badge ${f[2]}">${ic(f[3])}${f[1]}</span></li>`).join('')}</ul></div>`;
+  }
+  if(S.screen==='result'){ [title,sub]=proj; const g=good();
+    act=g?btn(ic('play')+'Run the app','run','primary'):btn('Next: fix what is missing'+ic('arrow'),'needs','primary');
+    m=`<div class="card hero enter"><span class="big" style="${g?'color:var(--ok)':''}">${g?12:0}<span class="mu" style="font-size:24px"> / 26</span></span><div style="flex:1;min-width:220px"><h2 tabindex="-1">${g?'addresses run on Rust, proven. Your old app answers 14.':'addresses answer in the new app yet'}</h2><p class="mu small">${g?'Same answers on 340 test requests '+exTag():'It builds. 15 functions written, 6 to check, 392 kept for you. Keep using your old app.'}</p></div>${dots('new')}</div>
+    <div class="split res"><div class="card"><ul class="list" aria-label="Addresses">${ADDR.map((a,i)=>`<li><button type="button" data-act="addr" data-arg="${i}" aria-pressed="${i===S.addr}"><span class="verb">${a[0]}</span><span class="g">${a[1]}</span><span class="badge ${g&&i<6?'ok':''}">${ic(g&&i<6?'check':g?'minus':'dash')}${g?(i<6?'Proven':'Old app'):'Not yet'}</span></button></li>`).join('')}</ul><p class="small mu" style="padding:0 16px 10px">13 more addresses are in the report.</p></div>
+    <div class="card pane"><h2>Try it</h2>${tryBody()}</div></div>`;
+  }
+  if(S.screen==='needs'){ title='Needs you'; sub=good()?'1 thing ':'398 functions in 8 groups, biggest first';
+    if(good()) m=`<div class="drop"><h2 tabindex="-1">Only a test key is missing ${exTag()}</h2><p class="mu">2 more addresses can be compared once it is added.</p>${btn('Add the test key','key','primary')}</div>`;
+    else{ const h=hits(), cur=h.find(([,i])=>i===S.group)||h[0];
+      m=`${search()}<div class="split"><div class="card">${h.length?`<ul class="list" aria-label="Causes">${h.map(([g,i])=>`<li><button type="button" data-act="group" data-arg="${i}" aria-pressed="${cur&&i===cur[1]}"><b style="width:34px;text-align:right">${g.n}</b><span class="g">${g.t}</span></button></li>`).join('')}</ul>`:`<p class="mu" style="padding:16px">Nothing matches "${esc(S.q)}".</p>`}</div>
+      <div class="card pane">${cur?`<h2 tabindex="-1">${cur[0].t}</h2><p class="mu">${cur[0].w}</p>${aiNote(cur[1])}${actions(cur[0])}<p class="small mu">${cur[0].n} functions, for example</p><ul class="feed" style="padding:0">${cur[0].fn.map(f=>`<li><code>${f}</code></li>`).join('')}</ul>`:`<p class="mu">Nothing to show.</p>${btn('Clear search','clear')}`}</div></div>`; }
+  }
+  if(S.screen==='map'){ title='Map'; sub='The parts of your app';
+    m=`<div class="grid3">${[['Shop website','Uses business rules, database access, admin screens'],['Web API','Uses business rules, database access'],['Business rules','Used by the website, the API, database access'],['Database access','Uses business rules'],['Admin screens','Used by the website'],['Shared definitions','Used by business rules, admin screens']].map(p=>`<div class="card"><h2>${p[0]}</h2><p class="mu small">${p[1]}</p></div>`).join('')}</div>`; }
+  if(S.screen==='settings'){ title='Settings'; sub='Used for new runs';
+    m=`${changes()}<div class="row">${btn('Switch light or dark','theme')}</div>`; }
+  return `<nav class="nav" aria-label="Sections"><div class="brand"><span class="mark">${ic('arrow')}</span><span>CodeConverter</span></div>
+   ${nav('start','folder','Projects')}${nav('map','map','Map')}${nav('needs','list','Needs you',badge)}${nav('settings','gear','Settings')}
+   <div class="end">${btn('Light / dark','theme')}<span><kbd>?</kbd> keyboard help</span></div></nav>
+   <div class="shell"><div class="top"><div class="title"><h1>${title}</h1><p>${sub}</p></div>${act}</div><main>${m}</main></div>`;
+}
+
+/* ---- render and events ---- */
+function render(focusTitle){
+  const w=$('#win'), a=document.activeElement;
+  const keep=a&&w.contains(a)?(a.id?'#'+a.id:a.dataset.act?`[data-act="${a.dataset.act}"][data-arg="${a.dataset.arg}"]`:null):null;
+  const top=w.querySelector('main')?.scrollTop||0;
+  const lists=[...w.querySelectorAll('.split>.card')].map(e=>e.scrollTop);
+  w.className='win '+S.dir+(S.dir==='a'?(S.dark.a?' dark':''):(S.dark.b?'':' light'));
+  w.innerHTML=(S.dir==='a'?A():B())+sheet()+toast();
+  if(!focusTitle){ w.querySelector('main').scrollTop=top; w.querySelectorAll('.split>.card').forEach((e,i)=>e.scrollTop=lists[i]||0); w.querySelectorAll('.enter:not(.sheet)').forEach(e=>e.classList.remove('enter')); }
+  if(S.sheet) { const d=w.querySelector('.sheet'); if(!keep||!d.querySelector(keep)) d.querySelector('button').focus(); else d.querySelector(keep).focus(); }
+  else if(focusTitle) w.querySelector('main [tabindex="-1"], h1')?.focus({preventScroll:true});
+  else if(keep) w.querySelector(keep)?.focus({preventScroll:true});
+  $('#pScreen').value=['map','settings'].includes(S.screen)?'':S.screen;
+  $('#pResult').value=S.result;
+  for(const d of ['a','b']) $('#d'+d.toUpperCase()).setAttribute('aria-pressed',S.dir===d);
+}
+function goto(screen){ Object.assign(S,{screen,sheet:null,toast:null,change:false,q:'',tried:false}); if(screen==='working') S.step=0; render(true); }
+let opener=null;
+function open(sheetName){ opener=document.activeElement?.dataset?.act; S.sheet=sheetName; render(false); }
+function close(){ S.sheet=null; render(false); $(`#win [data-act="${opener}"]`)?.focus(); }
+const say=(text,undo)=>{S.toast={text,undo}; S.sheet=null; render(false);};
+function act(name,arg){
+  if(['group','ai','side','addr','try','go','needs'].includes(name)) S.toast=null;
+  switch(name){
+    case 'choose': goto('found'); break;
+    case 'start': goto('working'); break;
+    case 'stop': goto('result'); say('Stopped. This is what was done so far.'); break;
+    case 'go': goto(arg); break;
+    case 'needs': goto('needs'); break;
+    case 'change': S.change=!S.change; render(false); break;
+    case 'help': open('help'); break;
+    case 'try': S.tried=false; open('try'); break;
+    case 'send': S.tried=true; render(false); break;
+    case 'addr': S.addr=+arg; S.tried=false; render(false); break;
+    case 'group': S.group=+arg; render(false); break;
+    case 'ai': S.group=S.dir==='a'?(hits().find(x=>x[1]===S.group)||hits()[0])[1]:S.group; open('ai'); break;
+    case 'side': open('side'); break;
+    case 'close': close(); break;
+    case 'runai': S.aiDone[S.group]=Math.max(1,Math.round(GROUPS[S.group].n*.14)); say(`AI wrote ${S.aiDone[S.group]} of ${GROUPS[S.group].n}. Please check them (example).`,true); break;
+    case 'undo': delete S.aiDone[S.group]; say('Undone. Those functions are as before.'); break;
+    case 'untoast': S.toast=null; render(false); break;
+    case 'clear': S.q=''; render(false); $('#q')?.focus(); break;
+    case 'run': say('Your app would start at http://127.0.0.1:5080'); break;
+    case 'folder': say('This would open ~/Projects/eShopOnWeb-rs'); break;
+    case 'editor': say('This would open both files in your editor.'); break;
+    case 'key': say('This would ask for the key and store it on this computer only.'); break;
+    case 'theme': S.dark[S.dir]=!S.dark[S.dir]; render(false); break;
+  }
+}
+$('#win').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) act(b.dataset.act,b.dataset.arg);});
+$('#win').addEventListener('change',e=>{ if(e.target.name==='ai'){S.ai=e.target.value; render(false); $(`input[value=${S.ai}]`).focus();} if(e.target.id==='addr'){S.addr=+e.target.value; S.tried=false; render(false);} });
+$('#win').addEventListener('input',e=>{ if(e.target.id==='q'){S.q=e.target.value; render(false); const i=$('#q'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);} });
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('.proto')) return;
+  const typing=e.target.matches('input,select');
+  if(e.key==='Escape'){ if(S.sheet) close(); else if(typing&&S.q){S.q='';render(false);} else if(S.screen==='needs') goto('result'); else if(S.screen==='found'||S.screen==='error') goto('start'); return; }
+  if(S.sheet&&e.key==='Tab'){ const f=[...document.querySelectorAll('.sheet button,.sheet select,.sheet input,.sheet pre')], i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); return; }
+  if(typing||S.sheet) return;
+  if(e.key==='o'||e.key==='O') goto('found');
+  else if(e.key==='?') open('help');
+  else if(e.key==='/'){ e.preventDefault(); if(S.screen!=='needs') goto('needs'); $('#q')?.focus(); }
+  else if(e.key==='Enter'&&!e.target.matches('button')) $('#win button.primary')?.click();
+  else if(S.dir==='b'&&'1234'.includes(e.key)) goto(['start','map','needs','settings'][e.key-1]);
+});
+for(const type of ['dragover','dragleave','drop']) document.addEventListener(type,e=>{
+  e.preventDefault(); $('#drop')?.classList.toggle('over',type==='dragover');
+  if(type==='drop'&&S.screen==='start') goto('found');
+});
+/* working moves on, then shows the result */
+setInterval(()=>{ if(S.screen!=='working'||document.hidden||S.sheet) return; if(++S.step>12) goto('result'); else render(false); },900);
+$('.proto').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; if(b.dataset.dir){S.dir=b.dataset.dir; S.sheet=S.toast=null; if(['map','settings'].includes(S.screen)) S.screen='start'; render(false);} else {S.dark[S.dir]=!S.dark[S.dir]; render(false);}});
+$('#pScreen').onchange=e=>goto(e.target.value);
+$('#pResult').onchange=e=>{S.result=e.target.value; S.tried=false; S.toast=null; render(false);};
+render(false);
+</script>
+</body>
+</html>

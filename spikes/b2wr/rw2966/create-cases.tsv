@@ -1,0 +1,55 @@
+com-new	none	comnew,c-plain,0,2
+com-by-article-author	none	comnew,c-plain,0,1
+com-other-article	none	comnew,c-two,0,3
+com-first-on-article	none	comnew,c-bare-article,0,2
+com-twice	none	comnew,c-plain,0,2 comnew,c-plain,0,2
+com-two-users	none	comnew,c-plain,0,2 comnew,c-plain,0,3
+com-unknown-article	none	comnew,c-unknown,0,2
+com-slug-case	none	comnew,c-slug-case,0,2
+com-unknown-user	none	comnew,c-plain,0,99
+com-nobody	none	comnew,c-plain,0,0
+com-unknown-both	none	comnew,c-unknown,0,99
+com-empty	none	comnew,c-empty,0,2
+com-null-body	none	comnew,c-null,0,2
+com-long	none	comnew,c-long,0,2
+com-unicode	none	comnew,c-unicode,0,2
+com-quotes	none	comnew,c-quotes,0,2
+com-nul	none	comnew,c-nul,0,2
+com-fail	comment_insert	comnew,c-plain,0,2
+com-then-delete	none	comnew,c-plain,0,2 comdel,one,4,2
+art-new	none	artnew,a-plain,0,2
+art-no-tags	none	artnew,a-no-tags,0,2
+art-empty-tags	none	artnew,a-empty-tags,0,2
+art-old-tags	none	artnew,a-old-tags,0,2
+art-mixed-tags	none	artnew,a-mixed-tags,0,2
+art-dup-tags	none	artnew,a-dup-tags,0,2
+art-case-tags	none	artnew,a-case-tags,0,2
+art-empty-tag	none	artnew,a-empty-tag,0,2
+art-space-tag	none	artnew,a-space-tag,0,2
+art-unicode	none	artnew,a-unicode,0,2
+art-null-tag	none	artnew,a-null-tag,0,2
+art-punct	none	artnew,a-punct,0,2
+art-spaces	none	artnew,a-spaces,0,2
+art-odd-spaces	none	artnew,a-odd-spaces,0,2
+art-hyphens	none	artnew,a-hyphens,0,2
+art-no-letters	none	artnew,a-no-letters,0,2
+art-no-letters-twice	none	artnew,a-no-letters,0,2 artnew,a-no-letters,0,2
+art-dotted-i	none	artnew,a-dotted-i,0,2
+art-long-title	none	artnew,a-long-title,0,2 artnew,a-long-title,0,2
+art-cut-at-hyphen	none	artnew,a-cut-at-hyphen,0,2
+art-long-texts	none	artnew,a-long-texts,0,2
+art-null-title	none	artnew,a-null-title,0,2
+art-null-title-twice	none	artnew,a-null-title,0,2 artnew,a-null-title,0,2
+art-empty	none	artnew,a-empty,0,2
+art-null-body	none	artnew,a-null-body,0,2
+art-nul	none	artnew,a-nul,0,2
+art-slug-taken	none	artnew,a-taken,0,2 artnew,a-taken,0,3 artnew,a-taken,0,1
+art-slug-taken-upper	none	artnew,a-taken-upper,0,2
+art-slug-like-suffix	none	artnew,a-like-suffix,0,2 artnew,a-taken,0,2
+art-unknown-user	none	artnew,a-plain,0,99
+art-nobody	none	artnew,a-plain,0,0
+art-unique-error	slug_taken	artnew,a-fail,0,2
+art-fail-article	article_insert	artnew,a-fail,0,2
+art-fail-articletags	articletag_insert	artnew,a-fail,0,2
+art-fail-second-tag	tag_zfail	artnew,a-fail-tag,0,2
+art-then-delete	none	artnew,a-plain,0,2 artdel,a-new-day,0,2

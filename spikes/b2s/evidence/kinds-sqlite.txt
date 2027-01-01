@@ -1,0 +1,8 @@
+Utc into Legacy column: saved; Legacy 2026-01-02T03:04:05.1234560; Precise 2026-01-02T03:04:05.1234560; Zoned 2026-01-02T03:04:05.1234560+00:00
+Local into Legacy column: saved; Legacy 2026-01-02T03:04:05.1234560; Precise 2026-01-02T03:04:05.1234560; Zoned 2026-01-02T03:04:05.1234560+00:00
+Unspecified into Precise column: saved; Legacy 2026-01-02T03:04:05.1234560; Precise 2026-01-02T03:04:05.1234560; Zoned 2026-01-02T03:04:05.1234560+00:00
+Local into Precise column: saved; Legacy 2026-01-02T03:04:05.1234560; Precise 2026-01-02T03:04:05.1234560; Zoned 2026-01-02T03:04:05.1234560+00:00
+offset +05:30: saved; Legacy 2026-01-02T03:04:05.1234560; Precise 2026-01-02T03:04:05.1234560; Zoned 2026-01-02T03:04:05.1234560+05:30
+time zone of the machine: Asia/Calcutta; instant written 2026-01-02T03:04:05.1234560Z
+order by DateTimeOffset refused: NotSupportedException
+sum of decimal: 12.6

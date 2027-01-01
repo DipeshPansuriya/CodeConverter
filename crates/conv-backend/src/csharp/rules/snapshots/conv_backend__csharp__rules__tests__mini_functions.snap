@@ -1,0 +1,44 @@
+---
+source: crates/conv-backend/src/csharp/rules/tests.rs
+expression: report
+---
+Controllers/OrdersController.cs#OrdersController.OrdersController~1 NeedsReview BE-W005
+Controllers/OrdersController.cs#OrdersController.List~1 Manual BE-X003
+Controllers/OrdersController.cs#OrdersController.Get~1 Manual BE-X003
+Controllers/OrdersController.cs#OrdersController.Create~1 hole 
+Controllers/OrdersController.cs#OrdersController.Cancel~1 Manual BE-X003
+Controllers/OrdersController.cs#OrdersController.Summary~1 Manual BE-X003
+Controllers/ProductsController.cs#ProductsController.Ping~1 Converted 
+Controllers/ProductsController.cs#ProductsController.Search~1 hole 
+Controllers/ProductsController.cs#ProductsController.Delete~1 hole 
+Dtos/OrderDtos.cs#OrderDto.From~1 hole 
+Dtos/ProductDto.cs#ProductDto.From~1 NeedsReview BE-W008
+Errors/ApiException.cs#ApiException.ApiException~1 NeedsReview BE-W006
+Errors/ApiException.cs#ApiException.ApiException~2 NeedsReview BE-W001 BE-W006
+Errors/ApiException.cs#NotFoundException.NotFoundException~1 NeedsReview BE-W006
+Errors/ApiException.cs#ConflictException.ConflictException~1 NeedsReview BE-W006
+Features/Orders/Create.cs#Create.Handler.Handler~1 NeedsReview BE-W005
+Features/Orders/Create.cs#Create.Handler.Handle~1 Manual BE-X003
+Features/Orders/Create.cs#Create.Handler.Validator.Check~1 NeedsReview BE-W006
+Models/Order.cs#Order.Total.get~1 hole 
+Models/Order.cs#Order.Order~1 NeedsReview BE-W007
+Models/Order.cs#Order.Order~2 NeedsReview BE-W001 BE-W007
+Models/Order.cs#Order.Line.Subtotal~1 Converted 
+Models/Product.cs#Product.match~1 NeedsReview BE-W008 BE-W009
+Services/IOrderService.cs#IOrderService.List~1 NeedsReview BE-W007
+Services/IOrderService.cs#IOrderService.Get~1 NeedsReview BE-W007
+Services/IOrderService.cs#IOrderService.Add~1 NeedsReview BE-W007
+Services/IOrderService.cs#IOrderService.Add~2 NeedsReview BE-W001 BE-W007
+Services/IOrderService.cs#IOrderService.Cancel~1 NeedsReview BE-W007
+Services/IOrderService.cs#IOrderService.TotalsByCustomer~1 NeedsReview BE-W008
+Services/OrderService.cs#OrderService.List~1 hole 
+Services/OrderService.cs#OrderService.Get~1 hole 
+Services/OrderService.cs#OrderService.Add~1 Manual BE-X007
+Services/OrderService.cs#OrderService.Add~2 Manual BE-W001 BE-X007
+Services/OrderService.cs#OrderService.Cancel~1 Manual BE-X007
+Services/OrderService.cs#OrderService.TotalsByCustomer~1 hole 
+Services/OrderService.cs#OrderService.Find~1 hole 
+Services/Pricing.Rules.cs#PricingRules.Apply~1 Converted 
+Services/Pricing.Rules.cs#PricingRules.Apply~2 NeedsReview BE-W001
+Services/Pricing.Rules.cs#PricingRules.Label~1 NeedsReview BE-W009
+rules 22, holes 9, stubs 8

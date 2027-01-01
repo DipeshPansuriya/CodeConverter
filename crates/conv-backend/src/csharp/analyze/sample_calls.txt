@@ -1,0 +1,98 @@
+# Hand labels, written by reading the source before the analyser existed.
+# Method: docs/analysis-accuracy.md. Paths are below src/Conduit/.
+# A constructor is `Type.ctor`.
+file Features/Articles/ArticleEnvelope.cs
+file Program.cs
+file Infrastructure/ValidatorActionFilter.cs
+file Features/Comments/List.cs
+file Infrastructure/DatabaseInitializer.cs
+file Features/Comments/CommentsController.cs
+file Infrastructure/Errors/RestException.cs
+file Features/Articles/Delete.cs
+file Features/Users/Edit.cs
+file Infrastructure/Errors/ErrorHandlingMiddleware.cs
+file Features/Articles/ArticlesEnvelope.cs
+file Infrastructure/ICurrentUserAccessor.cs
+file Features/Comments/Delete.cs
+file Features/Profiles/Details.cs
+file Features/Users/Details.cs
+file Domain/Article.cs
+file Domain/Person.cs
+file Features/Users/Login.cs
+file Domain/Tag.cs
+file Features/Tags/TagsController.cs
+file Infrastructure/MigrationContextFactories.cs
+file Features/Followers/Delete.cs
+file Infrastructure/GroupByApiRootConvention.cs
+file Infrastructure/SqliteConduitContext.cs
+file Features/Tags/TagsEnvelope.cs
+file Features/Profiles/ProfileReader.cs
+file Infrastructure/CurrentUserAccessor.cs
+file Features/Profiles/ProfileEnvelope.cs
+file Features/Favorites/Add.cs
+file Domain/ArticleFavorite.cs
+file Features/Articles/ArticleSummary.cs
+file Infrastructure/Security/JwtIssuerOptions.cs
+file Features/Favorites/Delete.cs
+file Infrastructure/SqlServerConduitContext.cs
+file Features/Articles/Create.cs
+file Infrastructure/ApiRoutePrefixConvention.cs
+file Infrastructure/Errors/Constants.cs
+file Features/Comments/CommentEnvelope.cs
+call Program.cs#<top-level> -> ServicesExtensions.cs#ServicesExtensions.AddConduitDatabase
+call Program.cs#<top-level> -> ServicesExtensions.cs#ServicesExtensions.AddConduit
+call Program.cs#<top-level> -> ServicesExtensions.cs#ServicesExtensions.AddJwt
+call Program.cs#<top-level> -> ServicesExtensions.cs#ServicesExtensions.AddSerilogLogging
+call Program.cs#<top-level> -> Infrastructure/DatabaseInitializer.cs#DatabaseInitializer.InitializeAsync
+call Features/Comments/List.cs#List.QueryHandler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Comments/CommentsController.cs#CommentsController.Create -> Features/Comments/Create.cs#Create.Handler.Handle
+call Features/Comments/CommentsController.cs#CommentsController.Get -> Features/Comments/List.cs#List.QueryHandler.Handle
+call Features/Comments/CommentsController.cs#CommentsController.Delete -> Features/Comments/Delete.cs#Delete.QueryHandler.Handle
+call Features/Articles/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Articles/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Users/Edit.cs#Edit.Handler.Handle -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Users/Edit.cs#Edit.Handler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Users/Edit.cs#Edit.Handler.Handle -> Infrastructure/Security/PasswordHasher.cs#PasswordHasher.Hash
+call Features/Users/Edit.cs#Edit.Handler.Handle -> Features/ConduitMapper.cs#ConduitMapper.PersonToUser
+call Features/Users/Edit.cs#Edit.Handler.Handle -> Infrastructure/Security/JwtTokenGenerator.cs#JwtTokenGenerator.CreateToken
+call Infrastructure/Errors/ErrorHandlingMiddleware.cs#ErrorHandlingMiddleware.Invoke -> Infrastructure/Errors/ErrorHandlingMiddleware.cs#ErrorHandlingMiddleware.HandleExceptionAsync
+call Infrastructure/Errors/ErrorHandlingMiddleware.cs#ErrorHandlingMiddleware.HandleExceptionAsync -> Infrastructure/Errors/ErrorHandlingMiddleware.cs#ErrorHandlingMiddleware.ToFieldName
+call Features/Comments/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Comments/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Profiles/Details.cs#Details.QueryHandler.Handle -> Features/Profiles/ProfileReader.cs#ProfileReader.ReadProfile
+call Features/Users/Details.cs#Details.QueryHandler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Users/Details.cs#Details.QueryHandler.Handle -> Features/ConduitMapper.cs#ConduitMapper.PersonToUser
+call Features/Users/Details.cs#Details.QueryHandler.Handle -> Infrastructure/Security/JwtTokenGenerator.cs#JwtTokenGenerator.CreateToken
+call Features/Users/Login.cs#Login.Handler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Users/Login.cs#Login.Handler.Handle -> Infrastructure/Security/PasswordHasher.cs#PasswordHasher.Verify
+call Features/Users/Login.cs#Login.Handler.Handle -> Infrastructure/Security/PasswordHasher.cs#PasswordHasher.Hash
+call Features/Users/Login.cs#Login.Handler.Handle -> Features/ConduitMapper.cs#ConduitMapper.PersonToUser
+call Features/Users/Login.cs#Login.Handler.Handle -> Infrastructure/Security/JwtTokenGenerator.cs#JwtTokenGenerator.CreateToken
+call Features/Tags/TagsController.cs#TagsController.Get -> Features/Tags/List.cs#List.QueryHandler.Handle
+call Features/Followers/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Followers/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Followers/Delete.cs#Delete.QueryHandler.Handle -> Features/Profiles/ProfileReader.cs#ProfileReader.ReadProfile
+call Features/Profiles/ProfileReader.cs#ProfileReader.ReadProfile -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Profiles/ProfileReader.cs#ProfileReader.ReadProfile -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Profiles/ProfileReader.cs#ProfileReader.ReadProfile -> Features/ConduitMapper.cs#ConduitMapper.PersonToProfile
+call Features/Favorites/Add.cs#Add.QueryHandler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Favorites/Add.cs#Add.QueryHandler.Handle -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Favorites/Add.cs#Add.QueryHandler.Handle -> Features/Articles/ArticleExtensions.cs#ArticleExtensions.GetAllData
+call Features/Favorites/Add.cs#Add.QueryHandler.Handle -> Features/Articles/ArticleViewerExtensions.cs#ArticleViewerExtensions.PopulateFavorited
+call Features/Favorites/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/Errors/RestException.cs#RestException.ctor
+call Features/Favorites/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Favorites/Delete.cs#Delete.QueryHandler.Handle -> Features/Articles/ArticleExtensions.cs#ArticleExtensions.GetAllData
+call Features/Favorites/Delete.cs#Delete.QueryHandler.Handle -> Features/Articles/ArticleViewerExtensions.cs#ArticleViewerExtensions.PopulateFavorited
+call Features/Articles/Create.cs#Create.Handler.Handle -> Infrastructure/CurrentUserAccessor.cs#CurrentUserAccessor.GetCurrentPersonId
+call Features/Articles/Create.cs#Create.Handler.Handle -> Infrastructure/Slug.cs#Slug.GenerateSlug
+call Features/Articles/Create.cs#Create.CommandValidator.ctor -> Features/Articles/Create.cs#Create.ArticleDataValidator.ctor
+# Added after the first run: ConduitContext overrides SaveChangesAsync, and the
+# hand labels had taken these eight calls for the framework's own.
+late Features/Articles/Create.cs#Create.Handler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync
+late Features/Articles/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync
+late Features/Comments/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync
+late Features/Favorites/Add.cs#Add.QueryHandler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync
+late Features/Favorites/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync
+late Features/Followers/Delete.cs#Delete.QueryHandler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync
+late Features/Users/Edit.cs#Edit.Handler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync
+late Features/Users/Login.cs#Login.Handler.Handle -> Infrastructure/ConduitContext.cs#ConduitContext.SaveChangesAsync

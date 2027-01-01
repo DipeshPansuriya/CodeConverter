@@ -1,0 +1,58 @@
+q01 lookup by key|article 2;post-2;शीर्षक two;d2;body 2;2026-01-02T03:06:05.1234560Z;2026-01-02T03:06:05.1234560Z
+q01 lookup by key|missing True
+q01 lookup by key|sample 1;S0;0.1;-0.1;2026-01-02T03:04:05.1234560;2026-01-02T03:04:05.1234560;2026-01-02T03:04:05.1234560+05:30;0a1b2c3d-4e5f-6789-abcd-ef0000000000;True;0;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5001 chars)...xxxxxxxxxxxxxxxxxxx末;Ünïcode Ω 中文 🚀;NULL
+q01 lookup by key|sample 2;S1;2.0;NULL;2026-01-02T03:05:05.1234560;2026-01-02T03:05:05.1234560;2026-01-02T03:05:05.1234560+05:30;0a1b2c3d-4e5f-6789-abcd-ef0000000001;False;1;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5001 chars)...xxxxxxxxxxxxxxxxxxx末;Ünïcode Ω 中文 🚀;n1
+q01 lookup by key|sample 4;S3;9999999999999.99;-9999999999999.99;2026-01-02T03:07:05.1234560;2026-01-02T03:07:05.1234560;2026-01-02T03:07:05.1234560+05:30;0a1b2c3d-4e5f-6789-abcd-ef0000000003;False;0;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5001 chars)...xxxxxxxxxxxxxxxxxxx末;Ünïcode Ω 中文 🚀;n3
+q02 list filter order page|count 5
+q02 list filter order page|post-4;Title 4;d4;2026-01-02T03:07:05.1234560Z;tags=dotnet;favs=0;fav=False;by=Bob;follow=False
+q02 list filter order page|post-3;Title 3;NULL;2026-01-02T03:07:05.1234560Z;tags=rust;favs=1;fav=True;by=alice;follow=True
+q02 list filter order page|post-2;शीर्षक two;d2;2026-01-02T03:06:05.1234560Z;tags=dotnet;favs=1;fav=True;by=Bob;follow=False
+q02 list filter order page|count 3
+q02 list filter order page|post-5;Title 5;d5;2026-01-02T03:09:05.1234560Z;tags=rust;favs=0;fav=False;by=alice;follow=True
+q02 list filter order page|post-3;Title 3;NULL;2026-01-02T03:07:05.1234560Z;tags=rust;favs=1;fav=True;by=alice;follow=True
+q02 list filter order page|post-1;Title 1;d1;2026-01-02T03:05:05.1234560Z;tags=rust,हिन्दी;favs=2;fav=True;by=alice;follow=True
+q02 list filter order page|count 2
+q02 list filter order page|post-3;Title 3;NULL;2026-01-02T03:07:05.1234560Z;tags=rust;favs=1;fav=True;by=alice;follow=True
+q02 list filter order page|count 0
+q02 list filter order page|amount S3 9999999999999.99
+q02 list filter order page|amount S2 10.5
+q03 two level include|comment 1;first;2026-01-02T03:14:05.1234560Z;carol;नमस्ते दुनिया 日本語 😀
+q03 two level include|comment 2;दूसरा;2026-01-02T03:14:05.1234560Z;Bob;x
+q03 two level include|comment 3;third;2026-01-02T03:14:05.1234560Z;alice;NULL
+q03 two level include|author alice;favorites 2,3;tags rust,हिन्दी;body 100000
+q04 count|feed 3
+q04 count|all 5
+q04 count|exists True False
+q05 insert returning id|sample id 5
+q05 insert returning id|read back sample 5;NEW;1.005;1234.5;2026-01-02T03:24:05.1234560;2026-01-02T03:25:05.1234560;2026-01-02T03:26:05.1234560+05:30;ffeeddcc-bbaa-9988-7766-554433221100;True;2;éééééééééééééééééééééééééééééééééééééééé...(20000 chars)...éééééééééééééééééééé;Здравствуйте, مرحبا;NULL
+q05 insert returning id|article id 6
+q06 update changed columns|rows 1
+q06 update changed columns|rows with no change 0
+q06 update changed columns|rows 1
+q07 delete with children|rows 1
+q07 delete with children|left comments 1 tags 6 favorites 2
+q08 transaction rollback|inside 5
+q08 transaction rollback|after rollback 4
+q08 transaction rollback|after commit 2
+q08 transaction rollback|unique username
+q08 transaction rollback|half tag stayed False
+q09 unique violation|username unique username
+q09 unique violation|email unique email
+q09 unique violation|slug unique slug
+q09 unique violation|composite key unique unnamed
+q09 unique violation|foreign key other error
+q09 unique violation|not null other error
+q10 null and case|eq exact: Bob
+q10 null and case|eq other case: 
+q10 null and case|tolower: Bob
+q10 null and case|bio null: alice
+q10 null and case|bio equals null variable: alice
+q10 null and case|bio not x: alice,Bob,carol,dave_%
+q10 null and case|contains case: 
+q10 null and case|contains wildcard: dave_%
+q10 null and case|starts with: Bob
+q10 null and case|non latin: carol
+q10 null and case|in list: alice,Bob
+q10 null and case|order by bio: alice,dave_%,Bob,carol
+q10 null and case|order by name: Bob,alice,carol,dave_%
+q10 null and case|tags dotnet,rust,नया,हिन्दी

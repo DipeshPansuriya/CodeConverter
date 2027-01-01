@@ -1,0 +1,8 @@
+Utc into Legacy column: refused: ArgumentException: Cannot write DateTime with Kind=UTC to PostgreSQL type 'timestamp without time zone', consider using 'timestamp with time zone'. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+Local into Legacy column: saved; Legacy 2026-01-02T03:04:05.1234560; Precise 2026-01-02T03:04:05.1234560Z; Zoned 2026-01-02T03:04:05.1234560+00:00
+Unspecified into Precise column: refused: ArgumentException: Cannot write DateTime with Kind=Unspecified to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+Local into Precise column: refused: ArgumentException: Cannot write DateTime with Kind=Local to PostgreSQL type 'timestamp with time zone', only UTC is supported. Note that it's not possible to mix DateTimes with different Kinds in an array, range, or multirange. (Parameter 'value')
+offset +05:30: refused: ArgumentException: Cannot write DateTimeOffset with Offset=05:30:00 to PostgreSQL type 'timestamp with time zone', only offset 0 (UTC) is supported.  (Parameter 'value')
+time zone of the machine: Asia/Calcutta; instant written 2026-01-02T03:04:05.1234560Z
+order by DateTimeOffset: S0,K1,S1,S2,S3
+sum of decimal: 12.60

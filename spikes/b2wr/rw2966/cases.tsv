@@ -1,0 +1,43 @@
+art-owner-full	none	artdel,one,0,1
+art-owner-bare	none	artdel,two,0,1
+art-not-owner	none	artdel,one,0,2
+art-nobody	none	artdel,one,0,0
+art-unknown-user	none	artdel,one,0,99
+art-unknown	none	artdel,none,0,1
+art-slug-case	none	artdel,ONE,0,1
+art-twice	none	artdel,one,0,1 artdel,one,0,1
+art-fail-comments	comments_delete	artdel,one,0,1
+art-fail-tags	tags_delete	artdel,one,0,1
+com-author	none	comdel,one,1,2
+com-owner-of-article	none	comdel,one,1,1
+com-nobody	none	comdel,one,1,0
+com-unknown-user	none	comdel,one,1,99
+com-unknown	none	comdel,one,99,2
+com-of-other-article	none	comdel,two,1,2
+com-unknown-article	none	comdel,none,1,2
+com-twice	none	comdel,one,1,2 comdel,one,1,2
+com-fail	comments_delete	comdel,one,1,2
+fav-new	none	favadd,two,0,2
+fav-own	none	favadd,two,0,1
+fav-full-article	none	favadd,one,0,1
+fav-already	none	favadd,one,0,2
+fav-null-body	none	favadd,two,0,3
+fav-unknown-article	none	favadd,none,0,2
+fav-unknown-user	none	favadd,one,0,99
+fav-nobody	none	favadd,one,0,0
+fav-unknown-both	none	favadd,none,0,99
+fav-twice	none	favadd,two,0,2 favadd,two,0,2
+fav-two-users	none	favadd,two,0,2 favadd,two,0,3
+fav-fail	fav_insert	favadd,two,0,2
+unfav-has	none	favdel,one,0,2
+unfav-not	none	favdel,two,0,2
+unfav-own-not	none	favdel,one,0,1
+unfav-unknown-article	none	favdel,none,0,2
+unfav-unknown-user	none	favdel,one,0,99
+unfav-nobody	none	favdel,one,0,0
+unfav-twice	none	favdel,one,0,2 favdel,one,0,2
+unfav-two-users	none	favdel,one,0,2 favdel,one,0,3
+unfav-fail	fav_delete	favdel,one,0,2
+mix-add-remove-add	none	favadd,two,0,2 favdel,two,0,2 favadd,two,0,2
+mix-fav-then-artdel	none	favadd,two,0,2 artdel,two,0,1 favadd,two,0,2 favdel,two,0,2
+mix-comdel-then-artdel	none	comdel,one,1,2 artdel,one,0,1 comdel,one,2,1

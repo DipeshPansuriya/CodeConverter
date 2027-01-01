@@ -1,0 +1,49 @@
+{
+ "source": "fixtures/csharp/mini",
+ "madeBy": "written by hand from the fixture source",
+ "excluded": ["bin/Debug/net10.0/StaleCopy.cs", "obj/Debug/net10.0/MiniShop.GlobalUsings.g.cs"],
+ "totals": {"files": 13, "class": 14, "record": 3, "interface": 1, "enum": 1, "struct": 0, "record struct": 0, "delegate": 0, "types": 19, "methods": 30, "constructors": 8, "localFunctions": 1},
+ "files": [
+  {"path": "Controllers/OrdersController.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "OrdersController", "kind": "class",
+    "constructors": [{"name": "OrdersController", "params": ["IOrderService", "Create.Handler"]}],
+    "methods": [{"name": "List", "params": ["OrderStatus?"]}, {"name": "Get", "params": ["Guid"]}, {"name": "Create", "params": ["Create.Command"]}, {"name": "Cancel", "params": ["Guid", "string?"]}, {"name": "Summary", "params": []}]}]},
+  {"path": "Controllers/ProductsController.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "ProductsController", "kind": "class", "constructors": [],
+    "methods": [{"name": "Ping", "params": []}, {"name": "Search", "params": ["string?", "string?"]}, {"name": "Delete", "params": ["Guid"]}]}]},
+  {"path": "Dtos/OrderDtos.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "OrderLineDto", "kind": "record", "primaryConstructor": ["string", "int", "decimal"], "constructors": [], "methods": []},
+   {"name": "OrderDto", "kind": "record", "primaryConstructor": ["Guid", "string", "string?", "DateTime", "OrderStatus", "List<OrderLineDto>", "decimal"], "constructors": [],
+    "methods": [{"name": "From", "params": ["Order"]}]}]},
+  {"path": "Dtos/ProductDto.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "ProductDto", "kind": "class", "constructors": [], "methods": [{"name": "From", "params": ["Product"]}]}]},
+  {"path": "Errors/ApiException.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "ApiException", "kind": "class", "methods": [],
+    "constructors": [{"name": "ApiException", "params": ["int", "string"]}, {"name": "ApiException", "params": ["HttpStatusCode", "string"]}]},
+   {"name": "NotFoundException", "kind": "class", "methods": [], "constructors": [{"name": "NotFoundException", "params": ["string", "Guid"]}]},
+   {"name": "ConflictException", "kind": "class", "methods": [], "constructors": [{"name": "ConflictException", "params": ["string"]}]}]},
+  {"path": "Features/Orders/Create.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "Create", "kind": "class", "constructors": [], "methods": []},
+   {"name": "Create.Command", "kind": "record", "primaryConstructor": ["string", "List<OrderLineDto>"], "constructors": [], "methods": []},
+   {"name": "Create.Handler", "kind": "class", "constructors": [{"name": "Handler", "params": ["IOrderService"]}], "methods": [{"name": "Handle", "params": ["Command"]}]},
+   {"name": "Create.Handler.Validator", "kind": "class", "constructors": [], "methods": [{"name": "Check", "params": ["Command"]}]}]},
+  {"path": "Models/Order.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "Order", "kind": "class", "methods": [], "constructors": [{"name": "Order", "params": []}, {"name": "Order", "params": ["string"]}]},
+   {"name": "Order.Line", "kind": "class", "constructors": [], "methods": [{"name": "Subtotal", "params": []}]}]},
+  {"path": "Models/OrderStatus.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "OrderStatus", "kind": "enum", "members": ["Draft", "Placed", "Cancelled"], "constructors": [], "methods": []}]},
+  {"path": "Models/Product.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "Product", "kind": "class", "constructors": [], "methods": [{"name": "match", "params": ["string"]}]}]},
+  {"path": "Program.cs", "topLevelStatements": true, "localFunctions": [], "types": []},
+  {"path": "Services/IOrderService.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "IOrderService", "kind": "interface", "constructors": [],
+    "methods": [{"name": "List", "params": ["OrderStatus?"]}, {"name": "Get", "params": ["Guid"]}, {"name": "Add", "params": ["Order"]}, {"name": "Add", "params": ["string", "List<OrderLineDto>"]}, {"name": "Cancel", "params": ["Guid", "string?"]}, {"name": "TotalsByCustomer", "params": []}]}]},
+  {"path": "Services/OrderService.cs", "topLevelStatements": false,
+   "localFunctions": [{"name": "Discounted", "params": ["decimal"], "inside": "OrderService.TotalsByCustomer"}], "types": [
+   {"name": "OrderService", "kind": "class", "constructors": [],
+    "methods": [{"name": "List", "params": ["OrderStatus?"]}, {"name": "Get", "params": ["Guid"]}, {"name": "Add", "params": ["Order"]}, {"name": "Add", "params": ["string", "List<OrderLineDto>"]}, {"name": "Cancel", "params": ["Guid", "string?"]}, {"name": "TotalsByCustomer", "params": []}, {"name": "Find", "params": ["Guid"]}]}]},
+  {"path": "Services/Pricing.Rules.cs", "topLevelStatements": false, "localFunctions": [], "types": [
+   {"name": "PricingRules", "kind": "class", "constructors": [],
+    "methods": [{"name": "Apply", "params": ["decimal"]}, {"name": "Apply", "params": ["decimal", "decimal"]}, {"name": "Label", "params": ["string", "decimal"]}]}]}
+ ]
+}

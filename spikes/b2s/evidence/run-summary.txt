@@ -1,0 +1,8 @@
+sqlite thin txt: same as EF (58 lines)
+sqlite thin rows: same as EF (29 lines)
+sqlite welds txt: same as EF (58 lines)
+sqlite welds rows: same as EF (29 lines)
+postgres thin txt: same as EF (58 lines)
+postgres thin rows: same as EF (29 lines)
+postgres welds txt: same as EF (58 lines)
+postgres welds rows: same as EF (29 lines)

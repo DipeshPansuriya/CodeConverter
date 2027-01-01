@@ -1,0 +1,29 @@
+fol-new	none	folad,bob,0,1
+fol-full-profile	none	folad,ann,0,3
+fol-empty-bio	none	folad,cat,0,1
+fol-already	none	folad,ann,0,2
+fol-self	none	folad,ann,0,1
+fol-self-twice	none	folad,ann,0,1 folad,ann,0,1
+fol-unknown	none	folad,zed,0,1
+fol-slug-case	none	folad,ANN,0,3
+fol-non-ascii-unknown	none	folad,ánn,0,3
+fol-unknown-user	none	folad,ann,0,99
+fol-nobody	none	folad,ann,0,0
+fol-unknown-both	none	folad,zed,0,99
+fol-twice	none	folad,bob,0,1 folad,bob,0,1
+fol-two-users	none	folad,cat,0,1 folad,cat,0,2
+fol-mutual	none	folad,bob,0,1 folad,ann,0,2
+fol-fail	follow_insert	folad,bob,0,1
+unfol-has	none	foldel,ann,0,2
+unfol-not	none	foldel,ann,0,3
+unfol-self-not	none	foldel,ann,0,1
+unfol-self	none	folad,ann,0,1 foldel,ann,0,1
+unfol-unknown	none	foldel,zed,0,2
+unfol-unknown-user	none	foldel,ann,0,99
+unfol-nobody	none	foldel,ann,0,0
+unfol-twice	none	foldel,ann,0,2 foldel,ann,0,2
+unfol-two-users	none	folad,ann,0,3 foldel,ann,0,2 foldel,ann,0,3
+unfol-others-stay	none	foldel,bob,0,3
+unfol-fail	follow_delete	foldel,ann,0,2
+mix-follow-unfollow-follow	none	folad,bob,0,1 foldel,bob,0,1 folad,bob,0,1
+mix-read-around-save	none	prof,bob,0,1 folad,bob,0,1 prof,bob,0,1 prof,bob,0,3 prof,bob,0,0 foldel,bob,0,1 prof,bob,0,1

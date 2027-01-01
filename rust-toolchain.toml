@@ -1,0 +1,3 @@
+# "stable" uses the installed toolchain; a numbered pin would download one.
+[toolchain]
+channel = "stable"

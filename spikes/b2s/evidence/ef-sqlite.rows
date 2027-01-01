@@ -1,0 +1,29 @@
+Persons|1|'alice'|'alice@example.invalid'|NULL|NULL|X'0102FF'|X''
+Persons|2|'Bob'|'Bob@example.invalid'|'edited'|'changed-elsewhere'|X'0102FF'|X''
+Persons|3|'carol'|'carol@example.invalid'|'नमस्ते दुनिया 日本語 😀'|NULL|X'0102FF'|X''
+Persons|4|'dave_%'|'dave_%@example.invalid'|''|NULL|X'0102FF'|X''
+Articles|2|'post-2'|'शीर्षक two'|'d2'|'body 2'|2|'2026-01-02 03:06:05.123456'|'2026-01-02 03:06:05.123456'
+Articles|3|'post-3'|'Title 3'|NULL|'body 3'|1|'2026-01-02 03:07:05.123456'|'2026-01-02 03:07:05.123456'
+Articles|4|'post-4'|'Title 4'|'d4'|'body 4'|2|'2026-01-02 03:07:05.123456'|'2026-01-02 03:07:05.123456'
+Articles|5|'post-5'|'Title 5'|'d5'|'body 5'|1|'2026-01-02 03:09:05.123456'|'2026-01-02 03:09:05.123456'
+Articles|6|'post-new'|'New'|'n'|'b'|1|'2026-01-02 03:34:05.123456'|'2026-01-02 03:34:05.123456'
+Comments|4|'other'|1|2|'2026-01-02 03:14:05.123456'|'2026-01-02 03:14:05.123456'
+Comments|5|'kept'|1|2|'2026-01-02 03:44:05.123456'|'2026-01-02 03:44:05.123456'
+Tags|'dotnet'
+Tags|'rust'
+Tags|'नया'
+Tags|'हिन्दी'
+ArticleTags|2|'dotnet'
+ArticleTags|3|'rust'
+ArticleTags|4|'dotnet'
+ArticleTags|5|'rust'
+ArticleTags|6|'rust'
+ArticleTags|6|'नया'
+ArticleFavorites|2|3
+ArticleFavorites|3|3
+FollowedPeople|3|1
+Samples|1|'S0'|'0.1'|'-0.1'|'2026-01-02 03:04:05.123456'|'2026-01-02 03:04:05.123456'|'2026-01-02 03:04:05.123456+05:30'|'0A1B2C3D-4E5F-6789-ABCD-EF0000000000'|1|0|'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5003 chars)...xxxxxxxxxxxxxxxxxx末'|'Ünïcode Ω 中文 🚀'|NULL
+Samples|2|'S1'|'2.0'|NULL|'2026-01-02 03:05:05.123456'|'2026-01-02 03:05:05.123456'|'2026-01-02 03:05:05.123456+05:30'|'0A1B2C3D-4E5F-6789-ABCD-EF0000000001'|0|1|'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5003 chars)...xxxxxxxxxxxxxxxxxx末'|'Ünïcode Ω 中文 🚀'|'n1'
+Samples|3|'S2'|'77.7'|'-10.5'|'2026-01-02 03:06:05.123456'|'2026-01-02 03:06:05.123456'|'2026-01-02 03:06:05.123456+05:30'|'0A1B2C3D-4E5F-6789-ABCD-EF0000000002'|0|2|'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5003 chars)...xxxxxxxxxxxxxxxxxx末'|'Ünïcode Ω 中文 🚀'|NULL
+Samples|4|'S3'|'9999999999999.99'|'-9999999999999.99'|'2026-01-02 03:07:05.123456'|'2026-01-02 03:07:05.123456'|'2026-01-02 03:07:05.123456+05:30'|'0A1B2C3D-4E5F-6789-ABCD-EF0000000003'|0|0|'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...(5003 chars)...xxxxxxxxxxxxxxxxxx末'|'Ünïcode Ω 中文 🚀'|'n3'
+Samples|5|'NEW'|'1.005'|'1234.5'|'2026-01-02 03:24:05.123456'|'2026-01-02 03:25:05.123456'|'2026-01-02 03:26:05.123456+05:30'|'FFEEDDCC-BBAA-9988-7766-554433221100'|1|2|'ééééééééééééééééééééééééééééééééééééééé...(20002 chars)...ééééééééééééééééééé'|'Здравствуйте, مرحبا'|NULL

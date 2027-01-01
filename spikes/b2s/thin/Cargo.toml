@@ -1,0 +1,17 @@
+[package]
+name = "b2s-thin"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+b2s-common = { path = "../common" }
+sqlx.workspace = true
+tiberius.workspace = true
+bb8-tiberius.workspace = true
+bb8.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+uuid.workspace = true

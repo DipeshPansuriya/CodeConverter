@@ -1,0 +1,9 @@
+BaseArgument	11111111-2222-3333-4444-555555555555 api 0
+BaseParameterless	api 2 made own kept
+InheritedDefaults	none 7 no 0 3
+InheritedMethods	crate/7 box 5 yes
+InheritedChange	9 none:7 none/7 again
+ThreeLevels	100 3 40
+Overridden	4 square
+VirtualKept	10 20 19
+Words	note

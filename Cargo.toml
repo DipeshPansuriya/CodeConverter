@@ -1,0 +1,37 @@
+[workspace]
+members = ["crates/conv-core", "crates/conv-backend", "crates/conv-app", "crates/conv-window", "crates/conv-runner", "crates/conv-angular"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+conv-core = { path = "crates/conv-core" }
+conv-backend = { path = "crates/conv-backend" }
+conv-runner = { path = "crates/conv-runner" }
+conv-angular = { path = "crates/conv-angular" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+thiserror = "=2.0.21"
+tracing = "=0.1.45"
+tracing-subscriber = "=0.3.24"
+clap = { version = "=4.6.10", features = ["derive"] }
+ignore = "=0.4.35"
+sha2 = "=0.11.3"
+ureq = { version = "=3.6.0", default-features = false, features = ["json"] }
+tree-sitter = "=0.27.3"
+tree-sitter-c-sharp = "=0.25.0"
+tree-sitter-python = "=0.25.0"
+syn = { version = "=3.0.10", features = ["full", "visit"] }
+quote = "=1.0.47"
+proc-macro2 = { version = "=1.0.107", features = ["span-locations"] }
+prettyplease = "=0.3.0"
+insta = "=1.49.0"
+tempfile = "=3.27.0"
+eframe = { version = "=0.38.1", default-features = false, features = ["accesskit", "glow", "wayland", "x11"] }
+egui = { version = "=0.38.1", default-features = false }
+rfd = "=0.18.0"

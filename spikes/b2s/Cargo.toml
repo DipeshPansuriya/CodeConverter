@@ -1,0 +1,21 @@
+[workspace]
+members = ["common", "thin", "welds_way"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "sqlite", "chrono", "uuid", "rust_decimal", "tls-rustls-ring-native-roots"] }
+tiberius = { version = "=0.13.0", default-features = false, features = ["tds73", "chrono", "rust_decimal", "rustls"] }
+bb8-tiberius = { version = "=0.17.0", default-features = false, features = ["with-tokio", "tls"] }
+bb8 = "0.9"
+rust_decimal = "=1.43.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+chrono = "0.4"
+uuid = "1"
+
+[profile.release]
+debug = false

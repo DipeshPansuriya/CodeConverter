@@ -1,0 +1,3 @@
+# Tests keep the build folders of their output projects here, not in ~/.cargo.
+[env]
+CONV_BUILD_DIR = { value = "target/output-builds", relative = true }

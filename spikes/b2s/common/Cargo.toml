@@ -1,0 +1,10 @@
+[package]
+name = "b2s-common"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+rust_decimal.workspace = true
+uuid.workspace = true

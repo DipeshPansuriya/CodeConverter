@@ -1,0 +1,151 @@
+# Hand labels of realworld-apps/angular-realworld-example-app a7a19c5 (MIT), written by
+# reading its source before the reader existed. One line is one link.
+# Not labelled: links to third-party things used in templates (RouterLink, AsyncPipe ...).
+route / HomeComponent
+route /tag/:tag HomeComponent
+route /login AuthComponent
+route /register AuthComponent
+route /settings SettingsComponent
+route /profile/:username ProfileComponent
+route /profile/:username ProfileArticlesComponent
+route /profile/:username/favorites ProfileFavoritesComponent
+route /editor EditorComponent
+route /editor/:slug EditorComponent
+route /article/:slug ArticleComponent
+guard /login inline
+guard /register inline
+guard /settings requireAuth
+guard /editor requireAuth
+guard /editor/:slug requireAuth
+component AppComponent app-root
+component AuthComponent app-auth-page
+component HeaderComponent app-layout-header
+component FooterComponent app-layout-footer
+component SettingsComponent app-settings-page
+component ListErrorsComponent app-list-errors
+component FollowButtonComponent app-follow-button
+component ProfileFavoritesComponent app-profile-favorites
+component ProfileArticlesComponent app-profile-articles
+component ArticleListComponent app-article-list
+component ArticlePreviewComponent app-article-preview
+component ArticleCommentComponent app-article-comment
+component ArticleMetaComponent app-article-meta
+component FavoriteButtonComponent app-favorite-button
+component ProfileComponent app-profile-page
+component HomeComponent app-home-page
+component ArticleComponent app-article-page
+component EditorComponent app-editor-page
+inject AuthComponent ActivatedRoute
+inject AuthComponent Router
+inject AuthComponent UserService
+inject AuthComponent DestroyRef
+inject HeaderComponent UserService
+inject SettingsComponent Router
+inject SettingsComponent UserService
+inject SettingsComponent DestroyRef
+inject FollowButtonComponent ProfileService
+inject FollowButtonComponent Router
+inject FollowButtonComponent UserService
+inject FollowButtonComponent DestroyRef
+inject ProfileFavoritesComponent ActivatedRoute
+inject ProfileFavoritesComponent ProfileService
+inject ProfileFavoritesComponent DestroyRef
+inject ProfileArticlesComponent ActivatedRoute
+inject ProfileArticlesComponent ProfileService
+inject ProfileArticlesComponent DestroyRef
+inject ArticleListComponent ArticlesService
+inject ArticleListComponent DestroyRef
+inject ArticleCommentComponent UserService
+inject FavoriteButtonComponent ArticlesService
+inject FavoriteButtonComponent Router
+inject FavoriteButtonComponent UserService
+inject FavoriteButtonComponent DestroyRef
+inject ProfileComponent ActivatedRoute
+inject ProfileComponent Router
+inject ProfileComponent UserService
+inject ProfileComponent ProfileService
+inject ProfileComponent DestroyRef
+inject HomeComponent Router
+inject HomeComponent ActivatedRoute
+inject HomeComponent UserService
+inject HomeComponent TagsService
+inject HomeComponent DestroyRef
+inject ArticleComponent ActivatedRoute
+inject ArticleComponent ArticlesService
+inject ArticleComponent CommentsService
+inject ArticleComponent Router
+inject ArticleComponent UserService
+inject ArticleComponent DestroyRef
+inject EditorComponent ArticlesService
+inject EditorComponent ActivatedRoute
+inject EditorComponent Router
+inject EditorComponent UserService
+inject EditorComponent DestroyRef
+inject IfAuthenticatedDirective TemplateRef
+inject IfAuthenticatedDirective UserService
+inject IfAuthenticatedDirective ViewContainerRef
+inject IfAuthenticatedDirective DestroyRef
+inject MarkdownPipe DomSanitizer
+inject UserService HttpClient
+inject UserService JwtService
+inject UserService Router
+inject ArticlesService HttpClient
+inject CommentsService HttpClient
+inject TagsService HttpClient
+inject ProfileService HttpClient
+inject tokenInterceptor JwtService
+inject errorInterceptor UserService
+inject requireAuth Router
+inject requireAuth UserService
+uses AppComponent HeaderComponent
+uses AppComponent FooterComponent
+uses AuthComponent ListErrorsComponent
+uses HeaderComponent DefaultImagePipe
+uses SettingsComponent ListErrorsComponent
+uses ProfileComponent ListErrorsComponent
+uses ProfileComponent DefaultImagePipe
+uses ProfileComponent FollowButtonComponent
+uses HomeComponent IfAuthenticatedDirective
+uses HomeComponent ArticleListComponent
+uses ArticleComponent ListErrorsComponent
+uses ArticleComponent ArticleMetaComponent
+uses ArticleComponent FollowButtonComponent
+uses ArticleComponent FavoriteButtonComponent
+uses ArticleComponent MarkdownPipe
+uses ArticleComponent IfAuthenticatedDirective
+uses ArticleComponent DefaultImagePipe
+uses ArticleComponent ArticleCommentComponent
+uses EditorComponent ListErrorsComponent
+uses ArticleCommentComponent DefaultImagePipe
+uses ArticleMetaComponent DefaultImagePipe
+uses ArticlePreviewComponent ArticleMetaComponent
+uses ArticlePreviewComponent FavoriteButtonComponent
+uses ArticleListComponent ArticlePreviewComponent
+uses ProfileArticlesComponent ArticleListComponent
+uses ProfileFavoritesComponent ArticleListComponent
+interceptor apiInterceptor
+interceptor tokenInterceptor
+interceptor errorInterceptor
+base https://api.realworld.show/api
+http UserService POST /users/login
+http UserService POST /users
+http UserService GET /user
+http UserService PUT /user
+http ArticlesService GET /articles
+http ArticlesService GET /articles/feed
+http ArticlesService GET /articles/{}
+http ArticlesService DELETE /articles/{}
+http ArticlesService POST /articles
+http ArticlesService PUT /articles/{}
+http ArticlesService POST /articles/{}/favorite
+http ArticlesService DELETE /articles/{}/favorite
+http CommentsService GET /articles/{}/comments
+http CommentsService POST /articles/{}/comments
+http CommentsService DELETE /articles/{}/comments/{}
+http TagsService GET /tags
+http ProfileService GET /profiles/{}
+http ProfileService POST /profiles/{}/follow
+http ProfileService DELETE /profiles/{}/follow
+# Added after the first run, checked against app.routes.ts: the two inline guards inject too.
+inject guard@26 UserService
+inject guard@31 UserService

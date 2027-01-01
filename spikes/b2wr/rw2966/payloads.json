@@ -1,0 +1,560 @@
+{
+ "c-plain": {
+  "slug": "one",
+  "body": "hello"
+ },
+ "c-two": {
+  "slug": "two",
+  "body": "second"
+ },
+ "c-bare-article": {
+  "slug": "three",
+  "body": "first comment here"
+ },
+ "c-unknown": {
+  "slug": "none",
+  "body": "x"
+ },
+ "c-slug-case": {
+  "slug": "ONE",
+  "body": "x"
+ },
+ "c-empty": {
+  "slug": "one",
+  "body": ""
+ },
+ "c-null": {
+  "slug": "one"
+ },
+ "c-long": {
+  "slug": "one",
+  "body": "{long}"
+ },
+ "c-unicode": {
+  "slug": "one",
+  "body": "h\u00e9llo \u0928\u092e\u0938\u094d\u0924\u0947 \u6f22\u5b57 \ud83c\udf89 e\u0301 \u202eabc \u00a0 <b>&amp;</b>"
+ },
+ "c-quotes": {
+  "slug": "one",
+  "body": "'); DROP TABLE \"Comments\"; -- \\ \n\t end"
+ },
+ "c-nul": {
+  "slug": "one",
+  "body": "a\u0000b"
+ },
+ "c-race": {
+  "slug": "{n}",
+  "body": "raced"
+ },
+ "a-plain": {
+  "title": "A New Day",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "x",
+   "y"
+  ]
+ },
+ "a-no-tags": {
+  "title": "No tags",
+  "description": "d",
+  "body": "b"
+ },
+ "a-empty-tags": {
+  "title": "Empty tags",
+  "description": "d",
+  "body": "b",
+  "tags": []
+ },
+ "a-old-tags": {
+  "title": "Old tags",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "b",
+   "a"
+  ]
+ },
+ "a-mixed-tags": {
+  "title": "Mixed tags",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "a",
+   "new"
+  ]
+ },
+ "a-dup-tags": {
+  "title": "Dup tags",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "x",
+   "x",
+   "a",
+   "x",
+   "a"
+  ]
+ },
+ "a-case-tags": {
+  "title": "Case tags",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "A",
+   "a",
+   "X",
+   "x"
+  ]
+ },
+ "a-empty-tag": {
+  "title": "Empty tag",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   ""
+  ]
+ },
+ "a-space-tag": {
+  "title": "Space tag",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   " a",
+   "a "
+  ]
+ },
+ "a-unicode": {
+  "title": "Caf\u00e9 \u6f22\u5b57 d\u00e9j\u00e0 vu",
+  "description": "\u0928\u092e\u0938\u094d\u0924\u0947 \ud83c\udf89",
+  "body": "\u00e9 e\u0301",
+  "tags": [
+   "\u00e9",
+   "e\u0301",
+   "\u6f22"
+  ]
+ },
+ "a-null-tag-late": {"title": "Null late", "description": "d", "body": "b", "tags": ["fresh1", null]},
+  "a-null-tag": {
+  "title": "Null tag",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   null
+  ]
+ },
+ "a-punct": {
+  "title": "Hello, World! (v2.0) #1",
+  "description": "d",
+  "body": "b"
+ },
+ "a-spaces": {
+  "title": "   Many    spaces\t\tand\nlines   ",
+  "description": "d",
+  "body": "b"
+ },
+ "a-odd-spaces": {
+  "title": "a\u00a0b\u2003c\u0085d\u3000e\u001cf\u200bg",
+  "description": "d",
+  "body": "b"
+ },
+ "a-hyphens": {
+  "title": "- a - b -- c -",
+  "description": "d",
+  "body": "b"
+ },
+ "a-no-letters": {
+  "title": "\u6f22\u5b57 !!!",
+  "description": "d",
+  "body": "b"
+ },
+ "a-dotted-i": {
+  "title": "\u0130STANBUL \u212a \u212b \u01c5 \ufb01 \u03a3",
+  "description": "d",
+  "body": "b"
+ },
+ "a-long-title": {
+  "title": "abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh abcdefgh",
+  "description": "d",
+  "body": "b"
+ },
+ "a-cut-at-hyphen": {
+  "title": "abcdefghijabcdefghijabcdefghijabcdefghijabcd -tail",
+  "description": "d",
+  "body": "b"
+ },
+ "a-long-texts": {
+  "title": "{long}",
+  "description": "{long}",
+  "body": "{long}"
+ },
+ "a-null-title": {
+  "description": "d",
+  "body": "b"
+ },
+ "a-empty": {
+  "title": "",
+  "description": "",
+  "body": ""
+ },
+ "a-null-body": {
+  "title": "Null body",
+  "description": "d"
+ },
+ "a-nul": {
+  "title": "Nul body",
+  "description": "d",
+  "body": "a\u0000b",
+  "tags": [
+   "nulfirst"
+  ]
+ },
+ "a-taken": {
+  "title": "One",
+  "description": "d",
+  "body": "b"
+ },
+ "a-taken-upper": {
+  "title": "ONE!",
+  "description": "d",
+  "body": "b"
+ },
+ "a-like-suffix": {
+  "title": "One 1",
+  "description": "d",
+  "body": "b"
+ },
+ "a-fail": {
+  "title": "Half way",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "a",
+   "fresh1",
+   "fresh2"
+  ]
+ },
+ "a-fail-tag": {
+  "title": "Half way",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "fresh1",
+   "zfail",
+   "fresh2"
+  ]
+ },
+ "a-race-same": {
+  "title": "Race {n}",
+  "description": "d",
+  "body": "b"
+ },
+ "a-race-new-tag-l": {
+  "title": "Left {n}",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "tag-{n}"
+  ]
+ },
+ "a-race-new-tag-r": {
+  "title": "Right {n}",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "tag-{n}"
+  ]
+ },
+ "a-race-old-tag-l": {
+  "title": "Left old {n}",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "a"
+  ]
+ },
+ "a-race-old-tag-r": {
+  "title": "Right old {n}",
+  "description": "d",
+  "body": "b",
+  "tags": [
+   "a"
+  ]
+ },
+ "e-title": {
+  "article": {
+   "title": "New Title"
+  }
+ },
+ "e-body": {
+  "article": {
+   "body": "new body"
+  }
+ },
+ "e-desc": {
+  "article": {
+   "description": "new d"
+  }
+ },
+ "e-none": {
+  "article": {}
+ },
+ "e-nulls": {
+  "article": {
+   "title": null,
+   "body": null,
+   "description": null
+  }
+ },
+ "e-same-title": {
+  "article": {
+   "title": "ONE"
+  }
+ },
+ "e-same-body": {
+  "article": {
+   "body": "body"
+  }
+ },
+ "e-same-all": {
+  "article": {
+   "title": "ONE",
+   "body": "body",
+   "description": "d \"q\" <\u00e9>",
+   "tagList": [
+    "a",
+    "b"
+   ]
+  }
+ },
+ "e-tags-reorder": {
+  "article": {
+   "tagList": [
+    "b",
+    "a"
+   ]
+  }
+ },
+ "e-empty-title": {
+  "article": {
+   "title": ""
+  }
+ },
+ "e-empty-body": {
+  "article": {
+   "body": ""
+  }
+ },
+ "e-empty-desc": {
+  "article": {
+   "description": ""
+  }
+ },
+ "e-slug": {
+  "article": {
+   "title": "A Brand New: Title!"
+  }
+ },
+ "e-same-slug": {
+  "article": {
+   "title": "One"
+  }
+ },
+ "e-to-two": {
+  "article": {
+   "title": "two"
+  }
+ },
+ "e-symbols": {
+  "article": {
+   "title": "!!!"
+  }
+ },
+ "e-unicode": {
+  "article": {
+   "title": "\u0130STANBUL \u212a Caf\u00e9"
+  }
+ },
+ "e-long": {
+  "article": {
+   "title": "abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij"
+  }
+ },
+ "e-quotes": {
+  "article": {
+   "title": "O'Neil; DROP TABLE x --",
+   "body": "'\"\\ \u6f22"
+  }
+ },
+ "e-nul": {
+  "article": {
+   "body": "a\u0000b"
+  }
+ },
+ "e-all": {
+  "article": {
+   "title": "All New",
+   "body": "B",
+   "description": "D",
+   "tagList": [
+    "b",
+    "c"
+   ]
+  }
+ },
+ "e-tags-add": {
+  "article": {
+   "tagList": [
+    "a",
+    "b",
+    "c"
+   ]
+  }
+ },
+ "e-tags-remove": {
+  "article": {
+   "tagList": [
+    "a"
+   ]
+  }
+ },
+ "e-tags-both": {
+  "article": {
+   "tagList": [
+    "b",
+    "c"
+   ]
+  }
+ },
+ "e-tags-clear": {
+  "article": {
+   "tagList": []
+  }
+ },
+ "e-tags-null": {
+  "article": {
+   "tagList": null
+  }
+ },
+ "e-tags-absent": {
+  "article": {
+   "body": "only body"
+  }
+ },
+ "e-tags-twice": {
+  "article": {
+   "tagList": [
+    "a",
+    "c",
+    "c",
+    "a",
+    "b"
+   ]
+  }
+ },
+ "e-tags-case": {
+  "article": {
+   "tagList": [
+    "a",
+    "A",
+    "b"
+   ]
+  }
+ },
+ "e-tags-emptystr": {
+  "article": {
+   "tagList": [
+    "",
+    "a",
+    "b"
+   ]
+  }
+ },
+ "e-tags-many": {
+  "article": {
+   "tagList": [
+    "a",
+    "b",
+    "z",
+    "Z",
+    "_x",
+    "a10",
+    "a9"
+   ]
+  }
+ },
+ "e-tags-one": {
+  "article": {
+   "tagList": [
+    "a"
+   ]
+  }
+ },
+ "e-tags-null-item": {
+  "article": {
+   "tagList": [
+    "a",
+    null
+   ]
+  }
+ },
+ "e-tags-fail": {
+  "article": {
+   "tagList": [
+    "a",
+    "zz"
+   ]
+  }
+ },
+ "e-r-title": {
+  "article": {
+   "title": "r {n}"
+  }
+ },
+ "e-r-title2": {
+  "article": {
+   "title": "s {n}"
+  }
+ },
+ "e-r-body": {
+  "article": {
+   "body": "rb"
+  }
+ },
+ "e-r-new-tag": {
+  "article": {
+   "tagList": [
+    "a",
+    "n{n}"
+   ]
+  }
+ },
+ "e-r-new-tag2": {
+  "article": {
+   "tagList": [
+    "a",
+    "m{n}"
+   ]
+  }
+ },
+ "e-r-clear": {
+  "article": {
+   "tagList": []
+  }
+ },
+ "e-r-all": {
+  "article": {
+   "title": "u {n}",
+   "tagList": [
+    "t{n}"
+   ]
+  }
+ },
+ "r-create": {
+  "slug": null,
+  "title": "r {n}",
+  "description": "d",
+  "body": "x",
+  "tags": []
+ }
+}

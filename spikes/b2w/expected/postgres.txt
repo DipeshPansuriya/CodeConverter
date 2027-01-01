@@ -1,0 +1,2101 @@
+## AddOne
+return: 1,4
+error: none
+writes:
+  insert Authors 4
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Authors|4|'dan@x'|'dan'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AddGraph
+return: 4,3,3,3,4,3
+error: none
+writes:
+  insert Articles 3
+  insert ArticleTags 3,c
+  insert Comments 3
+  insert Comments 4
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  ArticleTags|3|'c'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Articles|3|1|'new'|'New'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Comments|3|3|<null>|'first'
+  Comments|4|3|2|'second'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AddNewParent
+return: 3,3,3,4
+error: none
+writes:
+  insert Authors 4
+  insert Articles 3
+  insert Comments 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Articles|3|4|'p'|'P'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Authors|4|'eve@x'|'eve'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Comments|3|3|<null>|'c'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AddMany
+return: 3,4,5
+error: none
+writes:
+  insert Samples 3
+  insert Samples 4
+  insert Samples 5
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Samples|3|0.00|2001-01-01 00:00:00.000000|<null>|0|<null>|<null>|'a'
+  Samples|4|0.00|2001-01-02 00:00:00.000000|<null>|0|<null>|<null>|'b'
+  Samples|5|0.00|2001-01-03 00:00:00.000000|<null>|0|<null>|<null>|'c'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AddMixedKinds
+return: 3
+error: none
+writes:
+  insert Folders 3
+  insert Tags z
+  insert ArticleTags 2,z
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  ArticleTags|2|'z'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Folders|3|'f3'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tags|'z'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## JoinAddRemove
+return: 2
+error: none
+writes:
+  delete ArticleTags 1,a
+  insert ArticleTags 1,c
+rows:
+  ArticleTags|1|'b'
+  ArticleTags|1|'c'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ChangeOne
+return: 1
+error: none
+writes:
+  update[Text] Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'changed'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ChangeNothing
+return: 0
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AssignSame
+return: 0
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ChangeAndBack
+return: 0
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## SetNull
+return: 1
+error: none
+writes:
+  update[Note] Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|<null>|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## MoveByNavigation
+return: 1,2
+error: none
+writes:
+  update[ArticleId] Comments 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|2|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## RemoveOne
+return: 1
+error: none
+writes:
+  delete Comments 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## CascadeByDatabase
+return: 1
+error: none
+writes:
+  delete Articles 1
+  delete ArticleTags 1,a
+  delete ArticleTags 1,b
+  delete Comments 1
+  delete Comments 2
+rows:
+  ArticleTags|2|'b'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## CascadeLoaded
+return: 5
+error: none
+writes:
+  delete ArticleTags 1,a
+  delete ArticleTags 1,b
+  delete Comments 1
+  delete Comments 2
+  delete Articles 1
+rows:
+  ArticleTags|2|'b'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## CascadeByClient
+return: 3
+error: none
+writes:
+  delete Entries 1
+  delete Entries 2
+  delete Folders 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## CascadeClientNotLoaded
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## OptionalChildrenSetNull
+return: 2
+error: none
+writes:
+  update[AuthorId] Comments 2
+  delete Authors 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Comments|1|1|2|'c1'
+  Comments|2|1|<null>|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## RestrictedDelete
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## RestrictedDeleteLoaded
+return: -
+error: InvalidOperationException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## OrphanRemoved
+return: 1
+error: none
+writes:
+  delete Comments 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ChildWithoutParent
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ForeignKeyViolation
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## RemoveThenAddSameKey
+return: 0
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AddSameKeyTwice
+return: -
+error: InvalidOperationException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## LoadedTwice
+return: 'via first'
+error: none
+writes:
+  update[Text] Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'via first'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## QueryAfterChange
+return: 'unsaved','0'
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## NoTrackingChange
+return: 0
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## UpdateDetached
+return: 1
+error: none
+writes:
+  update[Amount] Samples 1
+  update[At] Samples 1
+  update[Code] Samples 1
+  update[Count] Samples 1
+  update[Loose] Samples 1
+  update[Note] Samples 1
+  update[Text] Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|0.00|2002-02-02 00:00:00.000000|<null>|0|<null>|<null>|'replaced'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## UpdateMissing
+return: -
+error: DbUpdateConcurrencyException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## UpdateWithoutKey
+return: 1,3
+error: none
+writes:
+  insert Samples 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Samples|3|0.00|2002-02-02 00:00:00.000000|<null>|0|<null>|<null>|'fresh'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## UpdateTracked
+return: 1
+error: none
+writes:
+  update[Amount] Samples 1
+  update[At] Samples 1
+  update[Code] Samples 1
+  update[Count] Samples 1
+  update[Loose] Samples 1
+  update[Note] Samples 1
+  update[Text] Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AttachThenChange
+return: 1
+error: none
+writes:
+  update[Count] Samples 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|7|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## TwoSaves
+return: 1,1,3
+error: none
+writes:
+  insert Samples 3
+  update[Count] Samples 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Samples|3|0.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'s'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## FailHalfway
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## SaveAgainAfterFailure
+return: 0,1,6
+error: none
+writes:
+  insert Authors 6
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Authors|6|'good@x'|'g'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## OtherChangesOtherColumn
+return: 1
+error: none
+writes:
+  update[Count] Samples 1
+  update[Text] Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|50|<null>|'n'|'mine'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## OtherChangesSameColumn
+return: 1
+error: none
+writes:
+  update[Text] Samples 1
+  update[Text] Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'mine'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## OtherDeletesThenUpdate
+return: -
+error: DbUpdateConcurrencyException
+writes:
+  delete Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## OtherDeletesThenDelete
+return: -
+error: DbUpdateConcurrencyException
+writes:
+  delete Samples 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## TokenUpdate
+return: 1
+error: none
+writes:
+  update[Priority] Tickets 1
+  update[Version] Tickets 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|9|'t'|2
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## TokenConflict
+return: -
+error: DbUpdateConcurrencyException
+writes:
+  update[Version] Tickets 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|8
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## TransactionCommit
+return: 3
+error: none
+writes:
+  insert Folders 3
+  insert Entries 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Entries|3|3|'e'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Folders|3|'t'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## TransactionRollback
+return: 3
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ThrowAfterSave
+return: -
+error: InvalidOperationException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ReadAfterSaveInTransaction
+return: 2,3,2
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## FailInsideTransaction
+return: 3
+error: none
+writes:
+  insert Folders 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Folders|3|'stays'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## BulkUpdate
+return: '2','one','one'
+error: none
+writes:
+  update[Count] Samples 1
+  update[Text] Samples 1
+  update[Count] Samples 2
+  update[Text] Samples 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|2|<null>|'n'|'bulk'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|3|<null>|<null>|'bulk'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## BulkDelete
+return: 1
+error: none
+writes:
+  delete Articles 1
+  delete ArticleTags 1,a
+  delete ArticleTags 1,b
+  delete Comments 1
+  delete Comments 2
+rows:
+  ArticleTags|2|'b'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## DefaultsFromDatabase
+return: 2|'g'|'new'|5|<now>|50
+error: none
+writes:
+  insert Gadgets 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Gadgets|2|<now>|'g'|5|'new'|50
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## DefaultOverridden
+return: 2|'g'|''|5|<now>|50
+error: none
+writes:
+  insert Gadgets 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Gadgets|2|<now>|'g'|5|''|50
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## ComputedAfterUpdate
+return: 7,70
+error: none
+writes:
+  update[Qty] Gadgets 1
+  update[Total] Gadgets 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|7|'used'|70
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## TooLong
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## DecimalRounding
+return: 3|'d'|<null>|<null>|0|2.345|2001-01-01 00:00:00.000000|<null>
+error: none
+writes:
+  insert Samples 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Samples|3|2.35|2001-01-01 00:00:00.000000|<null>|0|<null>|<null>|'d'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## DecimalScale
+return: 0
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## DateUtc
+return: 3|'u'|<null>|<null>|0|0|2001-03-04 05:06:07.123456|<null>
+error: none
+writes:
+  insert Samples 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Samples|3|0.00|2001-03-04 05:06:07.123456|<null>|0|<null>|<null>|'u'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## DateUnspecified
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## NullAndEmpty
+return: 2,1
+error: none
+writes:
+  insert Samples 3
+  insert Samples 4
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Samples|3|0.00|2001-01-01 00:00:00.000000|<null>|0|<null>|''|''
+  Samples|4|0.00|2001-01-01 00:00:00.000000|<null>|0|<null>|<null>|''
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## NonLatin
+return: 3|'हिन्दी ગુજરાતી 中文 😀 it's "q"  '|<null>|<null>|0|0|2001-01-01 00:00:00.000000|<null>
+error: none
+writes:
+  insert Samples 3
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Samples|3|0.00|2001-01-01 00:00:00.000000|<null>|0|<null>|<null>|'हिन्दी ગુજરાતી 中文 😀 it's "q"  '
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## OverrideSaves
+return: 1,2
+error: none
+writes:
+  insert Persons 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  Persons|2|'bob@x'|'2'|'bob'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## UniqueMapped
+return: -
+error: AppError email has already been taken
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## UniqueMappedOnUpdate
+return: -
+error: AppError username has already been taken
+writes:
+  insert Persons 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  Persons|2|'bob@x'|'2'|'bob'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## UniqueNotMapped
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## AuditAdd
+return: '2','tester','tester'
+error: none
+writes:
+  insert TodoItems 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+  TodoItems|2|<now>|'tester'|False|<now>|'tester'|'a'
+## AuditUpdate
+return: 1
+error: none
+writes:
+  update[Done] TodoItems 1
+  update[LastModified] TodoItems 1
+  update[LastModifiedBy] TodoItems 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|True|<now>|'tester'|'seeded'
+## AuditNoChange
+return: 0
+error: none
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## EventBeforeSave
+return: 2
+error: none
+writes:
+  insert EventLogs 1
+  insert TodoItems 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  EventLogs|1|'created'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+  TodoItems|2|<now>|'tester'|False|<now>|'tester'|'e'
+## EventBeforeSaveFails
+return: -
+error: InvalidOperationException
+writes:
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+## EventAfterSave
+return: 1
+error: none
+writes:
+  insert Orders 1
+  insert Outbox 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+  Orders|1|'ann'
+  Outbox|1|'order 1'
+## EventAfterSaveFails
+return: -
+error: InvalidOperationException
+writes:
+  insert Orders 1
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+  Orders|1|'boom'
+## HiLoIds
+return: 1,1,2
+error: none
+writes:
+  insert CatalogItems 1
+  insert CatalogItems 2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|1|'b'
+  ArticleTags|2|'b'
+  Articles|1|1|'one'|'One'
+  Articles|2|2|'two'|'Two'
+  Authors|1|'ann@x'|'ann'|<null>
+  Authors|2|'bob@x'|'bob'|'b'
+  Authors|3|'cat@x'|'cat'|<null>
+  Comments|1|1|2|'c1'
+  Comments|2|1|3|'c2'
+  Entries|1|1|'e1'
+  Entries|2|1|'e2'
+  Folders|1|'f1'
+  Folders|2|'f2'
+  Gadgets|1|2001-01-01 00:00:00.000000|'old'|2|'used'|20
+  Samples|1|1.50|2001-01-01 00:00:00.000000|<null>|1|<null>|'n'|'one'
+  Samples|2|2.00|2001-01-01 00:00:00.000000|<null>|2|<null>|<null>|'two'
+  Tags|'a'
+  Tags|'b'
+  Tags|'c'
+  Tickets|1|1|'t'|1
+  Persons|1|'ann@x'|'1'|'ann'
+  TodoItems|1|2001-01-01 00:00:00.000000|'seed'|False|2001-01-01 00:00:00.000000|'seed'|'seeded'
+  CatalogItems|1|'a'
+  CatalogItems|2|'b'

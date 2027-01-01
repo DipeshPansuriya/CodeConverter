@@ -1,0 +1,141 @@
+# Hand labels of fastapi-realworld-example-app (commit 029eb77), written by
+# reading its source on 2026-12-24, before the reader produced any output.
+# route METHOD PATH HANDLER
+# call  FROM TO...        a direct call, or a Depends/Security dependency
+# read  FUNCTION TABLE... write FUNCTION TABLE...
+# table NAME...
+# Names are module.qualified_name; `<module>` is a module's top-level code.
+
+table users followers_to_followings articles tags articles_to_tags favorites commentaries
+
+route POST /api/users/login app.api.routes.authentication.login
+route POST /api/users app.api.routes.authentication.register
+route GET /api/user app.api.routes.users.retrieve_current_user
+route PUT /api/user app.api.routes.users.update_current_user
+route GET /api/profiles/{username} app.api.routes.profiles.retrieve_profile_by_username
+route POST /api/profiles/{username}/follow app.api.routes.profiles.follow_for_user
+route DELETE /api/profiles/{username}/follow app.api.routes.profiles.unsubscribe_from_user
+route GET /api/articles/feed app.api.routes.articles.articles_common.get_articles_for_user_feed
+route POST /api/articles/{slug}/favorite app.api.routes.articles.articles_common.mark_article_as_favorite
+route DELETE /api/articles/{slug}/favorite app.api.routes.articles.articles_common.remove_article_from_favorites
+route GET /api/articles app.api.routes.articles.articles_resource.list_articles
+route POST /api/articles app.api.routes.articles.articles_resource.create_new_article
+route GET /api/articles/{slug} app.api.routes.articles.articles_resource.retrieve_article_by_slug
+route PUT /api/articles/{slug} app.api.routes.articles.articles_resource.update_article_by_slug
+route DELETE /api/articles/{slug} app.api.routes.articles.articles_resource.delete_article_by_slug
+route GET /api/articles/{slug}/comments app.api.routes.comments.list_comments_for_article
+route POST /api/articles/{slug}/comments app.api.routes.comments.create_comment_for_article
+route DELETE /api/articles/{slug}/comments/{comment_id} app.api.routes.comments.delete_comment_from_article
+route GET /api/tags app.api.routes.tags.get_all_tags
+
+# start-up, models, services
+call app.main.<module> app.main.get_application
+call app.main.get_application app.core.config.get_app_settings app.core.settings.app.AppSettings.configure_logging
+call app.main.get_application app.core.events.create_start_app_handler app.core.events.create_stop_app_handler
+call app.core.events.create_start_app_handler.start_app app.db.events.connect_to_db
+call app.core.events.create_stop_app_handler.stop_app app.db.events.close_db_connection
+call app.db.queries.tables.<module> app.db.queries.tables.TypedTable.__init__
+call app.models.domain.users.UserInDB.check_password app.services.security.verify_password
+call app.models.domain.users.UserInDB.change_password app.services.security.generate_salt app.services.security.get_password_hash
+call app.services.authentication.check_username_is_taken app.db.repositories.users.UsersRepository.get_user_by_username
+call app.services.authentication.check_email_is_taken app.db.repositories.users.UsersRepository.get_user_by_email
+call app.services.articles.check_article_exists app.db.repositories.articles.ArticlesRepository.get_article_by_slug
+call app.services.jwt.create_access_token_for_user app.services.jwt.create_jwt_token
+
+# dependencies
+call app.api.dependencies.database._get_connection_from_pool app.api.dependencies.database._get_db_pool
+call app.api.dependencies.database.get_repository._get_repo app.api.dependencies.database._get_connection_from_pool
+call app.api.dependencies.authentication._get_authorization_header app.api.dependencies.authentication.RWAPIKeyHeader.__call__ app.core.config.get_app_settings
+call app.api.dependencies.authentication._get_authorization_header_optional app.api.dependencies.authentication.RWAPIKeyHeader.__call__ app.core.config.get_app_settings app.api.dependencies.authentication._get_authorization_header
+call app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.api.dependencies.authentication._get_authorization_header app.core.config.get_app_settings
+call app.api.dependencies.authentication._get_current_user app.services.jwt.get_username_from_token app.db.repositories.users.UsersRepository.get_user_by_username
+call app.api.dependencies.authentication._get_current_user_optional app.api.dependencies.database.get_repository._get_repo app.api.dependencies.authentication._get_authorization_header_optional app.core.config.get_app_settings app.api.dependencies.authentication._get_current_user
+call app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.authentication._get_current_user_optional app.api.dependencies.database.get_repository._get_repo app.db.repositories.articles.ArticlesRepository.get_article_by_slug
+call app.api.dependencies.articles.check_article_modification_permissions app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.authentication._get_current_user app.services.articles.check_user_can_modify_article
+call app.api.dependencies.comments.get_comment_by_id_from_path app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.authentication._get_current_user_optional app.api.dependencies.database.get_repository._get_repo app.db.repositories.comments.CommentsRepository.get_comment_by_id
+call app.api.dependencies.comments.check_comment_modification_permissions app.api.dependencies.comments.get_comment_by_id_from_path app.api.dependencies.authentication._get_current_user app.services.comments.check_user_can_modify_comment
+call app.api.dependencies.profiles.get_profile_by_username_from_path app.api.dependencies.authentication._get_current_user_optional app.api.dependencies.database.get_repository._get_repo app.db.repositories.profiles.ProfilesRepository.get_profile_by_username
+
+# handlers
+call app.api.routes.authentication.login app.api.dependencies.database.get_repository._get_repo app.core.config.get_app_settings app.db.repositories.users.UsersRepository.get_user_by_email app.models.domain.users.UserInDB.check_password app.services.jwt.create_access_token_for_user
+call app.api.routes.authentication.register app.api.dependencies.database.get_repository._get_repo app.core.config.get_app_settings app.services.authentication.check_username_is_taken app.services.authentication.check_email_is_taken app.db.repositories.users.UsersRepository.create_user app.services.jwt.create_access_token_for_user
+call app.api.routes.users.retrieve_current_user app.api.dependencies.authentication._get_current_user app.core.config.get_app_settings app.services.jwt.create_access_token_for_user
+call app.api.routes.users.update_current_user app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.core.config.get_app_settings app.services.authentication.check_username_is_taken app.services.authentication.check_email_is_taken app.db.repositories.users.UsersRepository.update_user app.services.jwt.create_access_token_for_user
+call app.api.routes.profiles.retrieve_profile_by_username app.api.dependencies.profiles.get_profile_by_username_from_path
+call app.api.routes.profiles.follow_for_user app.api.dependencies.profiles.get_profile_by_username_from_path app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.db.repositories.profiles.ProfilesRepository.add_user_into_followers
+call app.api.routes.profiles.unsubscribe_from_user app.api.dependencies.profiles.get_profile_by_username_from_path app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.db.repositories.profiles.ProfilesRepository.remove_user_from_followers
+call app.api.routes.articles.articles_common.get_articles_for_user_feed app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.db.repositories.articles.ArticlesRepository.get_articles_for_user_feed
+call app.api.routes.articles.articles_common.mark_article_as_favorite app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.db.repositories.articles.ArticlesRepository.add_article_into_favorites
+call app.api.routes.articles.articles_common.remove_article_from_favorites app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.db.repositories.articles.ArticlesRepository.remove_article_from_favorites
+call app.api.routes.articles.articles_resource.list_articles app.api.dependencies.articles.get_articles_filters app.api.dependencies.authentication._get_current_user_optional app.api.dependencies.database.get_repository._get_repo app.db.repositories.articles.ArticlesRepository.filter_articles
+call app.api.routes.articles.articles_resource.create_new_article app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.services.articles.get_slug_for_article app.services.articles.check_article_exists app.db.repositories.articles.ArticlesRepository.create_article
+call app.api.routes.articles.articles_resource.retrieve_article_by_slug app.api.dependencies.articles.get_article_by_slug_from_path
+call app.api.routes.articles.articles_resource.update_article_by_slug app.api.dependencies.articles.check_article_modification_permissions app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.database.get_repository._get_repo app.services.articles.get_slug_for_article app.db.repositories.articles.ArticlesRepository.update_article
+call app.api.routes.articles.articles_resource.delete_article_by_slug app.api.dependencies.articles.check_article_modification_permissions app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.database.get_repository._get_repo app.db.repositories.articles.ArticlesRepository.delete_article
+call app.api.routes.comments.list_comments_for_article app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.authentication._get_current_user_optional app.api.dependencies.database.get_repository._get_repo app.db.repositories.comments.CommentsRepository.get_comments_for_article
+call app.api.routes.comments.create_comment_for_article app.api.dependencies.articles.get_article_by_slug_from_path app.api.dependencies.authentication._get_current_user app.api.dependencies.database.get_repository._get_repo app.db.repositories.comments.CommentsRepository.create_comment_for_article
+call app.api.routes.comments.delete_comment_from_article app.api.dependencies.comments.check_comment_modification_permissions app.api.dependencies.comments.get_comment_by_id_from_path app.api.dependencies.database.get_repository._get_repo app.db.repositories.comments.CommentsRepository.delete_comment
+call app.api.routes.tags.get_all_tags app.api.dependencies.database.get_repository._get_repo app.db.repositories.tags.TagsRepository.get_all_tags
+
+# repositories
+call app.db.repositories.articles.ArticlesRepository.__init__ app.db.repositories.base.BaseRepository.__init__ app.db.repositories.profiles.ProfilesRepository.__init__
+call app.db.repositories.comments.CommentsRepository.__init__ app.db.repositories.base.BaseRepository.__init__ app.db.repositories.profiles.ProfilesRepository.__init__
+call app.db.repositories.profiles.ProfilesRepository.__init__ app.db.repositories.base.BaseRepository.__init__
+call app.db.repositories.articles.ArticlesRepository.create_article app.db.repositories.tags.TagsRepository.create_tags_that_dont_exist app.db.repositories.articles.ArticlesRepository._link_article_with_tags app.db.repositories.articles.ArticlesRepository._get_article_from_db_record
+call app.db.repositories.articles.ArticlesRepository.filter_articles app.db.repositories.articles.ArticlesRepository._get_article_from_db_record app.db.queries.tables.Parameter.__init__
+call app.db.repositories.articles.ArticlesRepository.get_articles_for_user_feed app.db.repositories.articles.ArticlesRepository._get_article_from_db_record
+call app.db.repositories.articles.ArticlesRepository.get_article_by_slug app.db.repositories.articles.ArticlesRepository._get_article_from_db_record
+call app.db.repositories.articles.ArticlesRepository._get_article_from_db_record app.db.repositories.profiles.ProfilesRepository.get_profile_by_username app.db.repositories.articles.ArticlesRepository.get_tags_for_article_by_slug app.db.repositories.articles.ArticlesRepository.get_favorites_count_for_article_by_slug app.db.repositories.articles.ArticlesRepository.is_article_favorited_by_user
+call app.db.repositories.comments.CommentsRepository.get_comment_by_id app.db.repositories.comments.CommentsRepository._get_comment_from_db_record
+call app.db.repositories.comments.CommentsRepository.get_comments_for_article app.db.repositories.comments.CommentsRepository._get_comment_from_db_record
+call app.db.repositories.comments.CommentsRepository.create_comment_for_article app.db.repositories.comments.CommentsRepository._get_comment_from_db_record
+call app.db.repositories.comments.CommentsRepository._get_comment_from_db_record app.db.repositories.profiles.ProfilesRepository.get_profile_by_username
+call app.db.repositories.profiles.ProfilesRepository.get_profile_by_username app.db.repositories.users.UsersRepository.get_user_by_username app.db.repositories.profiles.ProfilesRepository.is_user_following_for_another_user
+call app.db.repositories.users.UsersRepository.create_user app.models.domain.users.UserInDB.change_password
+call app.db.repositories.users.UsersRepository.update_user app.db.repositories.users.UsersRepository.get_user_by_username app.models.domain.users.UserInDB.change_password
+
+# tables
+read app.db.repositories.users.UsersRepository.get_user_by_email users
+read app.db.repositories.users.UsersRepository.get_user_by_username users
+write app.db.repositories.users.UsersRepository.create_user users
+write app.db.repositories.users.UsersRepository.update_user users
+read app.db.repositories.tags.TagsRepository.get_all_tags tags
+write app.db.repositories.tags.TagsRepository.create_tags_that_dont_exist tags
+write app.db.repositories.articles.ArticlesRepository.create_article articles
+read app.db.repositories.articles.ArticlesRepository.create_article users
+write app.db.repositories.articles.ArticlesRepository.update_article articles
+read app.db.repositories.articles.ArticlesRepository.update_article users
+write app.db.repositories.articles.ArticlesRepository.delete_article articles
+read app.db.repositories.articles.ArticlesRepository.delete_article users
+read app.db.repositories.articles.ArticlesRepository.filter_articles articles users articles_to_tags tags favorites
+read app.db.repositories.articles.ArticlesRepository.get_articles_for_user_feed articles users followers_to_followings
+read app.db.repositories.articles.ArticlesRepository.get_article_by_slug articles users
+read app.db.repositories.articles.ArticlesRepository.get_tags_for_article_by_slug tags articles_to_tags articles
+read app.db.repositories.articles.ArticlesRepository.get_favorites_count_for_article_by_slug favorites articles
+read app.db.repositories.articles.ArticlesRepository.is_article_favorited_by_user favorites users articles
+write app.db.repositories.articles.ArticlesRepository.add_article_into_favorites favorites
+read app.db.repositories.articles.ArticlesRepository.add_article_into_favorites users articles
+write app.db.repositories.articles.ArticlesRepository.remove_article_from_favorites favorites
+read app.db.repositories.articles.ArticlesRepository.remove_article_from_favorites users articles
+write app.db.repositories.articles.ArticlesRepository._link_article_with_tags articles_to_tags
+read app.db.repositories.articles.ArticlesRepository._link_article_with_tags articles tags
+read app.db.repositories.comments.CommentsRepository.get_comment_by_id commentaries users articles
+read app.db.repositories.comments.CommentsRepository.get_comments_for_article commentaries users articles
+write app.db.repositories.comments.CommentsRepository.create_comment_for_article commentaries
+read app.db.repositories.comments.CommentsRepository.create_comment_for_article users articles
+write app.db.repositories.comments.CommentsRepository.delete_comment commentaries
+read app.db.repositories.comments.CommentsRepository.delete_comment users
+read app.db.repositories.profiles.ProfilesRepository.is_user_following_for_another_user users followers_to_followings
+write app.db.repositories.profiles.ProfilesRepository.add_user_into_followers followers_to_followings
+read app.db.repositories.profiles.ProfilesRepository.add_user_into_followers users
+write app.db.repositories.profiles.ProfilesRepository.remove_user_from_followers followers_to_followings
+read app.db.repositories.profiles.ProfilesRepository.remove_user_from_followers users
+
+# Added AFTER the first run: 13 links of app/db/migrations, a folder the first
+# labelling left out. The reader reported them; each was then checked against
+# the source (env.py lines 12 and 38, the versions file lines 63-205).
+call app.db.migrations.env.<module> app.core.config.get_app_settings app.db.migrations.env.run_migrations_online
+call app.db.migrations.versions.fdf8821871d7_main_tables.create_users_table app.db.migrations.versions.fdf8821871d7_main_tables.timestamps
+call app.db.migrations.versions.fdf8821871d7_main_tables.create_articles_table app.db.migrations.versions.fdf8821871d7_main_tables.timestamps
+call app.db.migrations.versions.fdf8821871d7_main_tables.create_commentaries_table app.db.migrations.versions.fdf8821871d7_main_tables.timestamps
+call app.db.migrations.versions.fdf8821871d7_main_tables.upgrade app.db.migrations.versions.fdf8821871d7_main_tables.create_updated_at_trigger app.db.migrations.versions.fdf8821871d7_main_tables.create_users_table app.db.migrations.versions.fdf8821871d7_main_tables.create_followers_to_followings_table app.db.migrations.versions.fdf8821871d7_main_tables.create_articles_table app.db.migrations.versions.fdf8821871d7_main_tables.create_tags_table app.db.migrations.versions.fdf8821871d7_main_tables.create_articles_to_tags_table app.db.migrations.versions.fdf8821871d7_main_tables.create_favorites_table app.db.migrations.versions.fdf8821871d7_main_tables.create_commentaries_table

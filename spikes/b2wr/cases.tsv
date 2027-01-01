@@ -1,0 +1,34 @@
+Register	Conduit	int	a new user; the generated key is the answer
+RegisterTakenName	Conduit	int	duplicate user name: conflict
+RegisterTakenEmail	Conduit	int	duplicate email: conflict
+UnknownUnique	Conduit	int	a unique index the override does not know
+HalfFailed	Conduit	int	the second row fails: nothing stays
+TwoSavesSecondFails	Conduit	int	two saves, no transaction: the first stays
+TwoSavesInTransaction	Conduit	int	two saves in one transaction: nothing stays
+TwoSavesBothWork	Conduit	int	tag then person, two saves
+UpdateUser	Conduit	int	load the user, change it, save
+UpdateUserTakenName	Conduit	int	rename to a taken name: conflict
+UpdateUserMissing	Conduit	int	user that is not there: 404
+FavoriteAdd	Conduit	int	favourite: join row added
+FavoriteDuplicate	Conduit	int	the join row is already there: the key refuses it
+FavoriteHandler	Conduit	int	as the favourite handler: find, then add if not there
+FavoriteRemove	Conduit	int	unfavourite: the loaded join row is removed
+FollowAdd	Conduit	int	follow: join row of two users
+FollowRemove	Conduit	int	unfollow
+CommentOnMissingArticle	Conduit	int	comment on a row that is not there: foreign key
+CommentAdd	Conduit	int	comment: the generated id is the answer
+CommentAddByNavigation	Conduit	int	as the comment handler: author and article by navigation
+ArticleCreate	Conduit	int	an article with its author by navigation (shadow key)
+ArticleDelete	Conduit	int	as the delete handler: with its author, then removed
+UpdateUserOrThrow	Conduit	int	row or thrown, then changed
+UpdateUserOrThrowMissing	Conduit	int	no row: the thrown error
+CommentDelete	Conduit	int	comment removed by its author
+CommentDeleteNotOwner	Conduit	int	someone else's comment: 403
+CommentDeleteMissing	Conduit	int	no such comment: 404
+CommentDeleteNoArticle	Conduit	int	no such article: 404
+CommentDeleteTwice	Conduit	int	called twice: the second is 404
+ArticleDeleteNotOwner	Conduit	int	someone else's article: 403
+ArticleDeleteMissing	Conduit	int	no such article: 404
+ArticleDeleteTwice	Conduit	int	called twice: the second is 404
+ArticleDeleteLoaded	Conduit	int	comments and tags loaded: EF deletes them first
+ArticleDeleteHalfFailed	Conduit	int	the last delete fails: nothing stays

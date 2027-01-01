@@ -1,0 +1,25 @@
+# Every link of fixtures/angular/shapes that is not unknown.
+component AppComponent shop-root
+component CardComponent shop-card
+component ItemsComponent shop-items
+component AdminComponent shop-admin
+component RowComponent shop-row
+route /items ItemsComponent
+route /admin/users AdminComponent
+guard /items signedIn
+guard /admin/users AdminGuard
+inject signedIn Session
+inject AdminGuard Session
+inject ItemsService HttpClient
+inject ItemsComponent ItemsService
+inject AdminComponent HttpClient
+inject AdminComponent ItemsService
+uses AppComponent CardComponent
+uses ItemsComponent MarkDirective
+uses ItemsComponent MoneyPipe
+uses AdminComponent RowComponent
+interceptor baseInterceptor
+base https://shop.example/api
+http ItemsService GET /items
+http ItemsService GET /items/{}
+http AdminComponent DELETE /items/{}

@@ -1,0 +1,16 @@
+---
+source: crates/conv-backend/src/rustgen/tests.rs
+expression: "files.iter().find(|f| f.path == \"src/conv_routes.rs\").unwrap().render().text"
+---
+pub fn router() -> axum::Router {
+    const HOSTS: &[&str] = &[];
+    const ROUTES: &[&str] = &[];
+    let routes = axum::Router::new()
+        .layer(axum::middleware::from_fn(crate::conv_runtime::catch_panic))
+    ;
+    axum::Router::new().fallback_service(routes).layer(axum::middleware::from_fn(
+        |request: axum::extract::Request, next: axum::middleware::Next| {
+            crate::conv_runtime::front(HOSTS, ROUTES, request, next)
+        },
+    ))
+}

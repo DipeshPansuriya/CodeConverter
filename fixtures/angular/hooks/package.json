@@ -1,0 +1,1 @@
+{ "name": "hooks-web", "private": true, "dependencies": { "@angular/core": "^21.0.0", "@angular/common": "^21.0.0", "rxjs": "^7.8.0" } }

@@ -1,0 +1,27 @@
+(version 1)
+; Row 3067: the old project's own build runs in this box, modelled on the one in
+; crates/conv-runner/src/boxed.rs. Writes only in WORK, no network at all (the
+; build needs none), nothing of the home folder is read.
+(deny default)
+(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))
+(allow process-fork)
+(allow process-exec (literal (param "NODE")) (subpath "/bin") (subpath "/usr/bin") (subpath (param "WORK")))
+(allow signal (target same-sandbox))
+(deny process-info*)
+(allow process-info* (target same-sandbox))
+(allow sysctl-read
+  (sysctl-name-prefix "hw.")
+  (sysctl-name-prefix "machdep.cpu.")
+  (sysctl-name-prefix "kern.")
+  (sysctl-name "sysctl.proc_translated" "sysctl.proc_native" "vm.loadavg" "security.mac.lockdown_mode_state"))
+(allow file-read*
+  (literal "/")
+  (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/usr/bin") (subpath "/bin")
+  (subpath "/private/var/db/dyld") (subpath "/private/var/db/timezone")
+  (literal "/private/var/select/sh") (literal "/private/etc/localtime")
+  (literal "/dev/null") (literal "/dev/zero") (literal "/dev/random") (literal "/dev/urandom")
+  (literal (param "NODE"))
+  (subpath (param "WORK")))
+(allow file-read-metadata)
+(deny file-read* (subpath "/System/Volumes"))
+(allow file-write* (subpath (param "WORK")) (literal "/dev/null"))

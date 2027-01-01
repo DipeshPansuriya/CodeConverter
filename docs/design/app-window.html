@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>CodeConverter window, clickable prototype</title>
+<style>
+/* Only things egui can draw: flat fills, 1px lines, rounded rectangles, text, arcs. */
+:root{color-scheme:light;
+ --desk:#d9dde3;--bg:#fbfbfc;--panel:#f1f3f6;--fg:#1c2230;--mu:#525b6e;--ln:#d3d8e0;--ln2:#8a93a5;
+ --ac:#2456b8;--ac-fg:#fff;--ac-soft:#e8eefb;--ok:#1d7343;--ok-soft:#e3f2e8;--warn:#85590a;--warn-soft:#fbf0d8}
+:root[data-theme=dark]{color-scheme:dark;
+ --desk:#0b0d11;--bg:#161a22;--panel:#1e232e;--fg:#e9ecf3;--mu:#a9b2c4;--ln:#333b4b;--ln2:#6b7489;
+ --ac:#8db2ff;--ac-fg:#0f1728;--ac-soft:#222e47;--ok:#72d39c;--ok-soft:#1a3226;--warn:#e9bc5c;--warn-soft:#352b16}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--desk);color:var(--fg);font:16px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.window{width:min(1000px,100vw);height:min(700px,calc(100vh - 40px));background:var(--bg);border:1px solid var(--ln);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 24px;border-bottom:1px solid var(--ln)}
+header button:not(.link){min-height:34px;padding:3px 14px}
+header .app{font-weight:650}
+header .proj{color:var(--mu);font-size:14px;margin-left:auto;text-align:right;overflow-wrap:anywhere;min-width:0}
+main{flex:1;overflow:auto;padding:28px 40px}
+footer{border-top:1px solid var(--ln);padding:12px 40px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer:empty{display:none}
+footer .note{color:var(--mu);font-size:14px;flex:1;min-width:200px;text-align:right}
+h1{font-size:28px;line-height:1.25;font-weight:650;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:18px;font-weight:650}
+.lead{font-size:18px;margin-top:8px;max-width:68ch;text-wrap:pretty}
+.mu{color:var(--mu)}.small{font-size:14px}
+button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--ln2);border-radius:8px;min-height:42px;padding:8px 18px;cursor:pointer}
+button:hover{background:var(--panel)}
+button.primary{background:var(--ac);border-color:var(--ac);color:var(--ac-fg);font-weight:650}
+button:disabled{cursor:default;color:var(--mu);border-style:dashed;background:transparent}
+button.link{border:0;background:none;color:var(--ac);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:32px;text-align:left}
+button:focus-visible,input:focus-visible,summary:focus-visible,.drop:focus-within{outline:3px solid var(--ac);outline-offset:2px}
+.example{display:inline-block;border:1px dashed var(--ln2);border-radius:6px;padding:0 7px;font-size:13px;color:var(--mu);vertical-align:middle;white-space:nowrap}
+.col{max-width:640px;margin:0 auto}
+/* 1 choose */
+.drop{border:2px dashed var(--ln2);border-radius:14px;padding:44px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.drop.over{background:var(--ac-soft);border-color:var(--ac)}
+.recent{margin-top:28px}
+.recent h2{font-size:14px;color:var(--mu);font-weight:600;margin-bottom:6px}
+.recent ul{list-style:none}
+.recent button{width:100%;display:flex;gap:6px 16px;justify-content:space-between;flex-wrap:wrap;text-align:left;border:0;border-top:1px solid var(--ln);border-radius:0;padding:10px 6px}
+.recent .path{display:block;color:var(--mu);font-size:14px;overflow-wrap:anywhere}
+/* 2 questions */
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:13px 0;border-top:1px solid var(--ln);border-inline:0;border-bottom:0}
+.q:first-of-type{margin-top:16px}
+.q h2{font-size:16px}
+.q .lose{color:var(--mu);font-size:14px}
+.opts{display:flex;flex-direction:column;gap:4px}
+label.opt{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:26px}
+label.opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--ac);flex:none}
+/* 3 working */
+.bar{height:14px;border-radius:7px;background:var(--panel);border:1px solid var(--ln2);overflow:hidden;margin:20px 0 8px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.found{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.found div{background:var(--panel);border-radius:10px;padding:14px 16px}
+.found b{display:block;font-size:30px;font-weight:650;line-height:1.2}
+.log{margin-top:14px;background:var(--panel);border-radius:8px;padding:10px 14px;font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;max-height:150px;overflow:auto}
+/* 4 result: one small block per address */
+.tiles{display:flex;flex-wrap:wrap;gap:4px;margin:24px 0 10px}
+.tile{width:20px;height:20px;border-radius:5px;display:grid;place-items:center}
+.tile svg{width:12px;height:12px}
+.t-ok{background:var(--ok);color:var(--bg)}
+.t-old{background:var(--panel);border:1px solid var(--ln2);color:var(--mu)}
+.t-none{border:2px dashed var(--ln2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none}
+.legend li{display:flex;gap:8px;align-items:center}
+.legend .tile{flex:none}
+.facts{margin-top:22px;border-top:1px solid var(--ln);padding-top:14px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.notice{background:var(--panel);border-radius:8px;padding:12px 14px;margin-top:14px}
+/* 5 needs you */
+.groups{list-style:none;margin-top:18px}
+.groups>li{border-top:1px solid var(--ln)}
+details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:2px 14px;padding:14px 4px;align-items:start}
+details>summary::-webkit-details-marker{display:none}
+summary .n{font-size:24px;font-weight:650;line-height:1.2;text-align:right}
+summary .what{font-weight:600}
+summary .next{display:block;color:var(--mu);font-size:14px;font-weight:400}
+summary .show{color:var(--ac);font-size:14px;white-space:nowrap}
+summary .show::after{content:"Show"}
+details[open] summary .show::after{content:"Hide"}
+.share{display:block;height:5px;border-radius:3px;background:var(--warn);margin-top:8px}
+.inside{padding:0 4px 16px 82px}
+.inside ul{list-style:none}
+.inside li{padding:3px 0;overflow-wrap:anywhere}
+code,.fn{font-family:ui-monospace,monospace;font-size:14px}
+/* function */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+.pane{border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.pane h2{font-size:15px;background:var(--panel);padding:8px 14px}
+.pane h2 span{display:block;font-weight:400;font-size:13px;color:var(--mu);overflow-wrap:anywhere}
+.pane ol{list-style:none;padding:8px 0;font:12.5px/1.65 ui-monospace,monospace}
+.pane li{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 10px 0 26px;text-indent:-16px}
+.why{background:var(--warn-soft);border-radius:10px;padding:12px 16px;margin-top:14px}
+/* 6 map */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:20px}
+.part{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-color:var(--ln);border-radius:12px;padding:14px}
+.part .head{display:flex;gap:12px;align-items:center}
+.part strong{font-size:17px;font-weight:650;line-height:1.25}
+.ring{width:44px;height:44px;flex:none}
+.ring .back{fill:none;stroke:var(--ln);stroke-width:5}
+.ring .done{fill:none;stroke:var(--ac);stroke-width:5}
+.near{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px;align-items:start}
+.near h2{font-size:15px;color:var(--mu);border-bottom:2px solid var(--ln);padding-bottom:6px;margin-bottom:10px}
+.near .part{width:100%;margin-bottom:10px}
+.near .sel{border:2px solid var(--ac);background:var(--ac-soft);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+/* prototype controls, not part of the app */
+.proto{height:40px;display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mu);width:min(1000px,100vw);padding:0 12px;white-space:nowrap;overflow-x:auto}
+.proto select,.proto button{font:13px system-ui,sans-serif;min-height:26px;padding:1px 8px;color:var(--fg);background:var(--bg);border:1px solid var(--ln2);border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){main{padding:22px 24px}footer{padding:12px 24px}h1{font-size:25px}.q{padding:8px 0}.q:first-of-type{margin-top:12px}}
+@media(max-width:700px){.q,.pair,.near,.found{grid-template-columns:1fr}.inside{padding-left:4px}}
+</style>
+</head>
+<body>
+<div class="window">
+  <header id="head"></header>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<div class="proto" role="group" aria-label="Prototype controls, not part of the app">
+  <span>Prototype only:</span>
+  <label>Screen <select id="pScreen">
+    <option value="choose">1 Choose folder</option><option value="before">2 Before we start</option>
+    <option value="working">3 Working</option><option value="result">4 Result</option>
+    <option value="needs">5 What needs you</option><option value="fn">5 One function</option>
+    <option value="map">6 Map</option><option value="part">6 One part</option></select></label>
+  <label>Result <select id="pResult">
+    <option value="none">No address works yet (measured)</option><option value="good">Good (example)</option></select></label>
+  <button id="pTheme" type="button">Light / dark</button>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const state = {screen:'choose', result:'none', part:'web', open:null, pct:44, details:false, stopping:false, note:''};
+
+const ICON = {
+  check:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+  old:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" stroke="currentColor" stroke-width="2.4"/></svg>'
+};
+
+/* Parts and their links follow the eShopOnWeb project references. Counts per part are example numbers. */
+const PARTS = {
+  web:  {name:'Shop website',        dir:'src/Web',            total:196, done:9, good:112, uses:['core','data','admin','host']},
+  api:  {name:'Web API',             dir:'src/PublicApi',      total:121, done:0, good:74,  uses:['core','data','host']},
+  core: {name:'Business rules',      dir:'src/ApplicationCore',total:90,  done:7, good:71,  uses:['shared']},
+  data: {name:'Database access',     dir:'src/Infrastructure', total:40,  done:2, good:22,  uses:['core']},
+  admin:{name:'Admin screens',       dir:'src/BlazorAdmin',    total:22,  done:1, good:4,   uses:['shared']},
+  shared:{name:'Shared definitions', dir:'src/BlazorShared',   total:6,   done:0, good:5,   uses:[]},
+  host: {name:'Hosting settings',    dir:'src/eShopWeb.AspireServiceDefaults', total:6, done:0, good:2, uses:[]}
+};
+
+/* Measured, docs/results/phase1.md, eShopOnWeb: 181+110+96+33+23+8+5 = 456, plus 6 to check. */
+const GROUPS = [
+  [181,'The converter has no rule for this kind of code yet','Next: let an AI try these, or write them by hand.',['GetCurrentUserEndpoint.ExecuteAsync','LogoutEndpoint.HandleAsync','OrderService.CreateOrderAsync','BasketService.DeleteBasketAsync']],
+  [110,'They use a type that has no Rust match','Next: choose or write the Rust type once. Many functions can share it.',['UserContextEnrichmentMiddleware.InvokeAsync','ServiceDefaultsExtensions.ConfigureOpenTelemetry']],
+  [96,'They replace or extend behaviour of a parent class','Next: write these by hand, from the old code beside them.',['Basket.AddItem','CatalogBrand.CatalogBrand','Buyer.PaymentMethods','ErrorDetails.ToString']],
+  [33,'They need services the app creates at start-up','Next: these wait for a converter update. You can write them by hand now.',['GetMyOrdersHandler.Handle','CatalogViewModelService.GetCatalogItems','BasketViewModelService.CreateBasketForUser']],
+  [23,'Not converted, and the tool did not record why','Next: open one and compare. Report it if it looks simple.',[]],
+  [8,'Start-up and helper script code','Next: check how your new app should start, then write these.',['RunAsync','FormatElapsed','ParseTestSummary']],
+  [6,'Converted, but please check them','Next: read old and new side by side, then accept or edit.',['Address.Address','ClaimValue.ClaimValue','ICatalogItemService.Create']],
+  [5,'Database code','Next: these wait for database support. Your database is not changed.',['CatalogContext.OnModelCreating','BasketQueryService.CountTotalBasketItems']]
+];
+
+const OLD = ['public async','    ValueTask<IEnumerable<OrderViewModel>>','    Handle(GetMyOrders request,','        CancellationToken cancellationToken)','{','    var specification = new','        CustomerOrdersSpecification(','            request.UserName);','    var orders = await','        _orderRepository.ListAsync(','            specification,','            cancellationToken);','','    return orders.Select(o =>','        new OrderViewModel','        {','            OrderDate = o.OrderDate,','            OrderNumber = o.Id,','            ShippingAddress = o.ShipToAddress,','            Total = o.Total()','        });','}'];
+const NEW = ['pub async fn Handle(','    &self,','    request: GetMyOrders,',') -> AppResult<Vec<OrderViewModel>>','{','    // Not written yet. Calling it','    // stops with "not converted".','    unimplemented!()','}'];
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const btn = (label, go, cls='') => `<button type="button" class="${cls}" data-go="${go}">${label}</button>`;
+const ex = '<span class="example">example numbers</span>';
+
+function ring(done,total){
+  const r=18, c=2*Math.PI*r, f=total?done/total:0;
+  return `<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="back" cx="22" cy="22" r="${r}"/>${f?`<circle class="done" cx="22" cy="22" r="${r}" stroke-dasharray="${f*c} ${c}" transform="rotate(-90 22 22)"/>`:''}</svg>`;
+}
+const count = p => `${state.result==='good'?p.good:p.done} of ${p.total} converted`;
+const card = id => { const p=PARTS[id]; return `<button type="button" class="part" data-part="${id}"><span class="head">${ring(state.result==='good'?p.good:p.done,p.total)}<strong>${p.name}</strong></span><span class="small mu">${count(p)}</span></button>`; };
+
+function tiles(ok, old, none){
+  const t=(cls,icon,n)=>Array.from({length:n},()=>`<span class="tile ${cls}">${icon}</span>`).join('');
+  const label = none ? `${none} addresses, none ready` : `${ok} addresses use the new code, ${old} use your old app`;
+  return `<div class="tiles" role="img" aria-label="${label}">${t('t-ok',ICON.check,ok)}${t('t-old',ICON.old,old)}${t('t-none','',none)}</div>`;
+}
+
+const screens = {
+  choose: () => ({
+    back:null, proj:'',
+    main:`<div class="col"><div class="drop" id="drop"><h1 tabindex="-1">Choose the folder of your app</h1>
+      <p class="mu">Drop it here, or</p>${btn('Choose folder','before','primary')}</div>
+      <section class="recent"><h2>Recent <span class="example">example</span></h2><ul>
+      ${[['eShopOnWeb','~/Projects/eShopOnWeb','0 of 26 addresses ready'],['Conduit sample','~/Projects/aspnetcore-realworld-example-app','0 of 19 addresses ready'],['CleanArchitecture','~/Projects/CleanArchitecture','Not converted yet']]
+        .map(r=>`<li><button type="button" data-go="${r[0]==='eShopOnWeb'?'result':'before'}"><span><b>${r[0]}</b><span class="path">${r[1]}</span></span><span class="mu small">${r[2]}</span></button></li>`).join('')}
+      </ul></section></div>`, foot:''
+  }),
+
+  before: () => {
+    const q=(title,lose,opts)=>`<fieldset class="q"><legend class="sr">${title}</legend><div><h2 aria-hidden="true">${title}</h2><p class="lose">${lose}</p></div><div class="opts">${opts}</div></fieldset>`;
+    const o=(type,name,text,on)=>`<label class="opt"><input type="${type}" name="${name}" ${on?'checked':''}> <span>${text}</span></label>`;
+    return {back:'choose', proj:'eShopOnWeb · ~/Projects/eShopOnWeb',
+    main:`<h1 tabindex="-1">Before we start</h1><p class="mu">Everything already has a safe answer. You can just press Start.</p>
+     ${q('This folder holds two apps','If you leave it, both are converted.',o('radio','app','Both of them',true)+o('radio','app','Only the shop website (Web)')+o('radio','app','Only the web API (PublicApi)'))}
+     ${q('May we run your old app, locked in, on this computer?','If not, nothing can be compared, so nothing is marked proven.',o('checkbox','run','Yes, build and run a copy of my old app'))}
+     ${q('Which database may we test with?','Never your live one. With made-up data, the proof is weaker.',o('radio','db','An empty test database that we create',true)+o('radio','db','My own test copy (choose it)'))}
+     ${q('Which AI may help?','Staying on this computer usually means fewer functions converted.',o('radio','ai','Only AI on this computer',true)+o('radio','ai','My own online key, with a spending limit. Your code is sent to that provider.'))}
+     ${q('May we download the missing tools? <span class="example">example</span>','If not, the steps that need them are skipped and named.',o('checkbox','dl','Yes: .NET SDK (220 MB), test database (150 MB)'))}`,
+    foot:`${btn('Start','working','primary')}<span class="note">Your folder is not changed. The new app goes to <b>~/Projects/eShopOnWeb-rs</b></span>`};
+  },
+
+  working: () => {
+    const done=Math.round(481*state.pct/100);
+    return {back:null, proj:'eShopOnWeb · ~/Projects/eShopOnWeb',
+    main:`<div class="col"><p class="mu">Step 4 of 6 ${ex}</p><h1 tabindex="-1">Converting your code to Rust</h1>
+     <p class="lead">Now: the list of catalog items in your web API</p>
+     <div class="bar" role="progressbar" aria-label="Functions looked at" aria-valuemin="0" aria-valuemax="481" aria-valuenow="${done}"><i style="width:${state.pct}%"></i></div>
+     <p><b>${done} of 481</b> functions looked at</p>
+     <div class="found"><div><b>26</b>web addresses found</div><div><b>7</b>database tables found</div><div><b>${Math.round(19*state.pct/100)}</b>functions converted so far</div></div>
+     <p style="margin-top:20px"><button type="button" class="link" data-act="details" aria-expanded="${state.details}">${state.details?'Hide details':'Show details'}</button></p>
+     ${state.details?`<div class="log" tabindex="0" aria-label="Details">read    src/PublicApi  done\ngraph   26 addresses, 7 tables\nconvert CatalogBrandListEndpoint.ExecuteAsync\nconvert CatalogItemListPagedEndpoint.ExecuteAsync\n(example lines)</div>`:''}
+     ${state.stopping?`<div class="notice" role="alert"><b>Stop converting?</b> You get a result for what is done so far.<div class="acts" style="margin-top:10px">${btn('Stop converting','result')}<button type="button" data-act="keep">Keep going</button></div></div>`:''}</div>`,
+    foot:`<button type="button" data-act="stop">Stop</button><span class="note">You will not be asked anything until it is done.</span>`};
+  },
+
+  result: () => {
+    const good=state.result==='good';
+    const head = good
+      ? `<p>${ex}</p><h1 tabindex="-1">Your new app is ready.</h1><p class="lead">12 of 26 addresses use the new Rust code, 14 are still answered by your old app.</p>${tiles(12,14,0)}
+         <ul class="legend"><li><span class="tile t-ok">${ICON.check}</span> New code, proven the same (12)</li><li><span class="tile t-old">${ICON.old}</span> Old app answers (14)</li></ul>
+         <div class="facts"><p>Proven means: old and new gave the same answers on the 340 requests we tried.</p></div>`
+      : `<h1 tabindex="-1">Your new app builds, but no address works yet.</h1><p class="lead">0 of 26 addresses answer. Keep using your old app. It was not changed.</p>${tiles(0,0,26)}
+         <ul class="legend"><li><span class="tile t-none"></span> Not ready: answers "not converted" (26)</li></ul>
+         <div class="facts"><p><b>25</b> of 481 functions have new code that builds (6 of them need a check). <b>456</b> are left for you. None is proven yet.</p>
+         <p class="mu">The biggest cause: the converter has no rule yet for that code (181).</p></div>`;
+    const acts = good
+      ? btn('Run the app','run','primary')+btn('See what needs you','needs')+btn('Open the folder','folder')
+      : btn('See what needs you','needs','primary')+btn('Open the folder','folder')+'<button type="button" disabled aria-describedby="whyrun">Run the app</button>';
+    return {back:null, proj:'eShopOnWeb · ~/Projects/eShopOnWeb',
+    main:`<div class="col">${head}<div class="acts">${acts}</div>
+     ${good?'':'<p class="small mu" id="whyrun" style="margin-top:8px">Run is off: there is nothing to try until one address is ready.</p>'}
+     ${state.note?`<p class="notice" role="status">${state.note}</p>`:''}
+     <p style="margin-top:14px">${btn('See how your app is laid out','map','link')}</p></div>`, foot:''};
+  },
+
+  needs: () => {
+    const good=state.result==='good';
+    const list = good ? [
+      [9,'They need a test key for an outside service','Next: add the key and run again. Until then your old app answers.',['PaymentClient.ChargeAsync','MailSender.SendAsync']],
+      [5,'New and old gave a different answer','Next: read old and new side by side.',['GetMyOrdersHandler.Handle']]
+    ] : GROUPS;
+    const max=list[0][0];
+    return {back:'result', proj:'eShopOnWeb · ~/Projects/eShopOnWeb',
+    main:`<h1 tabindex="-1">What needs you</h1>
+     <p class="lead">${good?`14 addresses still use your old app. ${ex}`:'456 functions are not converted and 6 need a check. Biggest cause first.'}</p>
+     <ul class="groups">${list.map(([n,what,next,names],i)=>`<li><details ${state.open===i?'open':''} data-i="${i}"><summary>
+       <span class="n">${n}</span><span><span class="what">${what}</span><span class="next">${next}</span><span class="share" style="width:${Math.max(2,n/max*100)}%" aria-hidden="true"></span></span><span class="show" aria-hidden="true"></span></summary>
+       <div class="inside">${names.length?`<p class="small mu">Some of them:</p><ul>${names.map(x=>x==='GetMyOrdersHandler.Handle'?`<li>${btn('Compare old and new: <span class="fn">'+x+'</span>','fn')}</li>`:`<li class="fn">${x}</li>`).join('')}</ul>`:'<p class="small mu">The full list is in the report, in your new folder.</p>'}</div></details></li>`).join('')}</ul>`,
+    foot:''};
+  },
+
+  fn: () => {
+    const good=state.result==='good';
+    const pane=(title,file,lines)=>`<section class="pane" aria-label="${title}"><h2>${title}<span>${file.replace(/\//g,'/<wbr>')}</span></h2><ol>${lines.map(l=>`<li>${esc(l)||' '}</li>`).join('')}</ol></section>`;
+    return {back:'needs', proj:'eShopOnWeb · ~/Projects/eShopOnWeb',
+    main:`<h1 tabindex="-1">Get my orders</h1><p class="mu"><span class="fn">GetMyOrdersHandler.Handle</span>, in the shop website</p>
+     <div class="why"><b>${good?'Why it stays on the old app:':'Why it is not converted:'}</b> ${good?'new and old gave a different order total. <span class="example">example</span>':'it needs the order store, a service your app creates at start-up. The converter cannot do that yet.'}<br><b>Next:</b> write the Rust body on the right, then run again.</div>
+     <div class="pair">${pane('Old code (C#)','src/Web/Features/MyOrders/GetMyOrdersHandler.cs',OLD)}${pane(good?'New code (Rust), example':'New code (Rust): not written yet','src/src/Web/Features/MyOrders/GetMyOrdersHandler.rs',good?NEW.slice(0,5).concat(['    let orders = self.orders.list(&request).await?;','    Ok(orders.iter().map(view).collect())','}']):NEW)}</div>
+     ${state.note?`<p class="notice" role="status">${state.note}</p>`:''}`,
+    foot:btn('Open in my editor','editor','primary')};
+  },
+
+  map: () => ({
+    back:'result', proj:'eShopOnWeb · ~/Projects/eShopOnWeb',
+    main:`<h1 tabindex="-1">The parts of your app</h1><p class="mu">Pick a part to see what it uses and what uses it. Each ring shows how much is converted. <span class="example">example counts per part</span></p>
+     <div class="grid">${Object.keys(PARTS).map(card).join('')}</div>
+     <p style="margin-top:20px">${btn('Open the complete graph','graph','link')}</p>${state.note?`<p class="notice" role="status">${state.note}</p>`:''}`, foot:''
+  }),
+
+  part: () => {
+    const id=state.part, p=PARTS[id];
+    const usedBy=Object.keys(PARTS).filter(k=>PARTS[k].uses.includes(id));
+    const list=a=>a.length?a.map(card).join(''):'<p class="mu">Nothing</p>';
+    return {back:'map', proj:'eShopOnWeb · ~/Projects/eShopOnWeb',
+    main:`<h1 tabindex="-1">${p.name}</h1><p class="mu">Folder <code>${p.dir}</code></p>
+     <div class="near"><section><h2>Used by</h2>${list(usedBy)}</section>
+     <section><h2>This part</h2><div class="sel">${ring(state.result==='good'?p.good:p.done,p.total)}<b>${p.name}</b><span>${count(p)}</span><span class="small mu">example counts</span>${btn('See what needs you','needs')}</div></section>
+     <section><h2>Uses</h2>${list(p.uses)}</section></div>`, foot:''};
+  }
+};
+
+function render(focus){
+  const s=screens[state.screen]();
+  $('#head').innerHTML = (s.back?`<button type="button" data-go="${s.back}" aria-label="Back"><span aria-hidden="true">&#8249; </span>Back</button>`:'<span class="app">CodeConverter</span>')
+    + (state.screen==='result'?'<button type="button" class="link" data-go="choose">Convert another folder</button>':'')
+    + `<span class="proj">${s.proj}</span>`;
+  $('#main').innerHTML=s.main;
+  $('#foot').innerHTML=s.foot;
+  $('#pScreen').value=state.screen;
+  $('#pResult').value=state.result;
+  if(focus){ $('#main').scrollTop=0; const h=$('#main h1'); if(h) h.focus({preventScroll:true}); }
+}
+
+function go(to){
+  const notes={run:'In the real app this starts your new app and shows its address, for example http://127.0.0.1:5080.',
+    folder:'In the real app this opens ~/Projects/eShopOnWeb-rs.',
+    editor:'In the real app this opens both files in your editor.',
+    graph:'In the real app this opens the complete graph file in your browser.'};
+  if(notes[to]){ state.note=notes[to]; render(false); $('.notice').scrollIntoView({block:'nearest'}); return; }
+  if(to==='working'){ state.pct=44; state.details=false; state.stopping=false; }
+  if(to==='needs') state.open=state.screen==='fn' ? (state.result==='good'?1:3) : null;
+  state.note=''; state.screen=to; render(true);
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.go) go(b.dataset.go);
+  else if(b.dataset.part){ state.part=b.dataset.part; go('part'); }
+  else if(b.dataset.act){
+    const a=b.dataset.act;
+    if(a==='details') state.details=!state.details;
+    state.stopping = a==='stop' ? true : a==='keep' ? false : state.stopping;
+    render(false);
+    (a==='stop' ? $('.notice button') : a==='keep' ? $('[data-act=stop]') : $('[data-act=details]')).focus();
+  }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const b=$('#head button[aria-label=Back]'); if(b) b.click(); } });
+document.addEventListener('toggle',e=>{ const d=e.target; if(d.dataset&&d.dataset.i!==undefined){ if(d.open) state.open=+d.dataset.i; else if(state.open===+d.dataset.i) state.open=null; } },true);
+for(const type of ['dragover','dragleave','drop']) document.addEventListener(type,e=>{
+  e.preventDefault(); const d=$('#drop'); if(!d) return;
+  d.classList.toggle('over',type==='dragover');
+  if(type==='drop') go('before');
+});
+/* the progress moves only while the working screen is shown, then the result opens */
+setInterval(()=>{
+  if(state.screen!=='working'||state.stopping||document.hidden) return;
+  state.pct+=2;
+  if(state.pct>=100){ go('result'); return; }
+  const f=document.activeElement, key=f&&f.dataset.act;
+  render(false); if(key) $(`[data-act=${key}]`).focus();
+},1200);
+
+$('#pScreen').onchange=e=>{ state.open=null; state.note=''; state.screen=e.target.value; render(false); };
+$('#pResult').onchange=e=>{ state.result=e.target.value; state.open=null; render(false); };
+const root=document.documentElement;
+root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+$('#pTheme').onclick=()=>{ root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'; };
+render(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+source: crates/conv-backend/src/rustgen/tests.rs
+expression: "text_of(&files, \"src/main.rs\")"
+---
+#![allow(dead_code, unused_imports, unused_variables, unused_mut, clippy::new_without_default, clippy::new_ret_no_self)]
+
+mod conv_front;
+mod conv_routes;
+mod conv_runtime;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Controllers;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Dtos;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Errors;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Features;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Models;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Services;
+
+const CONV_PORT: u16 = 5000;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    tracing_subscriber::fmt::init();
+    let addr = std::env::var("ADDR").unwrap_or_else(|_| format!("127.0.0.1:{CONV_PORT}"));
+    let listener = tokio::net::TcpListener::bind(&addr).await?;
+    let local = listener.local_addr()?;
+    println!("Listening on http://{local}. 127.0.0.1 is this computer only; ADDR sets another address.");
+    let router = conv_front::front(conv_routes::router(), local)?;
+    axum::serve(listener, router).await?;
+    Ok(())
+}

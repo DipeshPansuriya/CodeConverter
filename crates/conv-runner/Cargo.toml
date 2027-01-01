@@ -1,0 +1,27 @@
+[package]
+name = "conv-runner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+conv-core.workspace = true
+conv-backend.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tree-sitter.workspace = true
+tree-sitter-c-sharp.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+# `Port::unchecked`, for the reviewer's tests of the box only.
+review = []
+
+[[example]]
+name = "boxrun"
+required-features = ["review"]

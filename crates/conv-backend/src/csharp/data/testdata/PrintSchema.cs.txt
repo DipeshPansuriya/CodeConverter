@@ -1,0 +1,13 @@
+// Prints the schema EF makes for Planted.cs on the three providers. No database is opened.
+using Microsoft.EntityFrameworkCore;
+using Planted;
+
+var outDir = args[0];
+foreach (var (name, options) in new (string, DbContextOptions<Shop>)[] {
+    ("sqlite", new DbContextOptionsBuilder<Shop>().UseSqlite("Data Source=:memory:").Options),
+    ("postgres", new DbContextOptionsBuilder<Shop>().UseNpgsql("Host=x").Options),
+    ("sqlserver", new DbContextOptionsBuilder<Shop>().UseSqlServer("Server=x").Options) })
+{
+    using var db = new Shop(options);
+    File.WriteAllText(Path.Combine(outDir, $"schema-{name}.sql"), db.Database.GenerateCreateScript());
+}

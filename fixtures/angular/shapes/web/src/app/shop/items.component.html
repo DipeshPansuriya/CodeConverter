@@ -1,0 +1,20 @@
+@if (rows.length) {
+  <ul>
+    @for (row of rows; track row.id) {
+      <li [shopMark]="row.sale">{{ row.price | money }}</li>
+    } @empty {
+      <li>None</li>
+    }
+  </ul>
+} @else {
+  <p>Loading</p>
+}
+@switch (state) {
+  @case ('new') { <b>new</b> }
+  @default { <i>old</i> }
+}
+@defer (on viewport) {
+  <p>later</p>
+} @placeholder {
+  <p>soon</p>
+}

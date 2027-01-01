@@ -1,0 +1,24 @@
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b2130;--mu:#535c6d;--box:#f6f7f9;--ln:#c9ced8;--hi:#2f46c8;--rv:#8a5300}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--fg:#e8eaf0;--mu:#a7b0c2;--box:#1c212c;--ln:#3b4355;--hi:#9aa8ff;--rv:#f0bd5c}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:20px auto;max-width:1040px;padding:0 16px}
+h1{font-size:20px;margin:0 0 8px}h2{font-size:18px;margin:18px 0 6px;overflow-wrap:anywhere}h3{font-size:15px;margin:14px 0 4px}
+p{margin:6px 0}a{color:var(--hi)}a:focus-visible,button:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+nav a{display:inline-block;margin:0 14px 4px 0;padding:2px 0;text-decoration:none}
+nav a[aria-current]{font-weight:700;border-bottom:3px solid var(--hi)}
+.mu{color:var(--mu)}.scroll{overflow-x:auto}
+.s-converted{color:var(--hi)}.s-needs_review,.s-manual{color:var(--rv)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{border:1px solid var(--ln);border-radius:14px;background:var(--box);padding:10px 14px;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px}.card ul,ul.plain{list-style:none;margin:0;padding:0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+@media(max-width:720px){.flow{grid-template-columns:1fr}}
+li.guess>a,li.guess>span.name{border-bottom:2px dashed var(--mu)}
+li.unknown{border-left:3px dotted var(--rv);padding-left:6px}
+input{font:inherit;padding:5px 8px;width:min(360px,100%);border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--fg)}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--ln);padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:break-word}table.loose td+td{overflow-wrap:anywhere}
+button{font:inherit;padding:4px 14px;margin:8px 0;border:1px solid var(--ln);border-radius:6px;background:var(--box);color:var(--fg);cursor:pointer}
+a.tile{color:var(--fg);text-decoration:none;display:block}a.tile:hover{border-color:var(--hi)}
+.card.here{border-color:var(--hi)}
+progress{width:100%;height:8px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:var(--ln)}
+progress::-webkit-progress-bar{background:var(--ln)}progress::-webkit-progress-value{background:var(--hi)}progress::-moz-progress-bar{background:var(--hi)}
+details{display:inline-block;vertical-align:top}summary{cursor:pointer;color:var(--hi)}

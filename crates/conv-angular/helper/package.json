@@ -1,0 +1,9 @@
+{
+  "name": "conv-angular-helper",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "compiler21": "npm:@angular/compiler@21.2.20",
+    "compiler22": "npm:@angular/compiler@22.3.4"
+  }
+}

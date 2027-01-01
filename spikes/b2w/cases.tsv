@@ -1,0 +1,71 @@
+AddOne	Shop	List<int>	add one row; count and new id come back
+AddGraph	Shop	List<int>	add a parent with children by navigation; ids and foreign keys fixed up in the objects
+AddNewParent	Shop	List<int>	new child that brings a new parent: parent is inserted first
+AddMany	Shop	List<int>	three rows at once: ids follow the order of adding
+AddMixedKinds	Shop	List<int>	rows of several tables added in an unhelpful order: EF sorts by dependency
+JoinAddRemove	Shop	int	join rows added and removed in one save (RealWorld article edit)
+ChangeOne	Shop	int	one changed column: only that column is written
+ChangeNothing	Shop	int	nothing changed: no statement, 0
+AssignSame	Shop	int	a column assigned the value it has: no statement
+ChangeAndBack	Shop	int	changed and changed back before the save: no statement
+SetNull	Shop	int	a nullable column set to null
+MoveByNavigation	Shop	List<int>	foreign key changed by assigning the navigation
+RemoveOne	Shop	int	remove one loaded row
+CascadeByDatabase	Shop	int	parent removed, children not loaded: the database cascades, count is 1
+CascadeLoaded	Shop	int	parent removed with children loaded: EF deletes the children first and counts them
+CascadeByClient	Shop	int	ClientCascade with children loaded: only EF deletes them
+CascadeClientNotLoaded	Shop	int	ClientCascade with children not loaded: the database refuses
+OptionalChildrenSetNull	Shop	int	optional relation: loaded children get null before the parent is deleted
+RestrictedDelete	Shop	int	Restrict: deleting a parent that has rows fails
+RestrictedDeleteLoaded	Shop	int	Restrict with the children loaded: EF itself refuses
+OrphanRemoved	Shop	int	required child taken out of the parent list: EF deletes it
+ChildWithoutParent	Shop	int	required child with no parent set
+ForeignKeyViolation	Shop	int	foreign key to a row that does not exist
+RemoveThenAddSameKey	Shop	int	remove a join row and add one with the same key in one save
+AddSameKeyTwice	Shop	int	two new objects with one key: refused at Add, before any statement
+LoadedTwice	Shop	List<string>	one row loaded twice is one object: a change through the first is seen through the second
+QueryAfterChange	Shop	List<string>	tracked query after an unsaved change: filtered by stored values, returns the changed object
+NoTrackingChange	Shop	int	a change to an AsNoTracking object is not saved
+UpdateDetached	Shop	int	Update() on a new object with a key: every column is written
+UpdateMissing	Shop	int	Update() on a key that is not stored
+UpdateWithoutKey	Shop	List<int>	Update() on an object without a key value: it is inserted
+UpdateTracked	Shop	int	Update() on a tracked unchanged object: every column is written
+AttachThenChange	Shop	int	Attach() then change: only the changed column, without a read
+TwoSaves	Shop	List<int>	two saves in one request: the second writes only the later change
+FailHalfway	Shop	int	third insert breaks a unique index: nothing of the save is stored
+SaveAgainAfterFailure	Shop	List<int>	after a caught failure the tracker still holds the changes; drop the bad one and save again
+OtherChangesOtherColumn	Shop	int	another session changes a different column between load and save: it survives
+OtherChangesSameColumn	Shop	int	another session changes the same column: the last write wins
+OtherDeletesThenUpdate	Shop	int	row deleted by another session, then saved: concurrency error
+OtherDeletesThenDelete	Shop	int	row deleted by another session, then removed: concurrency error
+TokenUpdate	Shop	int	concurrency token: the old value is in the WHERE
+TokenConflict	Shop	int	concurrency token changed by another session: refused, their row stays
+TransactionCommit	Shop	List<int>	explicit transaction, two saves, commit
+TransactionRollback	Shop	List<int>	rollback after a save: nothing stored, the object keeps its id
+ThrowAfterSave	Shop	int	exception after a save inside a transaction: rolled back by dispose
+ReadAfterSaveInTransaction	Shop	List<int>	a read inside the transaction sees the saved row
+FailInsideTransaction	Shop	int	a failed save inside a transaction undoes only itself; earlier work can be committed
+BulkUpdate	Shop	List<string>	ExecuteUpdate writes at once and does not touch loaded objects
+BulkDelete	Shop	int	ExecuteDelete: database cascade applies, count is of the named table
+DefaultsFromDatabase	Shop	Gadget	values the database makes are read back into the object
+DefaultOverridden	Shop	Gadget	given values win over defaults; 0 counts as not given
+ComputedAfterUpdate	Shop	List<int>	computed column is read again after an update
+TooLong	Shop	int	text longer than the column: SQLite stores it, PostgreSQL refuses
+DecimalRounding	Shop	Sample	more decimals than the column: the object keeps them, the engine decides what is stored
+DecimalScale	Shop	int	1.50 against stored 1.5 is no change
+DateUtc	Shop	Sample	a UTC date with ticks, with and without a converter
+DateUnspecified	Shop	int	a date with no kind: SQLite stores it, PostgreSQL refuses
+NullAndEmpty	Shop	List<int>	null and empty text stay different
+NonLatin	Shop	Sample	non-Latin text, emoji, quotes and trailing spaces
+OverrideSaves	Conduit	List<int>	a save through an overriding context that succeeds
+UniqueMapped	Conduit	int	unique violation becomes the app error with the field name from the message
+UniqueMappedOnUpdate	Conduit	int	the same mapping on an update
+UniqueNotMapped	Conduit	int	a unique index the app does not know: the save error passes through
+AuditAdd	Todo	List<string>	audit interceptor fills created and modified on add
+AuditUpdate	Todo	int	audit on update writes only the modified columns besides the change
+AuditNoChange	Todo	int	nothing changed: the audit writes nothing
+EventBeforeSave	Todo	int	event handled before the save: the handler row is in the same save and count
+EventBeforeSaveFails	Todo	int	handler before the save throws: nothing stored
+EventAfterSave	Order	int	event handled after the save: second save, the first count is returned
+EventAfterSaveFails	Order	int	handler after the save throws: the first save stays stored
+HiLoIds	Catalog	List<int>	UseHiLo: the id is there after Add, before the save

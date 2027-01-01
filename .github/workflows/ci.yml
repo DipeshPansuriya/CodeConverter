@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Same gates as scripts/check.sh; the licence gate runs in its own job below.
+  build-test:
+    name: build-test
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"   # wins over rust-toolchain.toml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.100.1 --profile minimal -c rustfmt,clippy && rustup default 1.100.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts
+        working-directory: crates/conv-angular/helper
+      - name: Fetch the pinned public samples the tests read
+        run: |
+          fetch() {
+            git init -q "fixtures/cache/$1"
+            git -C "fixtures/cache/$1" fetch -q --depth 1 "https://github.com/$2.git" "$3"
+            git -C "fixtures/cache/$1" checkout -q FETCH_HEAD
+          }
+          fetch aspnetcore-realworld-example-app gothinkster/aspnetcore-realworld-example-app 0b3599256ed4acbf839f10d5cc265f09f942135e
+          fetch eShopOnWeb NimblePros/eShopOnWeb 67db98fcad9b428b5eaa82e7b9610bf4538b6cad
+          fetch CleanArchitecture jasontaylordev/CleanArchitecture daf46a6d250f85cf27e0489229f05cd3ccdde891
+      # One test runs the licence gate on a generated project and needs the binary here.
+      - run: cargo install cargo-deny --version 0.22.3 --locked --root ./.tools
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        if: ${{ !cancelled() }}
+      - run: cargo test --workspace --locked
+        if: ${{ !cancelled() }}
+
+  licences:
+    name: licences
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check licenses bans sources
+          arguments: --locked

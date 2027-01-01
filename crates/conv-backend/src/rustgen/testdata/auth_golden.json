@@ -1,0 +1,1895 @@
+{
+  "now_ms": 1798037388643,
+  "key32": "Bw4VHCMqMTg/Rk1UW2JpcHd\u002BhYyTmqGor7a9xMvS2eA=",
+  "key64": "BAcKDRATFhkcHyIlKCsuMTQ3Oj1AQ0ZJTE9SVVhbXmFkZ2ptcHN2eXx/goWIi46RlJeanaCjpqmsr7K1uLu\u002BwQ==",
+  "cases": [
+    {
+      "name": "no header",
+      "path": "/plain/me",
+      "headers": [],
+      "status": 401,
+      "www": "Bearer",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "no header strict",
+      "path": "/strict/me",
+      "headers": [],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "basic scheme",
+      "path": "/plain/me",
+      "headers": [
+        "Basic abc"
+      ],
+      "status": 401,
+      "www": "Bearer",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "bearer alone",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer"
+      ],
+      "status": 401,
+      "www": "Bearer",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "bearer spaces",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer    "
+      ],
+      "status": 401,
+      "www": "Bearer",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "lower case bearer",
+      "path": "/plain/me",
+      "headers": [
+        "bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "upper case bearer",
+      "path": "/plain/me",
+      "headers": [
+        "BEARER eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "token scheme on plain",
+      "path": "/plain/me",
+      "headers": [
+        "Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "token scheme on strict",
+      "path": "/strict/me",
+      "headers": [
+        "Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "token lower on strict",
+      "path": "/strict/me",
+      "headers": [
+        "token   eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "token alone strict",
+      "path": "/strict/me",
+      "headers": [
+        "Token "
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "no scheme",
+      "path": "/plain/me",
+      "headers": [
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "double header",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY",
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "double header strict",
+      "path": "/strict/me",
+      "headers": [
+        "Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY",
+        "Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "two spaces",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "good",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "good (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "alg none",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0."
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg none (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0."
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "alg None",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJOb25lIn0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0."
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg None (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJOb25lIn0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0."
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "alg none with signature",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJub25lIn0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg none with signature (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJub25lIn0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "empty signature",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0."
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "empty signature (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0."
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "alg rs256",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.smJX5O2BPPpofRxGDfdLf_oeNrmzVIkXplI9iN9ODVY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg rs256 (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.smJX5O2BPPpofRxGDfdLf_oeNrmzVIkXplI9iN9ODVY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "alg hs256 lower",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJoczI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.ZgDVMvxMtcPCefWpaIDzsqXnFkwKSmlrqYJzYvKLirI"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg hs256 lower (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJoczI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.ZgDVMvxMtcPCefWpaIDzsqXnFkwKSmlrqYJzYvKLirI"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "alg hs384 short key",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.yWEpiDfxrz31ExjWX2NW6uIcdb6v8n5uguS9uxBIP0eMcAwakrrjPVmDOneCCtGK"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg hs384 short key (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.yWEpiDfxrz31ExjWX2NW6uIcdb6v8n5uguS9uxBIP0eMcAwakrrjPVmDOneCCtGK"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "alg hs512 short key",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.Brvaw7noF5uD85XuBEOl_31YcSStxc7jS0h9KslLHLbmT7RyfiIOVT1mLtpfUmsgMNo2KWH4OpkFmlvDxkWfVg"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg hs512 short key (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.Brvaw7noF5uD85XuBEOl_31YcSStxc7jS0h9KslLHLbmT7RyfiIOVT1mLtpfUmsgMNo2KWH4OpkFmlvDxkWfVg"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "alg missing",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJ0eXAiOiJKV1QifQ.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.IV4O6TyuSaU75EcvyaANm7YpkpansydssqXWuROcmFg"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "alg missing (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJ0eXAiOiJKV1QifQ.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.IV4O6TyuSaU75EcvyaANm7YpkpansydssqXWuROcmFg"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "wrong key",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.gcSsL8ipy6Op_5vWglUQ2n7dzy3Yr5e-zAhjtnIPeCI"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "wrong key (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.gcSsL8ipy6Op_5vWglUQ2n7dzy3Yr5e-zAhjtnIPeCI"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "empty key",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.5vm863gUXDPHqeZENdfQuJj9oFl_gO0r5hZsQ4zAjlU"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "empty key (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.5vm863gUXDPHqeZENdfQuJj9oFl_gO0r5hZsQ4zAjlU"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "changed payload",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MiIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "changed payload (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MiIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "changed signature",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqAY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "changed signature (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqAY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "truncated signature",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQe"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "truncated signature (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQe"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "one dot",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "one dot (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "no dot",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "no dot (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "four parts",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY.x"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "four parts (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY.x"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "five parts",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY.x.y"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "five parts (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY.x.y"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "not base64",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer !!.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "not base64 (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer !!.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "header not json",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eA.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "header not json (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eA.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "payload not json",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bm9wZQ.VrduPadFHeBLgKbrzX8XmabGTTS_KA9B73Sjuq-927s"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "payload not json (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bm9wZQ.VrduPadFHeBLgKbrzX8XmabGTTS_KA9B73Sjuq-927s"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "kid unknown",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsImtpZCI6Inp6In0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.5xLz0Q9L5wCOXb0s6q6LqaLAgWEbfGjfoaPONCMnvMQ"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "kid unknown (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsImtpZCI6Inp6In0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.5xLz0Q9L5wCOXb0s6q6LqaLAgWEbfGjfoaPONCMnvMQ"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "expired",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzMzc4OH0.kWLLUTL0z6yavfcO1z0cpYMD3pG_r7Bm_vurmgx-fB0"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token expired at \u002712/23/2026 13:49:48\u0027\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "expired (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzMzc4OH0.kWLLUTL0z6yavfcO1z0cpYMD3pG_r7Bm_vurmgx-fB0"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "expired within 5 min",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzNzMyOH0.ECtqCMTx5N-E2Ejp5-GgvjhWRMxgP0AktqAwM3HlBV8"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798037328\u0022]]}"
+    },
+    {
+      "name": "expired within 5 min (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzNzMyOH0.ECtqCMTx5N-E2Ejp5-GgvjhWRMxgP0AktqAwM3HlBV8"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "expired past 5 min",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzNjk4OH0.l7zUB0K_vWHa7HzU-8GmEGkTUQ_vDMV2JE6aM8fXedA"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token expired at \u002712/23/2026 14:43:08\u0027\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "expired past 5 min (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzNjk4OH0.l7zUB0K_vWHa7HzU-8GmEGkTUQ_vDMV2JE6aM8fXedA"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "no exp",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSJ9.3QvORFpG8xwTCMJ7Wwv7UvCBief1eQyaZ34Zxq4QJaw"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token has no expiration\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "no exp (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSJ9.3QvORFpG8xwTCMJ7Wwv7UvCBief1eQyaZ34Zxq4QJaw"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "nbf future",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmJmIjoxNzk4MDQwMzg4fQ.GU1xi70mOaT9EnnZgL2J-Qx6RbCb-Bdechtr39TmAfE"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token is not valid before \u002712/23/2026 15:39:48\u0027\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "nbf future (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmJmIjoxNzk4MDQwMzg4fQ.GU1xi70mOaT9EnnZgL2J-Qx6RbCb-Bdechtr39TmAfE"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "nbf within skew",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmJmIjoxNzk4MDM3NDg4fQ.qvmbc5-mNWpl4GHL33qtnTW5VY87VM7DFkBjRnNzQN8"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022nbf\u0022,\u00221798037488\u0022]]}"
+    },
+    {
+      "name": "nbf within skew (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmJmIjoxNzk4MDM3NDg4fQ.qvmbc5-mNWpl4GHL33qtnTW5VY87VM7DFkBjRnNzQN8"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "nbf after exp",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmJmIjoxNzk4MDQ0NTg4fQ.M_cdCs0E-j2W3cTD4zUnyLWO_cbvlH8Z_vhjgzTRNDo"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token lifetime is invalid; NotBefore: \u002712/23/2026 16:49:48\u0027, Expires: \u002712/23/2026 15:49:48\u0027\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "nbf after exp (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmJmIjoxNzk4MDQ0NTg4fQ.M_cdCs0E-j2W3cTD4zUnyLWO_cbvlH8Z_vhjgzTRNDo"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "iat future",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwiaWF0IjoxNzk4MDQ2Mzg4fQ.xW8Iu_rwAoUy5zY6IxFVEOMz14ijrI-AmBhsQD11-eM"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022iat\u0022,\u00221798046388\u0022]]}"
+    },
+    {
+      "name": "iat future (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwiaWF0IjoxNzk4MDQ2Mzg4fQ.xW8Iu_rwAoUy5zY6IxFVEOMz14ijrI-AmBhsQD11-eM"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022iat\u0022,\u00221798046388\u0022]]}"
+    },
+    {
+      "name": "wrong issuer",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvdGhlciIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0._CXP0DAbdAiQUkI7epYqt98v3ZAN4DzLL4jSeD1KUmY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The issuer \u0027other\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "wrong issuer (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvdGhlciIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0._CXP0DAbdAiQUkI7epYqt98v3ZAN4DzLL4jSeD1KUmY"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "issuer case",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJNZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.XZvcZfNPgWi77ME16xOC3hDwXNsd-FMsdJecOrwlW0U"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The issuer \u0027Me\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "issuer case (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJNZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.XZvcZfNPgWi77ME16xOC3hDwXNsd-FMsdJecOrwlW0U"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "no issuer",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJ5b3UiLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9.mPYr2UW8PzBK4DiJQxYQjQ326mqdAVERNszvfJFSdyw"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The issuer \u0027\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "no issuer (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJ5b3UiLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9.mPYr2UW8PzBK4DiJQxYQjQ326mqdAVERNszvfJFSdyw"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "wrong audience",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InRoZW0iLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9.nn31QqXX0y9Wjzdns9RnIeK--bm-BHRhyxyukygth9Y"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The audience \u0027them\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "wrong audience (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InRoZW0iLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9.nn31QqXX0y9Wjzdns9RnIeK--bm-BHRhyxyukygth9Y"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "no audience",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.fiioOSzbPDAfNHOmvzEptOD1-XdyfqjIG-CV3Yz031A"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The audience \u0027empty\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "no audience (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.fiioOSzbPDAfNHOmvzEptOD1-XdyfqjIG-CV3Yz031A"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "audience list",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6WyJ4IiwieW91Il0sInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.ICRTS9tdU0rx4UMGNXiS0b1YIuYD31tyrTd9RZApZV4"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022x\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "audience list (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6WyJ4IiwieW91Il0sInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.ICRTS9tdU0rx4UMGNXiS0b1YIuYD31tyrTd9RZApZV4"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022x\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "audience list without",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6WyJ4IiwieiJdLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9.Xwhahww5EeT80sQmtTTrnUlrqtFFSfS9ghfNRubbcFs"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The audience \u0027x, z\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "audience list without (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6WyJ4IiwieiJdLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9.Xwhahww5EeT80sQmtTTrnUlrqtFFSfS9ghfNRubbcFs"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "wrong everything and expired",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvIiwiYXVkIjoidCIsImV4cCI6MTc5ODAzNjM4OX0.ipRImCWpdv3b3WZ3gnyhGsF6CaEJObOAzBeoaQntAEw"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token expired at \u002712/23/2026 14:33:09\u0027\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "wrong everything and expired (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvIiwiYXVkIjoidCIsImV4cCI6MTc5ODAzNjM4OX0.ipRImCWpdv3b3WZ3gnyhGsF6CaEJObOAzBeoaQntAEw"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "wrong issuer and audience",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvIiwiYXVkIjoidCIsImV4cCI6MTc5ODAzODM4N30.jOAz7EnnT2C1cPIyi6jQVy2Fh-rhPIwbRoAlVd6k7g0"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The audience \u0027t\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "wrong issuer and audience (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvIiwiYXVkIjoidCIsImV4cCI6MTc5ODAzODM4N30.jOAz7EnnT2C1cPIyi6jQVy2Fh-rhPIwbRoAlVd6k7g0"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "expired and wrong key",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzNjM4OX0.nJa4oJ3nSLJ0JyvLYoLfg5jMM0JChEHlU5oes0sUgiU"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "expired and wrong key (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzNjM4OX0.nJa4oJ3nSLJ0JyvLYoLfg5jMM0JChEHlU5oes0sUgiU"
+      ],
+      "status": 401,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022errors\u0022:{\u0022token\u0022:[\u0022is missing\u0022]}}"
+    },
+    {
+      "name": "role admin",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwicm9sZSI6ImFkbWluIn0.K5nNKdZDJAznRebQAFwPKf1d9Zir_pwzioeaeQ-tBXQ"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022admin\u0022]]}"
+    },
+    {
+      "name": "role admin (strict)",
+      "path": "/strict/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwicm9sZSI6ImFkbWluIn0.K5nNKdZDJAznRebQAFwPKf1d9Zir_pwzioeaeQ-tBXQ"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "role list",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwicm9sZSI6WyJ4Iiwicm9vdCJdfQ.TZfTd2rEnwiXRk7WH6c7rnew5WKTWOkcsHw1LGnWj_w"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022x\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022root\u0022]]}"
+    },
+    {
+      "name": "role list (strict)",
+      "path": "/strict/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwicm9sZSI6WyJ4Iiwicm9vdCJdfQ.TZfTd2rEnwiXRk7WH6c7rnew5WKTWOkcsHw1LGnWj_w"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "role wrong",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwicm9sZSI6IkFkbWluIn0.cow_YvaityIj-bFNXftzU-bh4I6yJjwLZwlNiBqmg_0"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "role wrong (strict)",
+      "path": "/strict/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwicm9sZSI6IkFkbWluIn0.cow_YvaityIj-bFNXftzU-bh4I6yJjwLZwlNiBqmg_0"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "role none",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "role none (strict)",
+      "path": "/strict/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "role uri",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiYWRtaW4ifQ.NgwCD8kfQj5g7lG6RWzzbgOLVnZ5YF7oFgtj88DenKc"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022admin\u0022]]}"
+    },
+    {
+      "name": "role uri (strict)",
+      "path": "/strict/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiYWRtaW4ifQ.NgwCD8kfQj5g7lG6RWzzbgOLVnZ5YF7oFgtj88DenKc"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022admin\u0022]]}"
+    },
+    {
+      "name": "admin no header",
+      "path": "/plain/admin",
+      "headers": [],
+      "status": 401,
+      "www": "Bearer",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "admin bad token",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer x.y.z"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "scope ok",
+      "path": "/plain/scope",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwic2NvcGUiOiJiIn0._PMsSl2lm4nr0rsRZk-6anViVjg8OD4M5WlF9f5lZ98"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022scope\u0022,\u0022b\u0022]]}"
+    },
+    {
+      "name": "scope ok (strict)",
+      "path": "/strict/scope",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwic2NvcGUiOiJiIn0._PMsSl2lm4nr0rsRZk-6anViVjg8OD4M5WlF9f5lZ98"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022scope\u0022,\u0022b\u0022]]}"
+    },
+    {
+      "name": "scope upper type",
+      "path": "/plain/scope",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwiU2NvcGUiOiJhIn0.7AJBgF5UGmdznP3pKZdgCnlpSygy9kcRwOP9PiVSRiw"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022Scope\u0022,\u0022a\u0022]]}"
+    },
+    {
+      "name": "scope upper type (strict)",
+      "path": "/strict/scope",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwiU2NvcGUiOiJhIn0.7AJBgF5UGmdznP3pKZdgCnlpSygy9kcRwOP9PiVSRiw"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022Scope\u0022,\u0022a\u0022]]}"
+    },
+    {
+      "name": "scope wrong",
+      "path": "/plain/scope",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwic2NvcGUiOiJjIn0.88_0GClxF8txpaBpGO5sq7dNLH1_Ed0Zvt6ymGf_l1k"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "scope wrong (strict)",
+      "path": "/strict/scope",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwic2NvcGUiOiJjIn0.88_0GClxF8txpaBpGO5sq7dNLH1_Ed0Zvt6ymGf_l1k"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "sub required",
+      "path": "/plain/sub",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "sub required (strict)",
+      "path": "/strict/sub",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "many claims",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmFtZSI6Im4iLCJ1bmlxdWVfbmFtZSI6InUiLCJlbWFpbCI6ImVAeCIsIm5hbWVpZCI6IjciLCJqdGkiOiJqIiwibnVtIjo1LCJmbGFnIjp0cnVlLCJnaXZlbl9uYW1lIjoiZyIsInJvbGUiOiJyIn0.xt-HY4uSA61Vrndkm5ld8FOGn3U_0x7E8RHjIDPUqyM"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:\u0022u\u0022,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022name\u0022,\u0022n\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name\u0022,\u0022u\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\u0022,\u0022e@x\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u00227\u0022],[\u0022jti\u0022,\u0022j\u0022],[\u0022num\u0022,\u00225\u0022],[\u0022flag\u0022,\u0022true\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname\u0022,\u0022g\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022r\u0022]]}"
+    },
+    {
+      "name": "many claims (strict)",
+      "path": "/strict/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmFtZSI6Im4iLCJ1bmlxdWVfbmFtZSI6InUiLCJlbWFpbCI6ImVAeCIsIm5hbWVpZCI6IjciLCJqdGkiOiJqIiwibnVtIjo1LCJmbGFnIjp0cnVlLCJnaXZlbl9uYW1lIjoiZyIsInJvbGUiOiJyIn0.xt-HY4uSA61Vrndkm5ld8FOGn3U_0x7E8RHjIDPUqyM"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022sub\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022name\u0022,\u0022n\u0022],[\u0022unique_name\u0022,\u0022u\u0022],[\u0022email\u0022,\u0022e@x\u0022],[\u0022nameid\u0022,\u00227\u0022],[\u0022jti\u0022,\u0022j\u0022],[\u0022num\u0022,\u00225\u0022],[\u0022flag\u0022,\u0022true\u0022],[\u0022given_name\u0022,\u0022g\u0022],[\u0022role\u0022,\u0022r\u0022]]}"
+    },
+    {
+      "name": "loose good",
+      "path": "/loose/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.dh5g6sGrquBFQ2unfguxmD2StCgacjUfS3XKcRnaGzJpWTFNgTxzHrD_nQhHVCCxJLKZcr-poMpR-t17LysOxw"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "loose no exp no iss",
+      "path": "/loose/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIn0.pTU7_rZpQ5hrZZGN4_7iySrLt5hXuCA2gq9J3TwoZvc"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u00221\u0022]]}"
+    },
+    {
+      "name": "loose 384",
+      "path": "/loose/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.MQqz_nRTZtkYrF50XkVDt88X6fFeFrIMcwL4nWWuaxT3KQHnQISwFxWTlyXfUwGQ"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "loose expired",
+      "path": "/loose/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODAzNjM4OX0.nJa4oJ3nSLJ0JyvLYoLfg5jMM0JChEHlU5oes0sUgiU"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token expired at \u002712/23/2026 14:33:09\u0027\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "algo good",
+      "path": "/algo/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.bXJjPB0YCQ7OANAgZHLujxByiERnwvr4mF4qHuJJ50U"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "algo not listed",
+      "path": "/algo/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.dh5g6sGrquBFQ2unfguxmD2StCgacjUfS3XKcRnaGzJpWTFNgTxzHrD_nQhHVCCxJLKZcr-poMpR-t17LysOxw"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "algo none",
+      "path": "/algo/me",
+      "headers": [
+        "Bearer eyJhbGciOiJub25lIn0.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0."
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "key 16 hs256",
+      "path": "/k16/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.9qXK6sdg1QCVun4toj8_BPeun7ug6a2mNK6XoS65u9E"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "key 48 hs256",
+      "path": "/k48/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.nuaUdN-rQkES-AoiQSYs_O9OGor3wZxlGUDBa_4E4vY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "key 48 hs384",
+      "path": "/k48/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.YuRQhm-CkrKKLtqjJaSc5jzHCSvNu-yHA6i_cPrC--r10K4OFEa_ozTnG6dQB719"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "key 48 hs512",
+      "path": "/k48/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.8xh4t8foZkeoACK1Fux9egenutpyFNzrdkNulur-W_iqivYSenYjqF4OMiLENQ7-uIdknGGHtlIzG0YPF8nrBg"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The signature key was not found\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "exp as string",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsImV4cCI6IjE3OTgwMzgyODgifQ.6XpBDuZ-o8iIDUlJvShUshVyilfXOCNhetAaDs26GME"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022exp\u0022,\u00221798038288\u0022]]}"
+    },
+    {
+      "name": "exp as word",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsImV4cCI6ImxhdGVyIn0.Vundu_seBBi9GgQwFcxOoJ3kVACTk2a7AeWpAPu3NlY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "exp with fraction",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsImV4cCI6MTc5ODAzODI4OC41fQ.U47zUtU_3v7nAvWKLba5x4D9KU-SyXT9yNS1JrQ94LU"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022exp\u0022,\u00221798038288\u0022]]}"
+    },
+    {
+      "name": "nbf as word",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibmJmIjoieCJ9.hazVWiv0JVzBV1luycDPxgjbLs3dvgAIoiT8a74Nq_M"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "crit header",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsImNyaXQiOlsienoiXSwienoiOjF9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.8p05sS9lA-m1tGCkw_S99uZkIm7N8QkliiDaHJEcr6E"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "typ other",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IngifQ.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.ERUFvKc0siV_O_KOj6VJKnBtlQ9oqgecHjy6G0hcVM8"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "duplicate claim",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwic3ViIjoidXNlcjoyIn0.efUzpjB76L4OZZEQ77cpudvHyiJFqlckYWRWNbXBomw"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:2\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "duplicate alg",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJub25lIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.8ay7xXoOJ5-NsPooGTJCgwUflFfg2ySpeEPF-6d7MB0"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "padded signature",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY="
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "standard base64 signature",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r/weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "trailing space",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY   "
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "space inside",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOi JIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.O5r_weuX15slG6ZzUZsS6uQzfg3vikLHaMf3NQeHqRY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "null claim",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibiI6bnVsbH0.nkNINMQMnaUbNGQ5POMmr9uhDqmwIX8ofa-hPb068FY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022n\u0022,\u0022\u0022]]}"
+    },
+    {
+      "name": "object claim",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibyI6eyJhIjoxfX0.Jzad4zEIXcRHNhYxoUH69DtOpDCzA8CQ1p6mdmZYnDc"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022o\u0022,\u0022{\\u0022a\\u0022:1}\u0022]]}"
+    },
+    {
+      "name": "nested array claim",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OCwibyI6W1sxXSwyXX0.sZzpHlAKb4IRaa71wTiKLaWZpu4IA4kgXbWo9_XnfPU"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022o\u0022,\u0022[1]\u0022],[\u0022o\u0022,\u00222\u0022]]}"
+    },
+    {
+      "name": "audience trailing slash",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdS8iLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9._nK8Qj17TQnULnKk6nd3qdo1A4NDv0GPui9zV-UrHhY"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you/\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:1\u0022],[\u0022exp\u0022,\u00221798040988\u0022]]}"
+    },
+    {
+      "name": "issuer trailing slash",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZS8iLCJhdWQiOiJ5b3UiLCJzdWIiOiJ1c2VyOjEiLCJleHAiOjE3OTgwNDA5ODh9.XGIapL_3jCMuf0dVaL1j9xnJL6hL2xAXlAaUz2-sVhw"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The issuer \u0027me/\u0027 is invalid\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "issuer list",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOlsibWUiXSwiYXVkIjoieW91Iiwic3ViIjoidXNlcjoxIiwiZXhwIjoxNzk4MDQwOTg4fQ.VXEotqNWupFI_vuCx1qrUmCuhSAM9IPONHma1UJI7Os"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "issuer number",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjUsImF1ZCI6InlvdSIsInN1YiI6InVzZXI6MSIsImV4cCI6MTc5ODA0MDk4OH0.Od70Je5npgRhAitUf6QLRXwneXd72xcg8_tTwaNhGXA"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "huge exp",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsImV4cCI6OTk5OTk5OTk5OTk5OTk5fQ.tcJegIdEk8c-w5JBnJgrWDax0rRF_pGA7PfT_M4b8r4"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022],[\u0022exp\u0022,\u0022999999999999999\u0022]]}"
+    },
+    {
+      "name": "negative exp",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZSIsImF1ZCI6InlvdSIsImV4cCI6LTV9.ySHMBtyT4-3Ns7y5MYb_LXtBJQ3Ef1wvKtCKANnMhx8"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022, error_description=\u0022The token expired at \u002701/01/1970 00:00:00\u0027\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "payload is list",
+      "path": "/plain/me",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.WzFd.y1QpmYtozLdqA6uPiULxbh2rlByiMqCG_aZ4urwfUuY"
+      ],
+      "status": 401,
+      "www": "Bearer error=\u0022invalid_token\u0022",
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "written by JwtSecurityToken",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2IjoiMiIsInN1YiI6InVzZXI6OSIsInJvbGUiOlsiYWRtaW4iLCJiIl0sImlhdCI6MTc5ODAzNzM4OCwibmJmIjoxNzk4MDM3Mzg4LCJleHAiOjE3OTgwNDA5ODgsImlzcyI6Im1lIiwiYXVkIjoieW91In0.gwbdSgHOV5B0SHglOFw1Z1JxJLTYKCWtWHt1IVWRUuo"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:null,\u0022claims\u0022:[[\u0022v\u0022,\u00222\u0022],[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\u0022,\u0022user:9\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022admin\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022b\u0022],[\u0022iat\u0022,\u00221798037388\u0022],[\u0022nbf\u0022,\u00221798037388\u0022],[\u0022exp\u0022,\u00221798040988\u0022],[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022]]}"
+    },
+    {
+      "name": "written by JwtSecurityToken (strict)",
+      "path": "/strict/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2IjoiMiIsInN1YiI6InVzZXI6OSIsInJvbGUiOlsiYWRtaW4iLCJiIl0sImlhdCI6MTc5ODAzNzM4OCwibmJmIjoxNzk4MDM3Mzg4LCJleHAiOjE3OTgwNDA5ODgsImlzcyI6Im1lIiwiYXVkIjoieW91In0.gwbdSgHOV5B0SHglOFw1Z1JxJLTYKCWtWHt1IVWRUuo"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    },
+    {
+      "name": "written by descriptor",
+      "path": "/plain/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFAeCIsInJvbGUiOiJhZG1pbiIsIm5iZiI6MTc5ODAzNzM4OCwiZXhwIjoxNzk4MDM3OTg4LCJpYXQiOjE3OTgwMzczODgsImlzcyI6Im1lIiwiYXVkIjoieW91In0.As6BsS23ZbWir7mC6OFKr5BnwL1mzwMvCKWjCXjk_4U"
+      ],
+      "status": 200,
+      "www": null,
+      "type": "application/json",
+      "body": "{\u0022name\u0022:\u0022a@x\u0022,\u0022claims\u0022:[[\u0022http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name\u0022,\u0022a@x\u0022],[\u0022http://schemas.microsoft.com/ws/2008/06/identity/claims/role\u0022,\u0022admin\u0022],[\u0022nbf\u0022,\u00221798037388\u0022],[\u0022exp\u0022,\u00221798037988\u0022],[\u0022iat\u0022,\u00221798037388\u0022],[\u0022iss\u0022,\u0022me\u0022],[\u0022aud\u0022,\u0022you\u0022]]}"
+    },
+    {
+      "name": "written by descriptor (strict)",
+      "path": "/strict/admin",
+      "headers": [
+        "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFAeCIsInJvbGUiOiJhZG1pbiIsIm5iZiI6MTc5ODAzNzM4OCwiZXhwIjoxNzk4MDM3OTg4LCJpYXQiOjE3OTgwMzczODgsImlzcyI6Im1lIiwiYXVkIjoieW91In0.As6BsS23ZbWir7mC6OFKr5BnwL1mzwMvCKWjCXjk_4U"
+      ],
+      "status": 403,
+      "www": null,
+      "type": null,
+      "body": ""
+    }
+  ],
+  "hashes": [
+    {
+      "password": "secret-Pa55",
+      "hash": "AQAAAAIAAYagAAAAEEiEij7OcNSO8Aq87wgh093xVGcn5URjeArP3ps7InNMIssAZ0z3szI7277pENt25A==",
+      "rehash210": "SuccessRehashNeeded"
+    },
+    {
+      "password": "p\u00E4ssw\u00F6rd \u2603",
+      "hash": "AQAAAAIAAzRQAAAAEHEc34F0KtZ2fcLkXNWC0won2c9/cfx26VuHmu5Baw\u002BSKz/yNnZ0lL480iwjjWbGMA==",
+      "rehash210": "Success"
+    },
+    {
+      "password": "",
+      "hash": "AQAAAAIAAAPoAAAAEHPmJmPG41QZoQgb8e5/MIQhYRZsOl7qOLd112K7ekWDX9Mo2MV3cbeu4R8dCK1lrg==",
+      "rehash210": "SuccessRehashNeeded"
+    },
+    {
+      "password": "secret-Pa55",
+      "hash": "AH7VAik6FuuSAFUB94Ea/dgqKIBb\u002B65vGABqYxyQ7oL5nM99WP1XnP7/iOuGsxjwSQ==",
+      "rehash210": "SuccessRehashNeeded"
+    },
+    {
+      "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "hash": "AQAAAAIAACcQAAAAEGrTTAAzKmf0sCt2Jhv2FeD6Kp/qmwZyyhrz4pDkGsnNQBMarmj7lU1ZHzLWOM/YwA==",
+      "rehash210": "SuccessRehashNeeded"
+    },
+    {
+      "password": "old-Pa55",
+      "hash": "AQAAAAAAACcQAAAAEAcOFRwjKjE4P0ZNVFtiaXAQYUWhMiq1T1bJr2ZqGkgH5Wzy1eLX08o1na5SEz0cKQ==",
+      "rehash210": "SuccessRehashNeeded"
+    },
+    {
+      "password": "old-Pa55",
+      "hash": "AQAAAAEAACcQAAAAEAcOFRwjKjE4P0ZNVFtiaXAlk857pKN/Q1IMOOEIIutHaB6keQ3\u002BhdGN9KzBxkMLIQ==",
+      "rehash210": "SuccessRehashNeeded"
+    }
+  ],
+  "bad": [
+    {
+      "name": "empty",
+      "password": "secret-Pa55",
+      "hash": "",
+      "result": "Failed"
+    },
+    {
+      "name": "marker 2",
+      "password": "secret-Pa55",
+      "hash": "AgAAAAIAAAPoAAAAEByIzyhPxdtvxUWBmKAh1kqHb/LT3sO\u002BRzRDy8uFil4lnroIWJ1uMPDBI9KrIq92Sw==",
+      "result": "Failed"
+    },
+    {
+      "name": "cut",
+      "password": "secret-Pa55",
+      "hash": "AQAAAAIAAAPoAAAAEByIzyhPxdtvxUWBmKAh1kqHb/LT3sO\u002BRzRDy8uFil4lnroIWJ1uMPDBI9KrIq92",
+      "result": "SuccessRehashNeeded"
+    },
+    {
+      "name": "short subkey",
+      "password": "secret-Pa55",
+      "hash": "AQAAAAIAAAPoAAAAEByIzyhPxdtvxUWBmKAh1kqHb/LT3sO\u002BRw==",
+      "result": "Failed"
+    },
+    {
+      "name": "header only",
+      "password": "secret-Pa55",
+      "hash": "AQAAAAIAAAPoAAAAEA==",
+      "result": "Failed"
+    },
+    {
+      "name": "flip",
+      "password": "secret-Pa55",
+      "hash": "AQAAAAIAAAPoAAAAEByIzyhPxdtvxUWBmKAh1kqHb/LT3sO\u002BRzRDy8uFil4lnroIWJ1uMPDBI9KrIq92Sg==",
+      "result": "Failed"
+    },
+    {
+      "name": "prf 7",
+      "password": "secret-Pa55",
+      "hash": "AQAAAAcAAAPoAAAAEByIzyhPxdtvxUWBmKAh1kqHb/LT3sO\u002BRzRDy8uFil4lnroIWJ1uMPDBI9KrIq92Sw==",
+      "result": "Failed"
+    },
+    {
+      "name": "salt 8",
+      "password": "secret-Pa55",
+      "hash": "AQAAAAIAAAPoAAAACByIzyhPxdtvxUWBmKAh1kqHb/LT3sO\u002BRzRDy8uFil4lnroIWJ1uMPDBI9KrIq92Sw==",
+      "result": "Failed"
+    },
+    {
+      "name": "iter 0",
+      "password": "secret-Pa55",
+      "hash": "AQAAAAIAAAAAAAAAEByIzyhPxdtvxUWBmKAh1kqHb/LT3sO\u002BRzRDy8uFil4lnroIWJ1uMPDBI9KrIq92Sw==",
+      "result": "Failed"
+    },
+    {
+      "name": "v2 short",
+      "password": "secret-Pa55",
+      "hash": "AAAAAAIAAAPoAAAAEByIzyhPxdtvxUWBmKAh1kqH",
+      "result": "Failed"
+    }
+  ],
+  "written": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2IjoiMiIsInN1YiI6InVzZXI6OSIsInJvbGUiOlsiYWRtaW4iLCJiIl0sImlhdCI6MTc5ODAzNzM4OCwibmJmIjoxNzk4MDM3Mzg4LCJleHAiOjE3OTgwNDA5ODgsImlzcyI6Im1lIiwiYXVkIjoieW91In0.gwbdSgHOV5B0SHglOFw1Z1JxJLTYKCWtWHt1IVWRUuo",
+  "described": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFAeCIsInJvbGUiOiJhZG1pbiIsIm5iZiI6MTc5ODAzNzM4OCwiZXhwIjoxNzk4MDM3OTg4LCJpYXQiOjE3OTgwMzczODgsImlzcyI6Im1lIiwiYXVkIjoieW91In0.As6BsS23ZbWir7mC6OFKr5BnwL1mzwMvCKWjCXjk_4U",
+  "claim_map": {
+    "actort": "http://schemas.xmlsoap.org/ws/2009/09/identity/claims/actor",
+    "birthdate": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/dateofbirth",
+    "email": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+    "family_name": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname",
+    "gender": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/gender",
+    "given_name": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname",
+    "nameid": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "sub": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+    "website": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/webpage",
+    "unique_name": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+    "oid": "http://schemas.microsoft.com/identity/claims/objectidentifier",
+    "scp": "http://schemas.microsoft.com/identity/claims/scope",
+    "tid": "http://schemas.microsoft.com/identity/claims/tenantid",
+    "acr": "http://schemas.microsoft.com/claims/authnclassreference",
+    "adfs1email": "http://schemas.xmlsoap.org/claims/EmailAddress",
+    "adfs1upn": "http://schemas.xmlsoap.org/claims/UPN",
+    "amr": "http://schemas.microsoft.com/claims/authnmethodsreferences",
+    "authmethod": "http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod",
+    "certapppolicy": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/applicationpolicy",
+    "certauthoritykeyidentifier": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/authoritykeyidentifier",
+    "certbasicconstraints": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/basicconstraints",
+    "certeku": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/eku",
+    "certissuer": "http://schemas.microsoft.com/2012/12/certificatecontext/field/issuer",
+    "certissuername": "http://schemas.microsoft.com/2012/12/certificatecontext/field/issuername",
+    "certkeyusage": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/keyusage",
+    "certnotafter": "http://schemas.microsoft.com/2012/12/certificatecontext/field/notafter",
+    "certnotbefore": "http://schemas.microsoft.com/2012/12/certificatecontext/field/notbefore",
+    "certpolicy": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/certificatepolicy",
+    "certpublickey": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/rsa",
+    "certrawdata": "http://schemas.microsoft.com/2012/12/certificatecontext/field/rawdata",
+    "certserialnumber": "http://schemas.microsoft.com/ws/2008/06/identity/claims/serialnumber",
+    "certsignaturealgorithm": "http://schemas.microsoft.com/2012/12/certificatecontext/field/signaturealgorithm",
+    "certsubject": "http://schemas.microsoft.com/2012/12/certificatecontext/field/subject",
+    "certsubjectaltname": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/san",
+    "certsubjectkeyidentifier": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/subjectkeyidentifier",
+    "certsubjectname": "http://schemas.microsoft.com/2012/12/certificatecontext/field/subjectname",
+    "certtemplateinformation": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/certificatetemplateinformation",
+    "certtemplatename": "http://schemas.microsoft.com/2012/12/certificatecontext/extension/certificatetemplatename",
+    "certthumbprint": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/thumbprint",
+    "certx509version": "http://schemas.microsoft.com/2012/12/certificatecontext/field/x509version",
+    "clientapplication": "http://schemas.microsoft.com/2012/01/requestcontext/claims/x-ms-client-application",
+    "clientip": "http://schemas.microsoft.com/2012/01/requestcontext/claims/x-ms-client-ip",
+    "clientuseragent": "http://schemas.microsoft.com/2012/01/requestcontext/claims/x-ms-client-user-agent",
+    "commonname": "http://schemas.xmlsoap.org/claims/CommonName",
+    "denyonlyprimarygroupsid": "http://schemas.microsoft.com/ws/2008/06/identity/claims/denyonlyprimarygroupsid",
+    "denyonlyprimarysid": "http://schemas.microsoft.com/ws/2008/06/identity/claims/denyonlyprimarysid",
+    "denyonlysid": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/denyonlysid",
+    "devicedispname": "http://schemas.microsoft.com/2012/01/devicecontext/claims/displayname",
+    "deviceid": "http://schemas.microsoft.com/2012/01/devicecontext/claims/identifier",
+    "deviceismanaged": "http://schemas.microsoft.com/2012/01/devicecontext/claims/ismanaged",
+    "deviceostype": "http://schemas.microsoft.com/2012/01/devicecontext/claims/ostype",
+    "deviceosver": "http://schemas.microsoft.com/2012/01/devicecontext/claims/osversion",
+    "deviceowner": "http://schemas.microsoft.com/2012/01/devicecontext/claims/userowner",
+    "deviceregid": "http://schemas.microsoft.com/2012/01/devicecontext/claims/registrationid",
+    "endpointpath": "http://schemas.microsoft.com/2012/01/requestcontext/claims/x-ms-endpoint-absolute-path",
+    "forwardedclientip": "http://schemas.microsoft.com/2012/01/requestcontext/claims/x-ms-forwarded-client-ip",
+    "group": "http://schemas.xmlsoap.org/claims/Group",
+    "groupsid": "http://schemas.microsoft.com/ws/2008/06/identity/claims/groupsid",
+    "idp": "http://schemas.microsoft.com/identity/claims/identityprovider",
+    "insidecorporatenetwork": "http://schemas.microsoft.com/ws/2012/01/insidecorporatenetwork",
+    "isregistereduser": "http://schemas.microsoft.com/2012/01/devicecontext/claims/isregistereduser",
+    "ppid": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/privatepersonalidentifier",
+    "primarygroupsid": "http://schemas.microsoft.com/ws/2008/06/identity/claims/primarygroupsid",
+    "primarysid": "http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid",
+    "proxy": "http://schemas.microsoft.com/2012/01/requestcontext/claims/x-ms-proxy",
+    "pwdchgurl": "http://schemas.microsoft.com/ws/2012/01/passwordchangeurl",
+    "pwdexpdays": "http://schemas.microsoft.com/ws/2012/01/passwordexpirationdays",
+    "pwdexptime": "http://schemas.microsoft.com/ws/2012/01/passwordexpirationtime",
+    "relyingpartytrustid": "http://schemas.microsoft.com/2012/01/requestcontext/claims/relyingpartytrustid",
+    "role": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "roles": "http://schemas.microsoft.com/ws/2008/06/identity/claims/role",
+    "upn": "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn",
+    "winaccountname": "http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname"
+  }
+}

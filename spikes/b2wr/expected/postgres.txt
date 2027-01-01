@@ -1,0 +1,634 @@
+## Register
+return: 3
+error: none
+writes:
+  insert Persons 3
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Persons|3|<null>|'cat@x'|'3'|'cat'
+  Tags|'a'
+## RegisterTakenName
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## RegisterTakenEmail
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## UnknownUnique
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## HalfFailed
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## TwoSavesSecondFails
+return: -
+error: DbUpdateException
+writes:
+  insert Persons 3
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Persons|3|<null>|'cat@x'|'3'|'cat'
+  Tags|'a'
+## TwoSavesInTransaction
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## TwoSavesBothWork
+return: 2
+error: none
+writes:
+  insert Tags b
+  insert Persons 3
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Persons|3|<null>|'cat@x'|'3'|'cat'
+  Tags|'a'
+  Tags|'b'
+## UpdateUser
+return: 2
+error: none
+writes:
+  update[Bio] Persons 2
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|'hello'|'bob@x'|'2'|'bob'
+  Tags|'a'
+## UpdateUserTakenName
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## UpdateUserMissing
+return: -
+error: RestException 404 user=not found
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## FavoriteAdd
+return: 1
+error: none
+writes:
+  insert ArticleFavorites 2,1
+rows:
+  ArticleFavorites|1|2
+  ArticleFavorites|2|1
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## FavoriteDuplicate
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## FavoriteHandler
+return: 2
+error: none
+writes:
+  insert ArticleFavorites 2,2
+rows:
+  ArticleFavorites|1|2
+  ArticleFavorites|2|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## FavoriteRemove
+return: 1
+error: none
+writes:
+  delete ArticleFavorites 1,2
+rows:
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## FollowAdd
+return: 1
+error: none
+writes:
+  insert FollowedPeople 1,2
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|1|2
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## FollowRemove
+return: 1
+error: none
+writes:
+  delete FollowedPeople 2,1
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentOnMissingArticle
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentAdd
+return: 4
+error: none
+writes:
+  insert Comments 4
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  Comments|4|1|1|'x'|2002-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentAddByNavigation
+return: 4
+error: none
+writes:
+  insert Comments 4
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  Comments|4|1|2|'x'|2002-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## ArticleCreate
+return: 4
+error: none
+writes:
+  insert Articles 4
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Articles|4|2|'three'|'Three'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## ArticleDelete
+return: 1
+error: none
+writes:
+  delete Articles 1
+  delete ArticleFavorites 1,2
+  delete ArticleTags 1,a
+  delete Comments 1
+  delete Comments 2
+rows:
+  ArticleTags|3|'a'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## UpdateUserOrThrow
+return: 1
+error: none
+writes:
+  update[Bio] Persons 2
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|'hello'|'bob@x'|'2'|'bob'
+  Tags|'a'
+## UpdateUserOrThrowMissing
+return: -
+error: RestException 404 user=not found
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentDelete
+return: 1
+error: none
+writes:
+  delete Comments 1
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentDeleteNotOwner
+return: -
+error: RestException 403 comment=forbidden
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentDeleteMissing
+return: -
+error: RestException 404 comment=not found
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentDeleteNoArticle
+return: -
+error: RestException 404 article=not found
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## CommentDeleteTwice
+return: -
+error: RestException 404 comment=not found
+writes:
+  delete Comments 1
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## ArticleDeleteNotOwner
+return: -
+error: RestException 403 article=forbidden
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## ArticleDeleteMissing
+return: -
+error: RestException 404 article=not found
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## ArticleDeleteTwice
+return: -
+error: RestException 404 article=not found
+writes:
+  delete Articles 1
+  delete ArticleFavorites 1,2
+  delete ArticleTags 1,a
+  delete Comments 1
+  delete Comments 2
+rows:
+  ArticleTags|3|'a'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## ArticleDeleteLoaded
+return: 4
+error: none
+writes:
+  delete ArticleTags 1,a
+  delete Comments 1
+  delete Comments 2
+  delete Articles 1
+  delete ArticleFavorites 1,2
+rows:
+  ArticleTags|3|'a'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'
+## ArticleDeleteHalfFailed
+return: -
+error: DbUpdateException
+writes:
+rows:
+  ArticleFavorites|1|2
+  ArticleTags|1|'a'
+  ArticleTags|3|'a'
+  Articles|1|1|'one'|'One'
+  Articles|2|1|'two'|'Two'
+  Articles|3|1|'locked'|'Locked'
+  Comments|1|1|2|'c1'|2001-01-01 00:00:00.000000
+  Comments|2|1|1|'c2'|2001-01-01 00:00:00.000000
+  Comments|3|3|2|'c3'|2001-01-01 00:00:00.000000
+  FollowedPeople|2|1
+  Persons|1|<null>|'ann@x'|'1'|'ann'
+  Persons|2|<null>|'bob@x'|'2'|'bob'
+  Tags|'a'

@@ -1,0 +1,6 @@
+/target/
+/ef/bin/
+/ef/obj/
+/out/
+*.db
+*.db-*

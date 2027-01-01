@@ -1,0 +1,5 @@
+read-case-tags	none	artnew,a-case-tags,0,2 artget,case-tags,0,2
+read-unicode	none	artnew,a-unicode,0,2 artget,caf-dj-vu,0,2
+read-unicode-nobody	none	artnew,a-unicode,0,2 artget,caf-dj-vu,0,0
+null-tag-first	none	artnew,a-null-tag,0,2
+null-tag-late	none	artnew,a-null-tag-late,0,2

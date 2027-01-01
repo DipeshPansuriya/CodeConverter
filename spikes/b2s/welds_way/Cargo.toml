@@ -1,0 +1,22 @@
+[package]
+name = "b2s-welds"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+# One engine per build, as in a generated project.
+[features]
+sqlite = ["welds/sqlite", "welds-connections/sqlite", "sqlx/sqlite"]
+postgres = ["welds/postgres", "welds-connections/postgres", "sqlx/postgres"]
+mssql = ["welds/mssql", "welds-connections/mssql", "welds-connections/mssql-chrono", "welds-connections/mssql-rust_decimal", "dep:tiberius"]
+
+[dependencies]
+b2s-common = { path = "../common" }
+welds = { version = "=0.5.5", default-features = false }
+welds-connections = { version = "=0.5.5", default-features = false }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "chrono", "uuid", "rust_decimal", "tls-rustls-ring-native-roots"], optional = false }
+tiberius = { workspace = true, optional = true }
+tokio.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+uuid.workspace = true

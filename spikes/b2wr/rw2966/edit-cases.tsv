@@ -1,0 +1,60 @@
+edit-title	none	artedit,one:e-title,0,1
+edit-body	none	artedit,one:e-body,0,1
+edit-desc	none	artedit,one:e-desc,0,1
+edit-none	none	artedit,one:e-none,0,1
+edit-nulls	none	artedit,one:e-nulls,0,1
+edit-same-title	none	artedit,one:e-same-title,0,1
+edit-same-body	none	artedit,one:e-same-body,0,1
+edit-same-all	none	artedit,one:e-same-all,0,1
+edit-tags-reorder	none	artedit,one:e-tags-reorder,0,1
+edit-empty-title	none	artedit,one:e-empty-title,0,1
+edit-empty-body	none	artedit,one:e-empty-body,0,1
+edit-empty-desc	none	artedit,one:e-empty-desc,0,1
+edit-slug	none	artedit,one:e-slug,0,1
+edit-same-slug	none	artedit,one:e-same-slug,0,1
+edit-to-two	none	artedit,one:e-to-two,0,1
+edit-symbols	none	artedit,one:e-symbols,0,1
+edit-unicode	none	artedit,one:e-unicode,0,1
+edit-long	none	artedit,one:e-long,0,1
+edit-quotes	none	artedit,one:e-quotes,0,1
+edit-nul	none	artedit,one:e-nul,0,1
+edit-all	none	artedit,one:e-all,0,1
+edit-tags-add	none	artedit,one:e-tags-add,0,1
+edit-tags-remove	none	artedit,one:e-tags-remove,0,1
+edit-tags-both	none	artedit,one:e-tags-both,0,1
+edit-tags-clear	none	artedit,one:e-tags-clear,0,1
+edit-tags-null	none	artedit,one:e-tags-null,0,1
+edit-tags-absent	none	artedit,one:e-tags-absent,0,1
+edit-tags-twice	none	artedit,one:e-tags-twice,0,1
+edit-tags-case	none	artedit,one:e-tags-case,0,1
+edit-tags-emptystr	none	artedit,one:e-tags-emptystr,0,1
+edit-tags-many	none	artedit,one:e-tags-many,0,1
+edit-tags-null-item	none	artedit,one:e-tags-null-item,0,1
+edit-body-on-null-body	none	artedit,two:e-empty-body,0,1
+edit-nothing-on-null-body	none	artedit,two:e-none,0,1
+edit-tags-first	none	artedit,three:e-tags-one,0,1
+edit-tags-clear-on-none	none	artedit,three:e-tags-clear,0,1
+edit-tag-existing-other-article	none	artedit,two:e-tags-one,0,1
+edit-slug-taken-twice	none	artedit,three:e-to-two,0,1 artedit,one:e-to-two,0,1
+edit-symbols-twice	none	artedit,one:e-symbols,0,1 artedit,two:e-symbols,0,1
+edit-old-slug-after-title	none	artedit,one:e-slug,0,1 artedit,one:e-body,0,1 artedit,a-brand-new-title:e-body,0,1
+edit-same-twice	none	artedit,one:e-all,0,1 artedit,all-new:e-all,0,1
+edit-favourited-by-owner	none	favadd,one,0,1 artedit,one:e-body,0,1
+edit-after-comment-delete	none	comdel,one,1,2 artedit,one:e-tags-clear,0,1
+edit-then-delete	none	artedit,one:e-all,0,1 artdel,all-new,0,1
+edit-unknown	none	artedit,none:e-title,0,1
+edit-slug-case	none	artedit,ONE:e-title,0,1
+edit-not-owner	none	artedit,one:e-all,0,2
+edit-not-owner-nothing	none	artedit,one:e-none,0,3
+edit-nobody	none	artedit,one:e-title,0,0
+edit-unknown-user	none	artedit,one:e-title,0,99
+edit-unknown-article-nobody	none	artedit,none:e-title,0,0
+edit-slug-race-unique	slug_taken_up	artedit,three:e-to-two,0,1
+edit-slug-race-unique-tags	slug_taken_up	artedit,one:e-all,0,1
+edit-fail-article-update	article_update	artedit,one:e-all,0,1
+edit-fail-tag-insert	tag_insert	artedit,one:e-all,0,1
+edit-fail-articletag-insert	articletag_insert	artedit,one:e-all,0,1
+edit-fail-articletag-delete	tags_delete	artedit,one:e-all,0,1
+edit-update-hits-no-row	update_zero	artedit,one:e-body,0,1
+edit-update-hits-no-row-tags	update_zero	artedit,one:e-all,0,1
+edit-delete-hits-no-row	tagdel_zero	artedit,one:e-tags-clear,0,1

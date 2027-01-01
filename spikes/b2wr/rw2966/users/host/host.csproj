@@ -1,0 +1,37 @@
+<!-- Row 3025: RealWorld's own user handlers, validators, hasher, token writer,
+     controllers, error handling and model, compiled from a copy of its source. Only
+     what is not in the offline feed is replaced (Shims.cs). -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <!-- as the feed has them -->
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(RwConduit)/Domain/*.cs" />
+    <Compile Include="$(RwConduit)/Features/ConduitMapper.cs" />
+    <Compile Include="$(RwConduit)/Features/Profiles/Profile.cs" />
+    <Compile Include="$(RwConduit)/Features/Users/*.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/ApiRoutePrefixConvention.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/ConduitContext.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/CurrentUserAccessor.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/ICurrentUserAccessor.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/IReadOnlyRequest.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/DBContextTransactionPipelineBehavior.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/ValidationPipelineBehavior.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/ValidatorActionFilter.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/Errors/*.cs" />
+    <Compile Include="$(RwConduit)/Infrastructure/Security/*.cs" />
+    <!-- AddJwt, cut out of ServicesExtensions.cs by users.sh -->
+    <Compile Include="$(RwJwt)" />
+  </ItemGroup>
+</Project>

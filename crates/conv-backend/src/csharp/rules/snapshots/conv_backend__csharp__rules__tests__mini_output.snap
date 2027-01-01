@@ -1,0 +1,1686 @@
+---
+source: crates/conv-backend/src/csharp/rules/tests.rs
+expression: listing(&converted)
+---
+==== Cargo.toml
+[package]
+name = "app-rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+autobins = false        # a source folder "Bin" must not become extra binaries
+
+[[bin]]
+name = "app-rs"
+path = "src/main.rs"
+
+[dependencies]
+axum = "=0.8.9"
+tokio = { version = "=1.55.0", features = ["macros", "rt-multi-thread", "net", "time", "io-util", "sync"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+tracing = "=0.1.45"
+tracing-subscriber = "=0.3.24"
+chrono = { version = "=0.4.46", features = ["serde"] }
+uuid = { version = "=1.29.3", features = ["v4", "serde"] }
+rust_decimal = { version = "=1.43.0", features = ["serde-float", "serde-arbitrary-precision"] }
+hyper = { version = "=1.13.1", features = ["client", "http1"] }
+hyper-util = { version = "=0.1.22", features = ["tokio"] }
+http-body-util = "=0.1.5"
+
+[profile.dev]
+overflow-checks = false
+[profile.release]
+overflow-checks = false
+
+[workspace]
+
+==== src/Controllers/OrdersController.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Dtos::OrderDtos::OrderDto;
+use crate::Features::Orders::Create::Command;
+use crate::Features::Orders::Create::Handler;
+use crate::Models::OrderStatus::OrderStatus;
+
+#[derive(Debug, Clone)]
+pub struct OrdersController {
+    pub(crate) _orders: std::sync::Arc<crate::Services::OrderService::OrderService>,
+    pub(crate) _create: std::sync::Arc<Handler>,
+}
+impl OrdersController {
+    pub fn conv_new(scope: &crate::conv_runtime::Scope) -> AppResult<Self> {
+        let a0 = crate::Services::OrderService::OrderService::conv_make(scope)?;
+        let a1 = Handler::conv_make(scope)?;
+        Ok(Self { _orders: a0.clone(), _create: a1.clone() })
+    }
+    pub fn new(orders: std::sync::Arc<crate::Services::OrderService::OrderService>, create: std::sync::Arc<Handler>) -> Self {
+        Self {
+            _orders: orders,
+            _create: create,
+        }
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn List(&self, status: Option<OrderStatus>) -> AppResult<Vec<OrderDto>> {
+        // BE-X003: not converted. source: Controllers/OrdersController.cs:22-23
+        // | [HttpGet]
+        // | public List<OrderDto> List([FromQuery] OrderStatus? status) => _orders.List(status);
+        unimplemented!("BE-X003: OrdersController.List not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Get(&self, id: uuid::Uuid) -> AppResult<OrderDto> {
+        // BE-X003: not converted. source: Controllers/OrdersController.cs:25-29
+        // | [HttpGet("<hidden, see Controllers/OrdersController.cs:25>")]
+        // | public OrderDto Get(Guid id)
+        // | {
+        // |     return _orders.Get(id);
+        // | }
+        unimplemented!("BE-X003: OrdersController.Get not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Create(&self, command: Command) -> AppResult<axum::response::Response> {
+        // BE-X001: not converted. source: Controllers/OrdersController.cs:31-36
+        // | [HttpPost]
+        // | public ActionResult<OrderDto> Create([FromBody] Create.Command command)
+        // | {
+        // |     var order = _create.Handle(command);
+        // |     return CreatedAtAction(nameof(Get), new { id = order.Id }, order);
+        // | }
+        unimplemented!("BE-X001: OrdersController.Create not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Cancel(&self, id: uuid::Uuid, reason: Option<String>) -> AppResult<OrderDto> {
+        // BE-X003: not converted. source: Controllers/OrdersController.cs:38-42
+        // | [HttpPost("<hidden, see Controllers/OrdersController.cs:38>")]
+        // | public OrderDto Cancel(Guid id, [FromQuery] string? reason)
+        // | {
+        // |     return _orders.Cancel(id, reason);
+        // | }
+        unimplemented!("BE-X003: OrdersController.Cancel not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Summary(&self) -> AppResult<std::collections::HashMap<String, rust_decimal::Decimal>> {
+        // BE-X003: not converted. source: Controllers/OrdersController.cs:44-45
+        // | [HttpGet("<hidden, see Controllers/OrdersController.cs:44>")]
+        // | public Dictionary<string, decimal> Summary() => _orders.TotalsByCustomer();
+        unimplemented!("BE-X003: OrdersController.Summary not converted")
+    }
+}
+
+==== src/Controllers/ProductsController.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Dtos::ProductDto::ProductDto;
+use crate::Errors::ApiException::NotFoundException;
+use crate::Models::Product::Product;
+
+#[derive(Debug, Clone)]
+pub struct ProductsController {
+}
+#[allow(non_snake_case, non_upper_case_globals)]
+static Products: std::sync::LazyLock<std::sync::Mutex<Vec<Product>>> =
+    std::sync::LazyLock::new(|| std::sync::Mutex::new(Vec::new()));
+impl ProductsController {
+    pub fn conv_new(_scope: &crate::conv_runtime::Scope) -> AppResult<Self> {
+        Ok(Self {})
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Ping(&self) -> AppResult<String> {
+        return Ok("ok".to_string());
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Search(&self, r#type: Option<String>, term: Option<String>) -> AppResult<Vec<ProductDto>> {
+        // BE-X001: not converted. source: Controllers/ProductsController.cs:17-35
+        // | [HttpGet]
+        // | public List<ProductDto> Search([FromQuery] string? type, [FromQuery] string? term)
+        // | {
+        // |     var result = new List<ProductDto>();
+        // |     foreach (var product in Products)
+        // |     {
+        // |         if (type != null && product.Type != type)
+        // |         {
+        // |             continue;
+        // |         }
+        // |
+        // |         if (term == null || product.match(term))
+        // |         {
+        // |             result.Add(ProductDto.From(product));
+        // |         }
+        // |     }
+        // |
+        // |     return result;
+        // | }
+        unimplemented!("BE-X001: ProductsController.Search not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Delete(&self, id: uuid::Uuid) -> AppResult<axum::response::Response> {
+        // BE-X001: not converted. source: Controllers/ProductsController.cs:37-47
+        // | [HttpDelete("<hidden, see Controllers/ProductsController.cs:37>")]
+        // | public IActionResult Delete(Guid id)
+        // | {
+        // |     var removed = Products.RemoveAll(p => p.Id == id);
+        // |     if (removed == 0)
+        // |     {
+        // |         throw new NotFoundException("<hidden, see Controllers/ProductsController.cs:43>", id);
+        // |     }
+        // |
+        // |     return NoContent();
+        // | }
+        unimplemented!("BE-X001: ProductsController.Delete not converted")
+    }
+}
+
+==== src/Controllers/mod.rs
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod OrdersController;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod ProductsController;
+
+==== src/Dtos/OrderDtos.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Models::Order::Order;
+use crate::Models::OrderStatus::OrderStatus;
+
+#[allow(non_snake_case)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OrderLineDto {
+    #[serde(rename = "sku")]
+    pub Sku: String,
+    #[serde(rename = "quantity", default)]
+    pub Quantity: i32,
+    #[serde(rename = "unitPrice", default)]
+    pub UnitPrice: rust_decimal::Decimal,
+}
+#[allow(non_snake_case)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct OrderDto {
+    #[serde(rename = "id", default)]
+    pub Id: uuid::Uuid,
+    #[serde(rename = "customerName")]
+    pub CustomerName: String,
+    #[serde(rename = "note")]
+    pub Note: Option<String>,
+    #[serde(rename = "createdAt", default = "crate::conv_runtime::datetime_min", deserialize_with = "crate::conv_runtime::utc")]
+    pub CreatedAt: chrono::DateTime<chrono::Utc>,
+    #[serde(rename = "status", default)]
+    pub Status: OrderStatus,
+    #[serde(rename = "lines")]
+    pub Lines: Vec<crate::Dtos::OrderDtos::OrderLineDto>,
+    #[serde(rename = "total", default)]
+    pub Total: rust_decimal::Decimal,
+}
+impl OrderDto {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn From(order: Order) -> AppResult<crate::Dtos::OrderDtos::OrderDto> {
+        // BE-X001: not converted. source: Dtos/OrderDtos.cs:17-23
+        // | public static OrderDto From(Order order)
+        // | {
+        // |     var lines = order.Lines
+        // |         .Select(l => new OrderLineDto(l.Sku, l.Quantity, l.UnitPrice))
+        // |         .ToList();
+        // |     return new OrderDto(order.Id, order.CustomerName, order.Note, order.CreatedAt, order.Status, lines, order.Total);
+        // | }
+        unimplemented!("BE-X001: OrderDto.From not converted")
+    }
+}
+
+==== src/Dtos/ProductDto.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Models::Product::Product;
+
+#[allow(non_snake_case)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ProductDto {
+    #[serde(rename = "id", default)]
+    pub Id: uuid::Uuid,
+    #[serde(rename = "name", default)]
+    pub Name: String,
+    #[serde(rename = "type", default)]
+    pub Type: String,
+    #[serde(rename = "price", default)]
+    pub Price: rust_decimal::Decimal,
+}
+impl ProductDto {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn From(product: Product) -> AppResult<crate::Dtos::ProductDto::ProductDto> {
+        return Ok(crate::Dtos::ProductDto::ProductDto { Id: product.Id, Name: product.Name.clone(), Type: product.Type.clone(), Price: product.Price });
+    }
+}
+
+==== src/Dtos/mod.rs
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod OrderDtos;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod ProductDto;
+
+==== src/Errors/ApiException.rs
+use crate::conv_runtime::{AppError, AppResult};
+use axum::http::StatusCode;
+
+pub struct ApiException;
+impl ApiException {
+    #[allow(non_snake_case)]
+    pub fn new(statusCode: i32, message: String) -> AppError {
+        AppError::new(u16::try_from(statusCode).ok().and_then(|s| StatusCode::from_u16(s).ok()).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR), "ApiException", message.clone())
+    }
+    #[allow(non_snake_case)]
+    pub fn new_2(statusCode: axum::http::StatusCode, message: String) -> AppError {
+        Self::new(i32::from(statusCode.as_u16()), message.clone())
+    }
+}
+pub struct NotFoundException;
+impl NotFoundException {
+    pub fn new(entity: String, id: uuid::Uuid) -> AppError {
+        AppError::new(StatusCode::NOT_FOUND, "NotFoundException", format!("{} {} was not found", entity.clone(), id))
+    }
+}
+pub struct ConflictException;
+impl ConflictException {
+    pub fn new(message: String) -> AppError {
+        AppError::new(StatusCode::CONFLICT, "ConflictException", message.clone())
+    }
+}
+
+==== src/Errors/mod.rs
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod ApiException;
+
+==== src/Features/Orders/Create.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Dtos::OrderDtos::OrderDto;
+use crate::Dtos::OrderDtos::OrderLineDto;
+use crate::Errors::ApiException::ApiException;
+
+#[allow(non_snake_case)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct Command {
+    #[serde(rename = "customerName")]
+    pub CustomerName: String,
+    #[serde(rename = "lines")]
+    pub Lines: Vec<OrderLineDto>,
+}
+#[derive(Debug, Clone)]
+pub struct Handler {
+    pub(crate) _orders: std::sync::Arc<crate::Services::OrderService::OrderService>,
+}
+impl Handler {
+    pub fn conv_make(scope: &crate::conv_runtime::Scope) -> AppResult<std::sync::Arc<Self>> {
+        crate::conv_runtime::singletons().get(|| {
+        let a0 = crate::Services::OrderService::OrderService::conv_make(scope)?;
+        Ok(Self { _orders: a0.clone() })
+        })
+    }
+    pub fn new(orders: std::sync::Arc<crate::Services::OrderService::OrderService>) -> Self {
+        Self {
+            _orders: orders,
+        }
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Handle(&mut self, command: crate::Features::Orders::Create::Command) -> AppResult<OrderDto> {
+        // BE-X003: not converted. source: Features/Orders/Create.cs:20-24
+        // | public OrderDto Handle(Command command)
+        // | {
+        // |     Validator.Check(command);
+        // |     return _orders.Add(command.CustomerName, command.Lines);
+        // | }
+        unimplemented!("BE-X003: Create.Handler.Handle not converted")
+    }
+}
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Handler_nested {
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Dtos::OrderDtos::OrderDto;
+use crate::Dtos::OrderDtos::OrderLineDto;
+use crate::Errors::ApiException::ApiException;
+pub struct Validator;
+impl Validator {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Check(command: crate::Features::Orders::Create::Command) -> AppResult<()> {
+        if command.CustomerName.trim().is_empty() {
+            return Err(crate::Errors::ApiException::ApiException::new(400, "customerName is required".to_string()));
+        }
+        if (command.Lines.len() as i32) == 0 {
+            return Err(crate::Errors::ApiException::ApiException::new(400, "at least one line is required".to_string()));
+        }
+        Ok(())
+    }
+}
+}
+
+==== src/Features/Orders/mod.rs
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Create;
+
+==== src/Features/mod.rs
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Orders;
+
+==== src/Models/Order.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Models::OrderStatus::OrderStatus;
+
+#[allow(non_snake_case)]
+#[derive(Debug, Clone)]
+pub struct Order {
+    pub Id: uuid::Uuid,
+    pub CustomerName: String,
+    pub Note: Option<String>,
+    pub CreatedAt: chrono::DateTime<chrono::Utc>,
+    pub Status: OrderStatus,
+    pub Lines: Vec<crate::Models::Order::Line>,
+}
+impl Order {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Total(&self) -> AppResult<rust_decimal::Decimal> {
+        // BE-X001: not converted. source: Models/Order.cs:12-12
+        // | => Lines.Sum(l => l.Subtotal())
+        unimplemented!("BE-X001: Order.Total.get not converted")
+    }
+    pub fn new() -> Self {
+        Self {
+            Id: uuid::Uuid::new_v4(),
+            CustomerName: String::new(),
+            Note: None,
+            CreatedAt: chrono::Utc::now(),
+            Status: Default::default(),
+            Lines: Vec::new(),
+        }
+    }
+    #[allow(non_snake_case)]
+    pub fn new_2(customerName: String) -> Self {
+        let mut value = Self::new();
+        value.CustomerName = customerName.clone();
+        value
+    }
+}
+#[allow(non_snake_case)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct Line {
+    #[serde(rename = "sku", default)]
+    pub Sku: String,
+    #[serde(rename = "quantity", default)]
+    pub Quantity: i32,
+    #[serde(rename = "unitPrice", default)]
+    pub UnitPrice: rust_decimal::Decimal,
+}
+impl Line {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Subtotal(&self) -> AppResult<rust_decimal::Decimal> {
+        return Ok(rust_decimal::Decimal::from(self.Quantity) * self.UnitPrice);
+    }
+}
+
+==== src/Models/OrderStatus.rs
+use crate::conv_runtime::{AppError, AppResult};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, serde::Serialize, serde::Deserialize)]
+#[serde(into = "i32", try_from = "i32")]
+pub enum OrderStatus {
+    #[default]
+    Draft = 0,
+    Placed = 1,
+    Cancelled = 2,
+}
+impl From<OrderStatus> for i32 {
+    fn from(value: OrderStatus) -> i32 {
+        value as i32
+    }
+}
+impl TryFrom<i32> for OrderStatus {
+    type Error = &'static str;
+    fn try_from(value: i32) -> std::result::Result<Self, &'static str> {
+        match value {
+            0 => Ok(Self::Draft),
+            1 => Ok(Self::Placed),
+            2 => Ok(Self::Cancelled),
+            _ => Err("unknown OrderStatus value"),
+        }
+    }
+}
+impl std::str::FromStr for OrderStatus {
+    type Err = &'static str;
+    fn from_str(value: &str) -> std::result::Result<Self, &'static str> {
+        if value.eq_ignore_ascii_case("Draft") || value == "0" {
+            return Ok(Self::Draft);
+        }
+        if value.eq_ignore_ascii_case("Placed") || value == "1" {
+            return Ok(Self::Placed);
+        }
+        if value.eq_ignore_ascii_case("Cancelled") || value == "2" {
+            return Ok(Self::Cancelled);
+        }
+        Err("unknown OrderStatus value")
+    }
+}
+
+==== src/Models/Product.rs
+use crate::conv_runtime::{AppError, AppResult};
+
+#[allow(non_snake_case)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct Product {
+    #[serde(rename = "id", default)]
+    pub Id: uuid::Uuid,
+    #[serde(rename = "name", default)]
+    pub Name: String,
+    #[serde(rename = "type", default)]
+    pub Type: String,
+    #[serde(rename = "price", default)]
+    pub Price: rust_decimal::Decimal,
+    #[serde(rename = "tags", default)]
+    pub Tags: std::collections::HashMap<String, String>,
+}
+impl Product {
+    pub fn r#match(&self, term: String) -> AppResult<bool> {
+        return Ok(crate::conv_runtime::ordinal_upper(&self.Name).contains(&crate::conv_runtime::ordinal_upper(&term.clone())) || self.Tags.contains_key(&term.clone()));
+    }
+}
+
+==== src/Models/mod.rs
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Order;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod OrderStatus;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Product;
+
+==== src/Services/IOrderService.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Dtos::OrderDtos::OrderDto;
+use crate::Dtos::OrderDtos::OrderLineDto;
+use crate::Models::Order::Order;
+use crate::Models::OrderStatus::OrderStatus;
+
+pub trait IOrderService: Send + Sync {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn List(&self, status: Option<OrderStatus>) -> AppResult<Vec<OrderDto>>;
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Get(&self, id: uuid::Uuid) -> AppResult<OrderDto>;
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Add(&self, order: Order) -> AppResult<OrderDto>;
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Add_2(&self, customerName: String, lines: Vec<OrderLineDto>) -> AppResult<OrderDto>;
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Cancel(&self, id: uuid::Uuid, reason: Option<String>) -> AppResult<OrderDto>;
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn TotalsByCustomer(&self) -> AppResult<std::collections::HashMap<String, rust_decimal::Decimal>>;
+}
+
+==== src/Services/OrderService.rs
+use crate::conv_runtime::{AppError, AppResult};
+use crate::Dtos::OrderDtos::OrderDto;
+use crate::Dtos::OrderDtos::OrderLineDto;
+use crate::Errors::ApiException::ConflictException;
+use crate::Errors::ApiException::NotFoundException;
+use crate::Models::Order::Line;
+use crate::Models::Order::Order;
+use crate::Models::OrderStatus::OrderStatus;
+
+#[derive(Debug, Clone)]
+pub struct OrderService {
+    pub(crate) _store: std::collections::HashMap<uuid::Uuid, Order>,
+}
+impl OrderService {
+    pub fn conv_make(_scope: &crate::conv_runtime::Scope) -> AppResult<std::sync::Arc<Self>> {
+        Err(AppError::not_converted("BE-X003"))
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Find(&self, id: uuid::Uuid) -> AppResult<Order> {
+        // BE-X001: not converted. source: Services/OrderService.cs:69-77
+        // | private Order Find(Guid id)
+        // | {
+        // |     if (!_store.TryGetValue(id, out var order))
+        // |     {
+        // |         throw new NotFoundException("<hidden, see Services/OrderService.cs:73>", id);
+        // |     }
+        // |
+        // |     return order;
+        // | }
+        unimplemented!("BE-X001: OrderService.Find not converted")
+    }
+}
+impl crate::Services::IOrderService::IOrderService for OrderService {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn List(&self, status: Option<OrderStatus>) -> AppResult<Vec<OrderDto>> {
+        // BE-X001: not converted. source: Services/OrderService.cs:11-18
+        // | public List<OrderDto> List(OrderStatus? status)
+        // | {
+        // |     return _store.Values
+        // |         .Where(o => status == null || o.Status == status)
+        // |         .OrderByDescending(o => o.CreatedAt)
+        // |         .Select(OrderDto.From)
+        // |         .ToList();
+        // | }
+        unimplemented!("BE-X001: OrderService.List not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Get(&self, id: uuid::Uuid) -> AppResult<OrderDto> {
+        // BE-X001: not converted. source: Services/OrderService.cs:20-20
+        // | public OrderDto Get(Guid id) => OrderDto.From(Find(id));
+        unimplemented!("BE-X001: OrderService.Get not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Add(&self, order: Order) -> AppResult<OrderDto> {
+        // BE-X007: not converted. source: Services/OrderService.cs:22-26
+        // | public OrderDto Add(Order order)
+        // | {
+        // |     _store[order.Id] = order;
+        // |     return OrderDto.From(order);
+        // | }
+        unimplemented!("BE-X007: OrderService.Add not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Add_2(&self, customerName: String, lines: Vec<OrderLineDto>) -> AppResult<OrderDto> {
+        // BE-X007: not converted. source: Services/OrderService.cs:28-37
+        // | public OrderDto Add(string customerName, List<OrderLineDto> lines)
+        // | {
+        // |     var order = new Order(customerName) { Status = OrderStatus.Placed };
+        // |     foreach (var line in lines)
+        // |     {
+        // |         order.Lines.Add(new Order.Line { Sku = line.Sku, Quantity = line.Quantity, UnitPrice = line.UnitPrice });
+        // |     }
+        // |
+        // |     return Add(order);
+        // | }
+        unimplemented!("BE-X007: OrderService.Add not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn Cancel(&self, id: uuid::Uuid, reason: Option<String>) -> AppResult<OrderDto> {
+        // BE-X007: not converted. source: Services/OrderService.cs:39-50
+        // | public OrderDto Cancel(Guid id, string? reason)
+        // | {
+        // |     var order = Find(id);
+        // |     if (order.Status == OrderStatus.Cancelled)
+        // |     {
+        // |         throw new ConflictException("<hidden, see Services/OrderService.cs:44>");
+        // |     }
+        // |
+        // |     order.Status = OrderStatus.Cancelled;
+        // |     order.Note = reason ?? order.Note;
+        // |     return OrderDto.From(order);
+        // | }
+        unimplemented!("BE-X007: OrderService.Cancel not converted")
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    fn TotalsByCustomer(&self) -> AppResult<std::collections::HashMap<String, rust_decimal::Decimal>> {
+        // BE-X001: not converted. source: Services/OrderService.cs:53-67
+        // | public Dictionary<string, decimal> TotalsByCustomer()
+        // | {
+        // |     static decimal Discounted(decimal total) => total switch
+        // |     {
+        // |         >= 1000m => Math.Round(total * 0.90m, 2, MidpointRounding.AwayFromZero),
+        // |         >= 500m => Math.Round(total * 0.95m, 2, MidpointRounding.AwayFromZero),
+        // |         _ => total
+        // |     };
+        // |
+        // |     return _store.Values
+        // |         .Where(o => o.Status == OrderStatus.Placed)
+        // |         .GroupBy(o => o.CustomerName.Trim(), StringComparer.OrdinalIgnoreCase)
+        // |         .OrderBy(g => g.Key)
+        // |         .ToDictionary(g => g.Key, g => Discounted(g.Sum(o => o.Total)));
+        // | }
+        unimplemented!("BE-X001: OrderService.TotalsByCustomer not converted")
+    }
+}
+
+==== src/Services/Pricing.Rules.rs
+use crate::conv_runtime::{AppError, AppResult};
+
+pub struct PricingRules;
+impl PricingRules {
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Apply(price: rust_decimal::Decimal) -> AppResult<rust_decimal::Decimal> {
+        return Ok(Self::Apply_2(price, rust_decimal::Decimal::new(0, 0))?);
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Apply_2(price: rust_decimal::Decimal, percent: rust_decimal::Decimal) -> AppResult<rust_decimal::Decimal> {
+        return Ok(price - ((price * percent).checked_div(rust_decimal::Decimal::new(100, 0)).ok_or_else(|| AppError::internal("DivideByZeroException"))?));
+    }
+    #[allow(non_snake_case, non_upper_case_globals)]
+    pub fn Label(r#type: String, price: rust_decimal::Decimal) -> AppResult<String> {
+        let mut r#loop = if (r#type.encode_utf16().count() as i32) == 0 { "general".to_string() } else { r#type.clone() };
+        return Ok(format!("{}: {:.2}", r#loop.clone(), (price).round_dp_with_strategy(2, rust_decimal::RoundingStrategy::MidpointAwayFromZero)));
+    }
+}
+
+==== src/Services/mod.rs
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod IOrderService;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod OrderService;
+#[allow(non_snake_case, non_upper_case_globals)]
+#[path = "Pricing.Rules.rs"]
+pub mod Pricing_Rules;
+
+==== src/conv_front.rs
+//! The front: this app stands before the old one. A route that is open here
+//! and was proven to do the same is answered here; every other request goes to
+//! the old app, unchanged, and the old app applies its own login checks. Off
+//! unless `CONV_OLD_APP` is set.
+//!
+//! Which routes are open is read from `.converter/report.json`, as the
+//! conversion wrote it; which are proven, from `.converter/proven.json`, as the
+//! comparison wrote it. Both can send a route to the old app, never open one
+//! here: what the gate closed is closed in the code. The list is of one `src`
+//! and one source folder (`CONV_FRONT_SOURCE`, else the one it names): where
+//! either changed, nothing is proven.
+//!
+//! Settings: `CONV_OLD_APP` (`http://127.0.0.1:5000`), `CONV_FRONT_OLD`
+//! (addresses to send back to the old app, `GET /api/tags, /api/users`, or
+//! `all`), `CONV_FRONT_REPORT` (the report file), `CONV_FRONT_SAYS=1` (a check
+//! mode: an answer says who gave it in `x-conv-side`).
+//!
+//! The `Host` rule: an HTTP/1.1 request has exactly one `Host`, which is passed
+//! on as it is, so that addresses the old app writes point at the front.
+
+use std::net::{SocketAddr, ToSocketAddrs};
+use std::path::{Path, PathBuf};
+use std::pin::Pin;
+use std::sync::Arc;
+use std::task::{Context, Poll};
+use std::time::Duration;
+
+use axum::body::{Body, Bytes};
+use axum::extract::Request;
+use axum::http::{HeaderMap, HeaderName, HeaderValue, Method, StatusCode, Version, header};
+use axum::middleware::Next;
+use axum::response::{IntoResponse, Response};
+use http_body_util::BodyExt as _;
+use hyper::body::{Body as _, Frame};
+use tokio::sync::mpsc::Receiver;
+
+/// The manifest and the lock file this program was built with. The files of
+/// `src` are listed at the end of this file.
+const MANIFEST: &[u8] = include_bytes!("../Cargo.toml");
+const LOCK: &[u8] = include_bytes!("../Cargo.lock");
+
+/// The stamp of the code this program was built from, as the comparison takes
+/// it of the folder. A file the list does not name makes the two differ.
+fn built() -> String {
+    let mut all: Vec<stamp::File> = BUILT_SRC
+        .iter()
+        .map(|(name, content)| ((*name).to_owned(), content.to_vec()))
+        .collect();
+    // Folder by folder, as the files are read.
+    all.sort_by(|a, b| a.0.split('/').cmp(b.0.split('/')));
+    all.push(("Cargo.toml".into(), MANIFEST.to_vec()));
+    all.push(("Cargo.lock".into(), LOCK.to_vec()));
+    stamp::of(&all)
+}
+
+/// The report of the project this program was built in, never of the current
+/// folder; `named` is `CONV_FRONT_REPORT`.
+pub(crate) fn report_file(named: Option<String>) -> String {
+    named.unwrap_or_else(|| {
+        format!("{}/.converter/report.json", env!("CARGO_MANIFEST_DIR"))
+    })
+}
+
+/// The security review of the front. Until it has said yes, this is `false`
+/// and `CONV_OLD_APP` is ignored.
+const KARAN_REVIEWED_FRONT: bool = false;
+
+const SIDE: &str = "x-conv-side";
+const URI_LIMIT: usize = 8 * 1024;
+const HEADER_LIMIT: usize = 32 * 1024;
+/// Of the old app's answer: the most its head may take, and its header lines.
+const HEAD_LIMIT: usize = 64 * 1024;
+const HEADER_COUNT: usize = 100;
+
+/// Headers of one connection (RFC 9110 7.6.1), never passed on.
+const HOP: [&str; 10] = [
+    "connection",
+    "keep-alive",
+    "proxy-connection",
+    "proxy-authenticate",
+    "proxy-authorization",
+    "proxy-authentication-info",
+    "te",
+    "trailer",
+    "transfer-encoding",
+    "upgrade",
+];
+
+/// What a client may not say for a front that stands before the old app.
+const CLAIMS: [&str; 14] = [
+    // Another method than the one the front decides by, and who calls: a
+    // platform may set these, a client may not.
+    "x-http-method-override",
+    "x-http-method",
+    "x-method-override",
+    "x-remote-user",
+    "remote-user",
+    "forwarded",
+    "x-real-ip",
+    "x-client-ip",
+    "x-client-cert",
+    "true-client-ip",
+    "cf-connecting-ip",
+    "x-cluster-client-ip",
+    "ms-aspnetcore-token",
+    "ms-aspnetcore-clientcert",
+];
+
+fn claims(name: &str) -> bool {
+    CLAIMS.contains(&name)
+        || [
+            "x-forwarded-",
+            "x-original-",
+            "x-rewrite-",
+            "x-arr-",
+            "x-ms-client-principal",
+            "x-ms-token-",
+            "x-ssl-client",
+        ]
+            .iter()
+            .any(|p| name.starts_with(p))
+}
+
+/// How long the old app may take.
+#[derive(Clone, Copy)]
+pub(crate) struct Times {
+    pub connect: Duration,
+    /// To the start of its answer, the request body with it.
+    pub answer: Duration,
+    /// Between two pieces of its answer.
+    pub idle: Duration,
+}
+
+impl Default for Times {
+    fn default() -> Self {
+        let long = Duration::from_secs(100);
+        Self {
+            connect: Duration::from_secs(5),
+            answer: long,
+            idle: long,
+        }
+    }
+}
+
+#[derive(PartialEq)]
+enum Part {
+    /// In lower case.
+    Text(String),
+    Value,
+    Rest,
+}
+
+struct Address {
+    verb: String,
+    parts: Vec<Part>,
+    here: bool,
+    /// Who answers it and why, for the reader.
+    said: String,
+}
+
+pub(crate) struct Front {
+    old: SocketAddr,
+    addresses: Vec<Address>,
+    says: bool,
+    times: Times,
+}
+
+fn parts(path: &str) -> Vec<Part> {
+    path.split('/')
+        .filter(|p| !p.is_empty())
+        .map(|p| {
+            if p.starts_with("{*") {
+                Part::Rest
+            } else if p.contains('{') {
+                Part::Value
+            } else {
+                Part::Text(p.to_ascii_lowercase())
+            }
+        })
+        .collect()
+}
+
+/// One entry of `CONV_FRONT_OLD`: a verb or any, an address or all.
+struct Back<'a> {
+    verb: Option<&'a str>,
+    path: Option<Vec<Part>>,
+}
+
+impl Back<'_> {
+    /// By the shape of the address: the names of values and an end `/` do not
+    /// count, nor does the case of letters.
+    fn is(&self, verb: &str, path: &str) -> bool {
+        self.verb.is_none_or(|v| v.eq_ignore_ascii_case(verb))
+            && self.path.as_ref().is_none_or(|p| *p == parts(path))
+    }
+}
+
+/// The entries of `CONV_FRONT_OLD`. It is the switch for when something is
+/// wrong, so an entry that sends nothing back stops the start.
+fn sent_back<'a>(written: &'a str, list: &[serde_json::Value]) -> Result<Vec<Back<'a>>, String> {
+    let mut entries = Vec::new();
+    for one in written.split(',').map(str::trim).filter(|one| !one.is_empty()) {
+        let words: Vec<&str> = one.split_whitespace().collect();
+        let (verb, path) = match words[..] {
+            [path] => (None, Some(path)),
+            [verb, path] => (Some(verb), Some(path)),
+            _ => (None, None),
+        };
+        let entry = path
+            .filter(|p| p.eq_ignore_ascii_case("all") || p.starts_with('/'))
+            .map(|p| Back {
+                verb,
+                path: (!p.eq_ignore_ascii_case("all")).then(|| parts(p)),
+            })
+            .filter(|entry| {
+                list.iter().any(|a| {
+                    let text = |key: &str| a[key].as_str().unwrap_or_default();
+                    entry.is(text("verb"), text("path"))
+                })
+            });
+        match entry {
+            Some(entry) => entries.push(entry),
+            None => {
+                return Err(format!(
+                    "the front cannot be used: CONV_FRONT_OLD has `{}`, which is no address of \
+                     the report. Write `GET /api/tags, /api/users/{{id}}`, or `all`.",
+                    one.replace(char::is_control, " ")
+                ));
+            }
+        }
+    }
+    Ok(entries)
+}
+
+/// The old app's address: `http`, this computer only, and nothing else in it.
+/// It is looked up once, here.
+pub(crate) fn target(written: &str) -> Result<SocketAddr, String> {
+    let refused = |why: &str| {
+        Err(format!(
+            "CONV_OLD_APP is refused: {why}. Give http://127.0.0.1:<port>."
+        ))
+    };
+    let Some(rest) = written.strip_prefix("http://") else {
+        return refused("only http on this computer is used");
+    };
+    let rest = rest.strip_suffix('/').unwrap_or(rest);
+    if rest.contains(['/', '?', '#', '@', '\\']) {
+        return refused("it has more than a host and a port");
+    }
+    if rest
+        .rsplit_once(':')
+        .is_none_or(|(_, port)| port.parse::<u16>().is_err())
+    {
+        return refused("it names no port");
+    }
+    let found: Vec<SocketAddr> = match rest.to_socket_addrs() {
+        Ok(found) => found.collect(),
+        Err(_) => return refused("its host is not known"),
+    };
+    if found
+        .iter()
+        .any(|a| !a.ip().to_canonical().is_loopback() || a.port() == 0)
+    {
+        return refused("its host is not this computer");
+    }
+    // The old app listens on 127.0.0.1; `localhost` can also give `::1`.
+    match found.iter().find(|a| a.is_ipv4()).or_else(|| found.first()) {
+        Some(first) => Ok(*first),
+        None => refused("its host is not known"),
+    }
+}
+
+impl Front {
+    /// `report` is `.converter/report.json`; `proven` is `proven.json` as
+    /// [`of_this_code`] let it through, or empty; `back` is `CONV_FRONT_OLD`.
+    pub(crate) fn new(
+        old: &str,
+        report: &str,
+        proven: &str,
+        back: &str,
+        says: bool,
+        times: Times,
+    ) -> Result<Self, String> {
+        let old = target(old)?;
+        let report: serde_json::Value = serde_json::from_str(report)
+            .map_err(|_| "the front cannot be used: the report cannot be read".to_owned())?;
+        let decided = &report["front"];
+        let Some(list) = decided["addresses"].as_array() else {
+            return Err(
+                "the front cannot be used: the report names no addresses. Convert again.".into(),
+            );
+        };
+        let refused: Vec<&str> = decided["refused"]
+            .as_array()
+            .map(|all| all.iter().filter_map(serde_json::Value::as_str).collect())
+            .unwrap_or_default();
+        if !refused.is_empty() {
+            return Err(format!(
+                "forwarding is refused for this app: {}",
+                refused.join("; ")
+            ));
+        }
+        let proven: serde_json::Value = serde_json::from_str(proven).unwrap_or_default();
+        let proven = proven["addresses"].as_array().cloned().unwrap_or_default();
+        let back = sent_back(back, list)?;
+        let addresses = list
+            .iter()
+            .map(|a| {
+                let verb = a["verb"].as_str().unwrap_or_default().to_ascii_uppercase();
+                let path = a["path"].as_str().unwrap_or_default();
+                let sent_back = back.iter().any(|entry| entry.is(&verb, path));
+                let open = a["side"].as_str() == Some("rust");
+                let proof = proven.iter().find(|p| {
+                    p["verb"].as_str() == a["verb"].as_str() && p["path"].as_str() == Some(path)
+                });
+                let state = proof.and_then(|p| p["state"].as_str()).unwrap_or_default();
+                let (mut label, why) = match (open, state) {
+                    (false, _) => ("old app: not converted", a["why"].as_str()),
+                    (true, "proven") => ("Rust (proven)", proof.and_then(|p| p["why"].as_str())),
+                    (true, "different") => (
+                        "old app: gave a different answer",
+                        proof.and_then(|p| p["why"].as_str()),
+                    ),
+                    (true, _) => (
+                        "old app: not proven yet",
+                        proof.and_then(|p| p["why"].as_str()),
+                    ),
+                };
+                let here = open && state == "proven" && !sent_back;
+                if sent_back && open && state == "proven" {
+                    label = "old app: sent back by CONV_FRONT_OLD";
+                }
+                let said = format!("{verb} {path}: {label}: {}", why.unwrap_or("not compared"))
+                    .replace(char::is_control, " ");
+                Address {
+                    verb,
+                    parts: parts(path),
+                    here,
+                    said,
+                }
+            })
+            .collect();
+        Ok(Self {
+            old,
+            addresses,
+            says,
+            times,
+        })
+    }
+
+    /// How many addresses answer here, and how many in the old app.
+    pub(crate) fn counts(&self) -> (usize, usize) {
+        let here = self.addresses.iter().filter(|a| a.here).count();
+        (here, self.addresses.len() - here)
+    }
+
+    /// Who answers each address, one line each.
+    pub(crate) fn lines(&self) -> impl Iterator<Item = &str> {
+        self.addresses.iter().map(|a| a.said.as_str())
+    }
+
+    /// Whether this app answers. In doubt it does not: the old app then does.
+    pub(crate) fn here(&self, method: &Method, path: &str) -> bool {
+        let Some(inner) = path.strip_prefix('/') else {
+            return false;
+        };
+        let inner = inner.strip_suffix('/').unwrap_or(inner);
+        let asked: Vec<(Vec<u8>, bool)> = match inner {
+            "" => Vec::new(),
+            _ => inner
+                .split('/')
+                .map(|s| {
+                    let plain = decoded(s);
+                    let written = plain != s.as_bytes();
+                    (plain, written)
+                })
+                .collect(),
+        };
+        if asked
+            .iter()
+            .any(|(s, _)| matches!(s.as_slice(), b"" | b"." | b".."))
+        {
+            return false;
+        }
+        // The address that fits best, a text before a value, segment by segment.
+        let fit = |address: &Address| -> Option<Vec<u8>> {
+            let mut score = Vec::new();
+            for (at, part) in address.parts.iter().enumerate() {
+                match part {
+                    Part::Rest => {
+                        score.push(0);
+                        return Some(score);
+                    }
+                    Part::Value => {
+                        asked.get(at)?;
+                        score.push(1);
+                    }
+                    Part::Text(text) => {
+                        let (s, _) = asked.get(at)?;
+                        s.eq_ignore_ascii_case(text.as_bytes()).then_some(())?;
+                        score.push(2);
+                    }
+                }
+            }
+            (score.len() == asked.len()).then_some(score)
+        };
+        let Some(best) = self.addresses.iter().filter_map(&fit).max() else {
+            return false;
+        };
+        let mut found = self
+            .addresses
+            .iter()
+            .filter(|a| fit(a).as_ref() == Some(&best))
+            .filter(|a| a.verb == method.as_str() || a.verb == "ANY")
+            .peekable();
+        // A literal written with `%` is read differently by the two sides.
+        let encoded = asked
+            .iter()
+            .zip(&best)
+            .any(|((_, written), score)| *written && *score == 2);
+        !encoded && found.peek().is_some() && found.all(|a| a.here)
+    }
+}
+
+fn decoded(segment: &str) -> Vec<u8> {
+    let bytes = segment.as_bytes();
+    let hex = |b: u8| (b as char).to_digit(16).map(|d| d as u8);
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut at = 0;
+    while at < bytes.len() {
+        let pair = (bytes[at] == b'%')
+            .then(|| Some(hex(*bytes.get(at + 1)?)? * 16 + hex(*bytes.get(at + 2)?)?));
+        match pair.flatten() {
+            Some(byte) => {
+                out.push(byte);
+                at += 3;
+            }
+            None => {
+                out.push(bytes[at]);
+                at += 1;
+            }
+        }
+    }
+    out
+}
+
+/// The text of the list, where it is of the code that is there now: the
+/// generated project at `out` and the source folder, `source` or the one the
+/// list names. Else the reason why nothing is proven.
+pub(crate) fn of_this_code(out: &Path, source: Option<&Path>) -> Result<String, String> {
+    let text = std::fs::read_to_string(out.join(".converter/proven.json"))
+        .map_err(|_| "nothing was compared yet (convert with --run-old-app)".to_owned())?;
+    let list: serde_json::Value =
+        serde_json::from_str(&text).map_err(|_| "the list cannot be read".to_owned())?;
+    let same = |kept: &str, now: Option<String>| now.is_some_and(|n| list[kept] == n.as_str());
+    if !same("rust", stamp::generated(out)) {
+        return Err("the generated code is not the code that was compared".into());
+    }
+    if list["rust"] != built().as_str() {
+        return Err(
+            "this program was not built from the code that was compared: build it again".into(),
+        );
+    }
+    let named = list["source_folder"].as_str().unwrap_or_default();
+    let source = source.unwrap_or(Path::new(named));
+    if !same("source", stamp::source(source)) {
+        return Err("the source folder is not there or is not the source that was compared".into());
+    }
+    Ok(text)
+}
+
+#[cfg(test)]
+pub(crate) fn stamps(out: &Path, source: &Path) -> (String, String) {
+    (
+        stamp::generated(out).unwrap_or_default(),
+        stamp::source(source).unwrap_or_default(),
+    )
+}
+
+/// Every forwarded request reaches the old app from this computer, so the
+/// front serves this computer only.
+pub(crate) fn loopback_only(listen: SocketAddr) -> Result<(), String> {
+    if listen.ip().to_canonical().is_loopback() {
+        return Ok(());
+    }
+    Err(format!(
+        "the front cannot be used: this app listens on {listen}, which others can reach. With an \
+         old app behind it, it serves this computer only: set ADDR=127.0.0.1:<port>, or unset \
+         CONV_OLD_APP. A proxy or tunnel in front of it is not allowed yet."
+    ))
+}
+
+/// The router of this app, with the front before it where one is asked for.
+pub fn front(router: axum::Router, listen: SocketAddr) -> Result<axum::Router, String> {
+    let Some(old) = std::env::var_os("CONV_OLD_APP").filter(|v| !v.is_empty()) else {
+        return Ok(router);
+    };
+    if !KARAN_REVIEWED_FRONT {
+        println!(
+            "CONV_OLD_APP is ignored: the front to the old app is switched off until its security \
+             review. Routes that are not converted answer 501."
+        );
+        return Ok(router);
+    }
+    loopback_only(listen)?;
+    let file = report_file(std::env::var("CONV_FRONT_REPORT").ok());
+    let report = std::fs::read_to_string(&file)
+        .map_err(|e| format!("the front cannot be used: {file}: {e}"))?;
+    // The report lies in `.converter` of the project it is of.
+    let out = Path::new(&file)
+        .parent()
+        .and_then(Path::parent)
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let source = std::env::var_os("CONV_FRONT_SOURCE").map(PathBuf::from);
+    let proven = of_this_code(out, source.as_deref()).unwrap_or_else(|why| {
+        println!("Front: nothing counts as proven: {why}. Every address goes to the old app.");
+        String::new()
+    });
+    let old = old.to_string_lossy();
+    let back = std::env::var("CONV_FRONT_OLD").unwrap_or_default();
+    let says = std::env::var("CONV_FRONT_SAYS").is_ok_and(|v| v == "1");
+    let front = Front::new(&old, &report, &proven, &back, says, Times::default())?;
+    if front.old.port() == listen.port() {
+        return Err("the front cannot be used: CONV_OLD_APP is the address of this app".into());
+    }
+    let (here, there) = front.counts();
+    println!(
+        "Front: {here} addresses answer in Rust (proven), {there} in the old app at http://{}. \
+         Every other request goes to the old app. This computer only: a proxy or tunnel in front \
+         of this app is not allowed yet.",
+        front.old
+    );
+    front.lines().for_each(|line| println!("  {line}"));
+    Ok(before(router, front))
+}
+
+pub(crate) fn before(router: axum::Router, front: Front) -> axum::Router {
+    let front = Arc::new(front);
+    axum::Router::new()
+        .fallback_service(router)
+        .layer(axum::middleware::from_fn(
+            move |request: Request, next: Next| answer(front.clone(), request, next),
+        ))
+}
+
+async fn answer(front: Arc<Front>, request: Request, next: Next) -> Response {
+    let here = front.here(request.method(), request.uri().path());
+    let (mut response, side) = match here {
+        // What is refused here stays refused: nothing is asked twice.
+        true => (next.run(request).await, "rust"),
+        false => (pass(&front, request).await, "old"),
+    };
+    if front.says {
+        response
+            .headers_mut()
+            .insert(SIDE, HeaderValue::from_static(side));
+    }
+    response
+}
+
+fn plain(status: StatusCode, text: &'static str) -> Response {
+    let head = [(header::CONTENT_TYPE, "text/plain; charset=utf-8")];
+    (status, head, text).into_response()
+}
+
+/// What is not passed on as a request, and the answer to it.
+fn refusal(request: &Request) -> Option<Response> {
+    let headers = request.headers();
+    let tokens = |name: HeaderName| {
+        headers
+            .get_all(name)
+            .iter()
+            .flat_map(|v| v.to_str().unwrap_or("?").split(','))
+            .map(|t| t.trim().to_ascii_lowercase())
+            .collect::<Vec<_>>()
+    };
+    let upgrade = tokens(header::UPGRADE);
+    let asks = tokens(header::CONNECTION).iter().any(|t| t == "upgrade");
+    if request.method() == Method::CONNECT || (asks && upgrade.iter().any(|u| u != "h2c")) {
+        return Some(plain(
+            StatusCode::NOT_IMPLEMENTED,
+            "Connection upgrades (WebSocket) are not passed on to the old app yet.",
+        ));
+    }
+    let coded = tokens(header::TRANSFER_ENCODING);
+    if !coded.is_empty() && (coded != ["chunked"] || headers.contains_key(header::CONTENT_LENGTH)) {
+        return Some(plain(StatusCode::BAD_REQUEST, "Bad Request"));
+    }
+    if headers.get_all(header::CONTENT_LENGTH).iter().count() > 1 {
+        return Some(plain(StatusCode::BAD_REQUEST, "Bad Request"));
+    }
+    let hosts = headers.get_all(header::HOST).iter().count();
+    let other = request.uri().authority().is_some_and(|a| {
+        headers
+            .get(header::HOST)
+            .is_none_or(|h| !h.as_bytes().eq_ignore_ascii_case(a.as_str().as_bytes()))
+    });
+    if hosts > 1 || other || (hosts == 0 && request.version() != Version::HTTP_10) {
+        return Some(plain(StatusCode::BAD_REQUEST, "Bad Request"));
+    }
+    if request.uri().to_string().len() > URI_LIMIT {
+        return Some(plain(StatusCode::URI_TOO_LONG, "URI Too Long"));
+    }
+    let size: usize = headers
+        .iter()
+        .map(|(n, v)| n.as_str().len() + v.len() + 4)
+        .sum();
+    (size > HEADER_LIMIT).then(|| {
+        plain(
+            StatusCode::REQUEST_HEADER_FIELDS_TOO_LARGE,
+            "Header Fields Too Large",
+        )
+    })
+}
+
+/// The headers of one connection are taken out, also those `Connection` names.
+fn strip(headers: &mut HeaderMap) {
+    let named: Vec<HeaderName> = headers
+        .get_all(header::CONNECTION)
+        .iter()
+        .filter_map(|v| v.to_str().ok())
+        .flat_map(|v| v.split(','))
+        .filter_map(|t| t.trim().parse().ok())
+        .filter(|n| *n != header::HOST && *n != header::CONTENT_LENGTH)
+        .collect();
+    for name in named {
+        headers.remove(name);
+    }
+    for name in HOP {
+        headers.remove(name);
+    }
+}
+
+async fn pass(front: &Front, request: Request) -> Response {
+    if let Some(refused) = refusal(&request) {
+        return refused;
+    }
+    let (mut parts, body) = request.into_parts();
+    strip(&mut parts.headers);
+    let claimed: Vec<HeaderName> = parts
+        .headers
+        .keys()
+        .filter(|n| claims(n.as_str()))
+        .cloned()
+        .collect();
+    for name in claimed {
+        parts.headers.remove(name);
+    }
+    if !parts.headers.contains_key(header::HOST)
+        && let Ok(host) = HeaderValue::from_str(&front.old.to_string())
+    {
+        parts.headers.insert(header::HOST, host);
+    }
+    let request = Request::from_parts(parts, body);
+
+    let away = || {
+        plain(
+            StatusCode::BAD_GATEWAY,
+            "Bad Gateway: the old app did not answer.",
+        )
+    };
+    // A connection of its own for each request: nothing is ever sent again.
+    let connect = tokio::net::TcpStream::connect(front.old);
+    let Ok(Ok(stream)) = tokio::time::timeout(front.times.connect, connect).await else {
+        return away();
+    };
+    match tokio::time::timeout(front.times.answer, ask(stream, request)).await {
+        Err(_) => plain(
+            StatusCode::GATEWAY_TIMEOUT,
+            "Gateway Timeout: the old app took too long.",
+        ),
+        Ok(None) => away(),
+        Ok(Some((answer, link))) => answered(answer, link, front.times.idle).unwrap_or_else(away),
+    }
+}
+
+/// The connection to the old app: dropped, it is closed.
+struct Link(tokio::task::AbortHandle);
+
+impl Drop for Link {
+    fn drop(&mut self) {
+        self.0.abort();
+    }
+}
+
+/// The request as the client of `hyper` sends it: the path alone, HTTP/1.1,
+/// and chunked where no length was given (else `hyper` sends no body with a
+/// `GET`).
+fn outgoing(request: Request) -> Option<Request> {
+    let (mut parts, body) = request.into_parts();
+    let path = parts.uri.path_and_query().map_or("/", |p| p.as_str());
+    parts.uri = path.parse().ok()?;
+    parts.version = Version::HTTP_11;
+    parts.extensions.clear();
+    if !parts.headers.contains_key(header::CONTENT_LENGTH) && !body.is_end_stream() {
+        let chunked = HeaderValue::from_static("chunked");
+        parts.headers.insert(header::TRANSFER_ENCODING, chunked);
+    }
+    let close = HeaderValue::from_static("close");
+    parts.headers.insert(header::CONNECTION, close);
+    Some(Request::from_parts(parts, body))
+}
+
+/// Sends the request and waits for the head of the answer; `hyper` writes the
+/// body meanwhile.
+async fn ask(
+    stream: tokio::net::TcpStream,
+    request: Request,
+) -> Option<(hyper::Response<hyper::body::Incoming>, Link)> {
+    let request = outgoing(request)?;
+    let (mut sender, connection) = hyper::client::conn::http1::Builder::new()
+        .max_buf_size(HEAD_LIMIT)
+        .max_header_size(HEAD_LIMIT)
+        .max_headers(HEADER_COUNT)
+        .title_case_headers(false)
+        .allow_obsolete_multiline_headers_in_responses(false)
+        .allow_spaces_after_header_name_in_responses(false)
+        .ignore_invalid_headers_in_responses(false)
+        .handshake(hyper_util::rt::TokioIo::new(stream))
+        .await
+        .ok()?;
+    let link = Link(tokio::spawn(connection).abort_handle());
+    let answer = sender.send_request(request).await.ok()?;
+    Some((answer, link))
+}
+
+/// The old app's answer as it goes to the client; `None` where it is not one.
+fn answered(
+    answer: hyper::Response<hyper::body::Incoming>,
+    link: Link,
+    idle: Duration,
+) -> Option<Response> {
+    let (head, mut body) = answer.into_parts();
+    let mut headers = head.headers;
+    // An upgrade was never asked for.
+    if head.status == StatusCode::SWITCHING_PROTOCOLS {
+        return None;
+    }
+    // Any other coding would be taken off the body without a word.
+    let coded: Vec<&HeaderValue> = headers.get_all(header::TRANSFER_ENCODING).iter().collect();
+    if !coded.is_empty() {
+        match coded[..] {
+            [one] if one.as_bytes().eq_ignore_ascii_case(b"chunked") => {}
+            _ => return None,
+        }
+        // Where both are given, the chunks say where the body ends.
+        headers.remove(header::CONTENT_LENGTH);
+    }
+    strip(&mut headers);
+    let (pieces, passed) = tokio::sync::mpsc::channel(4);
+    tokio::spawn(async move {
+        let _link = link;
+        let read = async {
+            loop {
+                let next = tokio::time::timeout(idle, body.frame());
+                let piece = match next.await {
+                    Ok(None) => return,
+                    // Trailers are not passed on.
+                    Ok(Some(Ok(frame))) => match frame.into_data() {
+                        Ok(data) => Ok(data),
+                        Err(_) => continue,
+                    },
+                    // An early end is an error, so that a part is never taken
+                    // for the whole.
+                    _ => Err(std::io::Error::other("the old app stopped half way")),
+                };
+                let last = piece.is_err();
+                if pieces.send(piece).await.is_err() || last {
+                    return;
+                }
+            }
+        };
+        tokio::select! {
+            // The client left: the old app is let go.
+            () = pieces.closed() => {}
+            () = read => {}
+        }
+    });
+    let mut response = Response::new(Body::new(Passed(passed)));
+    *response.status_mut() = head.status;
+    *response.headers_mut() = headers;
+    Some(response)
+}
+
+type Piece = std::io::Result<Bytes>;
+
+/// The old app's answer, piece by piece. Its size is not told here, so that
+/// nothing is added to the headers it sent.
+struct Passed(Receiver<Piece>);
+
+impl hyper::body::Body for Passed {
+    type Data = Bytes;
+    type Error = std::io::Error;
+
+    fn poll_frame(
+        mut self: Pin<&mut Self>,
+        context: &mut Context<'_>,
+    ) -> Poll<Option<Result<Frame<Bytes>, Self::Error>>> {
+        self.0
+            .poll_recv(context)
+            .map(|piece| piece.map(|p| p.map(Frame::data)))
+    }
+}
+
+mod stamp {
+//! What a proof is of: a stamp of the generated code and of the source. The
+//! generated `conv_front.rs` holds this same file, so it uses `std` only.
+//!
+//! It tells that a file changed. It is no protection against someone who can
+//! write the folders: that one can write the list too.
+
+use std::fs;
+use std::path::Path;
+
+const MOST_FILES: usize = 20_000;
+const MOST_BYTES: u64 = 64 * 1024 * 1024;
+
+/// What of a source folder decides what the old app does.
+pub fn source_file(name: &str) -> bool {
+    [
+        ".cs", ".csproj", ".props", ".targets", ".config", ".json", ".sln", ".slnx", ".resx",
+        ".cshtml", ".razor",
+    ]
+    .iter()
+    .any(|end| name.to_ascii_lowercase().ends_with(end))
+}
+
+/// Path below the folder and content of one file.
+pub type File = (String, Vec<u8>);
+
+/// The kept files below `root`, in one order; `None` where not all can be read
+/// (a link is not followed, so it is not read).
+pub fn files(root: &Path, keep: fn(&str) -> bool) -> Option<Vec<File>> {
+    fn walk(
+        folder: &Path,
+        below: &str,
+        keep: fn(&str) -> bool,
+        found: &mut Vec<File>,
+        room: &mut u64,
+    ) -> Option<()> {
+        let mut entries = fs::read_dir(folder)
+            .ok()?
+            .collect::<Result<Vec<_>, _>>()
+            .ok()?;
+        entries.sort_by_key(std::fs::DirEntry::file_name);
+        for entry in entries {
+            let name = entry.file_name().into_string().ok()?;
+            let at = format!("{below}{name}");
+            let kind = entry.file_type().ok()?;
+            if kind.is_dir() {
+                if !["bin", "obj", "node_modules", ".git", "target"].contains(&name.as_str()) {
+                    walk(&entry.path(), &format!("{at}/"), keep, found, room)?;
+                }
+            } else if keep(&name) {
+                if !kind.is_file() || found.len() >= MOST_FILES {
+                    return None;
+                }
+                *room = room.checked_sub(entry.metadata().ok()?.len())?;
+                found.push((at, fs::read(entry.path()).ok()?));
+            }
+        }
+        Some(())
+    }
+    let mut found = Vec::new();
+    let mut room = MOST_BYTES;
+    walk(root, "", keep, &mut found, &mut room)?;
+    Some(found)
+}
+
+/// FNV-1a, 128 bits, over names, lengths and contents.
+pub fn of(files: &[File]) -> String {
+    let mut hash: u128 = 0x6c62_272e_07bb_0142_62b8_2175_6295_c58d;
+    let mut add = |bytes: &[u8]| {
+        for byte in bytes {
+            hash ^= u128::from(*byte);
+            hash = hash.wrapping_mul(0x0000_0000_0100_0000_0000_0000_0000_013b);
+        }
+    };
+    for (name, content) in files {
+        add(&(name.len() as u64).to_le_bytes());
+        add(name.as_bytes());
+        add(&(content.len() as u64).to_le_bytes());
+        add(content);
+    }
+    format!("{hash:032x}")
+}
+
+/// The stamp of the generated project at `out`: its `src`, manifest and lock file.
+pub fn generated(out: &Path) -> Option<String> {
+    let mut all = files(&out.join("src"), |name| !name.starts_with('.'))?;
+    all.push(("Cargo.toml".into(), fs::read(out.join("Cargo.toml")).ok()?));
+    // A built project has one; without it no built program matches.
+    if let Ok(lock) = fs::read(out.join("Cargo.lock")) {
+        all.push(("Cargo.lock".into(), lock));
+    }
+    Some(of(&all))
+}
+
+/// The stamp of a source folder.
+pub fn source(folder: &Path) -> Option<String> {
+    let all = files(folder, source_file)?;
+    (!all.is_empty()).then(|| of(&all))
+}
+}
+
+/// Written by the tool: the files of `src`.
+const BUILT_SRC: &[(&str, &[u8])] = &[
+    ("Controllers/OrdersController.rs", include_bytes!("Controllers/OrdersController.rs")),
+    ("Controllers/ProductsController.rs", include_bytes!("Controllers/ProductsController.rs")),
+    ("Controllers/mod.rs", include_bytes!("Controllers/mod.rs")),
+    ("Dtos/OrderDtos.rs", include_bytes!("Dtos/OrderDtos.rs")),
+    ("Dtos/ProductDto.rs", include_bytes!("Dtos/ProductDto.rs")),
+    ("Dtos/mod.rs", include_bytes!("Dtos/mod.rs")),
+    ("Errors/ApiException.rs", include_bytes!("Errors/ApiException.rs")),
+    ("Errors/mod.rs", include_bytes!("Errors/mod.rs")),
+    ("Features/Orders/Create.rs", include_bytes!("Features/Orders/Create.rs")),
+    ("Features/Orders/mod.rs", include_bytes!("Features/Orders/mod.rs")),
+    ("Features/mod.rs", include_bytes!("Features/mod.rs")),
+    ("Models/Order.rs", include_bytes!("Models/Order.rs")),
+    ("Models/OrderStatus.rs", include_bytes!("Models/OrderStatus.rs")),
+    ("Models/Product.rs", include_bytes!("Models/Product.rs")),
+    ("Models/mod.rs", include_bytes!("Models/mod.rs")),
+    ("Services/IOrderService.rs", include_bytes!("Services/IOrderService.rs")),
+    ("Services/OrderService.rs", include_bytes!("Services/OrderService.rs")),
+    ("Services/Pricing.Rules.rs", include_bytes!("Services/Pricing.Rules.rs")),
+    ("Services/mod.rs", include_bytes!("Services/mod.rs")),
+    ("conv_front.rs", include_bytes!("conv_front.rs")),
+    ("conv_routes.rs", include_bytes!("conv_routes.rs")),
+    ("conv_runtime.rs", include_bytes!("conv_runtime.rs")),
+    ("main.rs", include_bytes!("main.rs")),
+];
+
+==== src/conv_routes.rs
+pub fn router() -> axum::Router {
+    const HOSTS: &[&str] = &[];
+    const ROUTES: &[&str] = &["/api/Products", "/api/Products/ping", "/api/Products/{p2}", "/api/orders", "/api/orders/summary", "/api/orders/{p2}", "/api/orders/{p2}/cancel", "/api/products", "/api/products/ping", "/api/products/{p2}"];
+    let routes = axum::Router::new()
+        .route("/api/Products", axum::routing::get(route_ProductsController_Search))
+        .route("/api/Products/ping", axum::routing::get(route_ProductsController_Ping))
+        .route("/api/Products/{p2}", axum::routing::delete(route_ProductsController_Delete))
+        .route("/api/orders", axum::routing::get(route_OrdersController_List).post(route_OrdersController_Create))
+        .route("/api/orders/summary", axum::routing::get(route_OrdersController_Summary))
+        .route("/api/orders/{p2}", axum::routing::get(route_OrdersController_Get))
+        .route("/api/orders/{p2}/cancel", axum::routing::post(route_OrdersController_Cancel))
+        .route("/api/products", axum::routing::get(route_ProductsController_Search))
+        .route("/api/products/ping", axum::routing::get(route_ProductsController_Ping))
+        .route("/api/products/{p2}", axum::routing::delete(route_ProductsController_Delete))
+        .layer(axum::middleware::from_fn(crate::conv_runtime::catch_panic))
+    ;
+    axum::Router::new().fallback_service(routes).layer(axum::middleware::from_fn(
+        |request: axum::extract::Request, next: axum::middleware::Next| {
+            crate::conv_runtime::front(HOSTS, ROUTES, request, next)
+        },
+    ))
+}
+
+#[allow(non_snake_case)]
+async fn route_OrdersController_Cancel() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X003"))
+}
+
+#[allow(non_snake_case)]
+async fn route_OrdersController_Create() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X003"))
+}
+
+#[allow(non_snake_case)]
+async fn route_OrdersController_Get() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X003"))
+}
+
+#[allow(non_snake_case)]
+async fn route_OrdersController_List() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X003"))
+}
+
+#[allow(non_snake_case)]
+async fn route_OrdersController_Summary() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X003"))
+}
+
+#[allow(non_snake_case)]
+async fn route_ProductsController_Delete() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X010"))
+}
+
+#[allow(non_snake_case)]
+async fn route_ProductsController_Ping(headers: axum::http::HeaderMap, method: axum::http::Method) -> crate::conv_runtime::AppResult<axum::response::Response> {
+    if method == axum::http::Method::HEAD {
+        return Ok(axum::response::IntoResponse::into_response(axum::http::StatusCode::METHOD_NOT_ALLOWED));
+    }
+    let mut controller = crate::Controllers::ProductsController::ProductsController::conv_new(&crate::conv_runtime::Scope::default())?;
+    Ok(crate::conv_runtime::by_accept(&headers, crate::conv_runtime::text(Some(controller.Ping()?))))
+}
+
+#[allow(non_snake_case)]
+async fn route_ProductsController_Search() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X010"))
+}
+
+==== src/main.rs
+#![allow(dead_code, unused_imports, unused_variables, unused_mut, clippy::new_without_default, clippy::new_ret_no_self)]
+
+mod conv_front;
+mod conv_routes;
+mod conv_runtime;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Controllers;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Dtos;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Errors;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Features;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Models;
+#[allow(non_snake_case, non_upper_case_globals)]
+pub mod Services;
+
+const CONV_PORT: u16 = 5000;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    tracing_subscriber::fmt::init();
+    let addr = std::env::var("ADDR").unwrap_or_else(|_| format!("127.0.0.1:{CONV_PORT}"));
+    let listener = tokio::net::TcpListener::bind(&addr).await?;
+    let local = listener.local_addr()?;
+    println!("Listening on http://{local}. 127.0.0.1 is this computer only; ADDR sets another address.");
+    let router = conv_front::front(conv_routes::router(), local)?;
+    axum::serve(listener, router).await?;
+    Ok(())
+}

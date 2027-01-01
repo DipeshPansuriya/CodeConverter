@@ -1,0 +1,9 @@
+{
+  "name": "shop-web",
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@ngrx/store": "^21.0.0"
+  }
+}

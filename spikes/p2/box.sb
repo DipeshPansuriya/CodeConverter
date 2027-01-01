@@ -1,0 +1,33 @@
+(version 1)
+;; The locked box of crates/conv-runner/src/boxed.rs, for a Python app: the only
+;; folder it reads and writes beside the system is its work folder.
+(deny default)
+(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))
+(allow process-fork)
+(allow process-exec (subpath "/bin") (subpath "/usr/bin") (subpath (param "WORK")))
+(allow signal (target same-sandbox))
+(deny process-info*)
+(allow process-info* (target same-sandbox))
+(allow sysctl-read
+  (sysctl-name-prefix "hw.")
+  (sysctl-name-prefix "machdep.cpu.")
+  (sysctl-name "kern.argmax" "kern.boottime" "kern.hostname" "kern.maxfilesperproc"
+    "kern.ngroups" "kern.osproductversion" "kern.osrelease" "kern.ostype" "kern.osversion"
+    "kern.osvariant_status" "kern.version" "kern.secure_kernel" "kern.usrstack64"
+    "kern.iossupportversion" "kern.bootargs" "sysctl.proc_translated" "sysctl.proc_native"
+    "vm.loadavg" "security.mac.lockdown_mode_state"))
+(allow file-read*
+  (literal "/")
+  (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/usr/bin")
+  (subpath "/bin")
+  (subpath "/private/var/db/dyld") (subpath "/private/var/db/timezone")
+  (literal "/private/var/select/sh") (literal "/private/etc/localtime")
+  (subpath "/private/etc/ssl")
+  (literal "/dev/null") (literal "/dev/zero") (literal "/dev/random") (literal "/dev/urandom")
+  (subpath (param "WORK")))
+(allow file-read-metadata
+  (literal "/private") (literal "/private/tmp") (literal "/private/etc") (literal "/private/var")
+  (literal "/tmp") (literal "/var") (literal "/etc") (literal "/usr") (literal "/usr/local")
+  (literal "/usr/local/share"))
+(deny file-read* (subpath "/System/Volumes"))
+(allow file-write* (subpath (param "WORK")) (literal "/dev/null"))

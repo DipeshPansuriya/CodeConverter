@@ -1,0 +1,50 @@
+---
+source: crates/conv-backend/src/rustgen/tests.rs
+expression: text
+---
+pub fn router() -> axum::Router {
+    const HOSTS: &[&str] = &[];
+    const ROUTES: &[&str] = &["/", "/api/Users", "/api/Users/{p2}", "/api/users", "/api/users/{p2}", "/docs/index", "/docs/{*p1}", "/files/{p1}"];
+    let routes = axum::Router::new()
+        .route("/", axum::routing::get(root).head(head))
+        .route("/api/Users", axum::routing::post(add).fallback(rest))
+        .route("/api/Users/{p2}", axum::routing::get(route_conv_conflict).delete(remove))
+        .route("/api/users", axum::routing::post(add).fallback(rest))
+        .route("/api/users/{p2}", axum::routing::get(route_conv_conflict).delete(remove))
+        .route("/docs/index", axum::routing::get(index))
+        .route("/docs/{*p1}", axum::routing::get(docs))
+        .route("/files/{p1}", axum::routing::get(file))
+        .layer(axum::middleware::from_fn(crate::conv_runtime::catch_panic))
+    ;
+    axum::Router::new().fallback_service(routes).layer(axum::middleware::from_fn(
+        |request: axum::extract::Request, next: axum::middleware::Next| {
+            crate::conv_runtime::front(HOSTS, ROUTES, request, next)
+        },
+    ))
+}
+
+async fn route_conv_conflict() -> crate::conv_runtime::AppResult<axum::response::Response> {
+    Err(crate::conv_runtime::AppError::not_converted("BE-X009"))
+}
+
+async fn add() {}
+
+async fn docs() {}
+
+async fn file() {}
+
+async fn head() {}
+
+async fn index() {}
+
+async fn one() {}
+
+async fn remove() {}
+
+async fn rest() {}
+
+async fn root() {}
+
+async fn slug() {}
+
+async fn tree() {}

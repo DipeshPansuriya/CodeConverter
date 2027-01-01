@@ -1,0 +1,6 @@
+# runtime
+fastapi==0.111.0
+SQLAlchemy>=2.0
+pydantic-settings==2.2.1 ; python_version >= "3.9"
+psycopg[binary]==3.1.19
+-r extra.txt

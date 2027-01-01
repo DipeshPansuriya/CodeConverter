@@ -1,0 +1,5 @@
+com-two-users	20	comnew,c-race@{a},0,1 comnew,c-race@{a},0,2
+com-vs-artdel	20	comnew,c-race@{a},0,2 artdel,{a},0,1
+art-same-title	20	artnew,a-race-same@{a},0,1 artnew,a-race-same@{a},0,2
+art-same-new-tag	20	artnew,a-race-new-tag-l@{a},0,1 artnew,a-race-new-tag-r@{a},0,2
+art-same-old-tag	20	artnew,a-race-old-tag-l@{a},0,1 artnew,a-race-old-tag-r@{a},0,2

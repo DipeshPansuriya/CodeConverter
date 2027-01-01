@@ -1,0 +1,4 @@
+fol-same-user	20	folad,{a},0,1 folad,{a},0,1
+fol-two-users	20	folad,{a},0,1 folad,{a},0,2
+unfol-same-user	20	foldel,{a},0,3 foldel,{a},0,3
+fol-vs-unfol	20	folad,{a},0,3 foldel,{a},0,3

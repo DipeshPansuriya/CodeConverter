@@ -1,0 +1,9 @@
+---
+source: crates/conv-backend/src/csharp/index.rs
+expression: "listing(\"broken\")"
+---
+== Broken.cs
+  Class BrokenService~1 [4..11]
+  Method BrokenService.Add~1(int a, int b) -> int [6..9]
+  Method BrokenService.Name~1() -> string [11..11]
+  ! Warning line 4: syntax error: this part may not be read correctly

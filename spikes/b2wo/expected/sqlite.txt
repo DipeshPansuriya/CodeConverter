@@ -1,0 +1,2118 @@
+## cas-required-all-loaded
+# Folder, its docs and pages loaded; Remove(folder). Order of the deletes.
+  tracker after Remove, before SaveChanges:
+    Doc{1} Deleted: Id=1, FolderId=1, Name='d1'
+    Doc{2} Deleted: Id=2, FolderId=1, Name='d2'
+    Folder{1} Deleted: Id=1, Name='f1'
+    Page{1} Deleted: Id=1, DocId=1, Name='p1'
+    Page{2} Deleted: Id=2, DocId=1, Name='p2'
+    Page{3} Deleted: Id=3, DocId=2, Name='p3'
+    Page{4} Deleted: Id=4, DocId=2, Name='p4'
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 4 (1 statement)
+    s4: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=4]
+  command 5 (1 statement)
+    s5: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 6 (1 statement)
+    s6: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 7 (1 statement)
+    s7: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 7
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (3, 2, 'd3')
+  Folder(Id, Name): (2, 'f2')
+
+## cas-required-loaded-backwards
+# The same, but pages and docs are read first and in descending key order.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 4 (1 statement)
+    s4: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=4]
+  command 5 (1 statement)
+    s5: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 6 (1 statement)
+    s6: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 7 (1 statement)
+    s7: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 7
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (3, 2, 'd3')
+  Folder(Id, Name): (2, 'f2')
+
+## cas-required-not-loaded
+# Only the folder loaded; Remove(folder). One DELETE, the database cascades.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  returned 1
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (3, 2, 'd3')
+  Folder(Id, Name): (2, 'f2')
+
+## cas-required-partly-loaded
+# Folder, doc 2 and page 1 loaded (page 1 belongs to doc 1, which is not loaded).
+  tracker after Remove, before SaveChanges:
+    Doc{2} Deleted: Id=2, FolderId=1, Name='d2'
+    Folder{1} Deleted: Id=1, Name='f1'
+    Page{1} Unchanged: Id=1, DocId=1, Name='p1'
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 2 (1 statement)
+    s2: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 2
+  tracker after:
+    Page{1} Unchanged: Id=1, DocId=1, Name='p1'
+ tables
+  Doc(Id, FolderId, Name): (3, 2, 'd3')
+  Folder(Id, Name): (2, 'f2')
+
+## cas-by-stub-key
+# Remove(new Folder { Id = 1 }) with nothing loaded.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  returned 1
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (3, 2, 'd3')
+  Folder(Id, Name): (2, 'f2')
+
+## cas-children-removed-by-hand-after-parent
+# Remove(folder) first, then Remove each doc and page by hand: the call order is parent first.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 4 (1 statement)
+    s4: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=4]
+  command 5 (1 statement)
+    s5: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 6 (1 statement)
+    s6: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 7 (1 statement)
+    s7: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 7
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (3, 2, 'd3')
+  Folder(Id, Name): (2, 'f2')
+
+## cas-optional-clientsetnull-loaded
+# Optional FK, default behaviour (ClientSetNull), children loaded.
+  tracker after Remove, before SaveChanges:
+    Folder{1} Deleted: Id=1, Name='f1'
+    Memo{1} Modified: Id=1, FolderId=null (original 1)*, Name='k1'
+    Memo{2} Modified: Id=2, FolderId=null (original 1)*, Name='k2'
+    Memo{3} Modified: Id=3, FolderId=null (original 1)*, Name='k3'
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Memo" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=null]
+  command 2 (1 statement)
+    s2: UPDATE "Memo" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0=null]
+  command 3 (1 statement)
+    s3: UPDATE "Memo" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0=null]
+  command 4 (1 statement)
+    s4: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 4
+  tracker after:
+    Memo{1} Unchanged: Id=1, FolderId=null, Name='k1'
+    Memo{2} Unchanged: Id=2, FolderId=null, Name='k2'
+    Memo{3} Unchanged: Id=3, FolderId=null, Name='k3'
+ tables
+  Memo(Id, FolderId, Name): (1, null, 'k1') (2, null, 'k2') (3, null, 'k3')
+
+## cas-optional-clientsetnull-not-loaded
+# The same, children not loaded: the database has no ON DELETE action.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  threw DbUpdateException: SQLite Error 19: 'FOREIGN KEY constraint failed'.
+  exception entries: Folder{1} Deleted
+  tracker after:
+    Folder{1} Deleted: Id=1, Name='f1'
+ tables
+  Folder(Id, Name): (1, 'f1')
+  Memo(Id, FolderId, Name): (1, 1, 'k1') (2, 1, 'k2') (3, 1, 'k3')
+
+## cas-optional-clientsetnull-partly-loaded
+# Only memo 2 loaded.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Memo" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0=null]
+  command 2 (1 statement)
+    s2: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  threw DbUpdateException: SQLite Error 19: 'FOREIGN KEY constraint failed'.
+  exception entries: Folder{1} Deleted
+  tracker after:
+    Folder{1} Deleted: Id=1, Name='f1'
+    Memo{2} Modified: Id=2, FolderId=null (original 1)*, Name='k2'
+ tables
+  Folder(Id, Name): (1, 'f1')
+  Memo(Id, FolderId, Name): (1, 1, 'k1') (2, 1, 'k2') (3, 1, 'k3')
+
+## cas-optional-setnull-loaded
+# Optional FK, DeleteBehavior.SetNull, children loaded.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Note" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=null]
+  command 2 (1 statement)
+    s2: UPDATE "Note" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0=null]
+  command 3 (1 statement)
+    s3: UPDATE "Note" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0=null]
+  command 4 (1 statement)
+    s4: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 4
+  tracker after:
+    Note{1} Unchanged: Id=1, FolderId=null, Name='k1'
+    Note{2} Unchanged: Id=2, FolderId=null, Name='k2'
+    Note{3} Unchanged: Id=3, FolderId=null, Name='k3'
+ tables
+  Note(Id, FolderId, Name): (1, null, 'k1') (2, null, 'k2') (3, null, 'k3')
+
+## cas-optional-setnull-not-loaded
+# DeleteBehavior.SetNull, children not loaded: the database sets null.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  returned 1
+  tracker after: empty
+ tables
+  Note(Id, FolderId, Name): (1, null, 'k1') (2, null, 'k2') (3, null, 'k3')
+
+## cas-optional-cascade-loaded
+# Optional FK with DeleteBehavior.Cascade, children loaded.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Clip" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Clip" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Clip" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 4 (1 statement)
+    s4: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 4
+  tracker after: empty
+ tables
+
+## cas-restrict-loaded
+# Required FK, DeleteBehavior.Restrict, children loaded.
+  threw outside SaveChanges InvalidOperationException: The association between entity types 'Folder' and 'Pin' has been severed, but the relationship is either marked as required or is implicitly required because the foreign key is not nullable. If the dependent/child entity should be deleted when a required relationship is severed, configure the relationship to use cascade deletes. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the key values.
+ tables
+  Folder(Id, Name): (1, 'f1')
+  Pin(Id, FolderId, Name): (1, 1, 'k1') (2, 1, 'k2') (3, 1, 'k3')
+
+## cas-restrict-not-loaded
+# Restrict, children not loaded: the database refuses.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  threw DbUpdateException: SQLite Error 19: 'FOREIGN KEY constraint failed'.
+  exception entries: Folder{1} Deleted
+  tracker after:
+    Folder{1} Deleted: Id=1, Name='f1'
+ tables
+  Folder(Id, Name): (1, 'f1')
+  Pin(Id, FolderId, Name): (1, 1, 'k1') (2, 1, 'k2') (3, 1, 'k3')
+
+## cas-clientcascade-loaded
+# Required FK, DeleteBehavior.ClientCascade, children loaded.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Stub" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Stub" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Stub" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 4 (1 statement)
+    s4: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 4
+  tracker after: empty
+ tables
+
+## cas-clientcascade-not-loaded
+# ClientCascade, children not loaded.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  threw DbUpdateException: SQLite Error 19: 'FOREIGN KEY constraint failed'.
+  exception entries: Folder{1} Deleted
+  tracker after:
+    Folder{1} Deleted: Id=1, Name='f1'
+ tables
+  Folder(Id, Name): (1, 'f1')
+  Stub(Id, FolderId, Name): (1, 1, 'k1') (2, 1, 'k2') (3, 1, 'k3')
+
+## cas-orphan-required
+# Required FK: remove one doc (pages loaded) from folder.Docs, no Remove call.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Page" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 3
+  tracker after:
+    Doc{2} Unchanged: Id=2, FolderId=1, Name='d2'
+    Folder{1} Unchanged: Id=1, Name='f1'
+    Page{3} Unchanged: Id=3, DocId=2, Name='p3'
+    Page{4} Unchanged: Id=4, DocId=2, Name='p4'
+ tables
+  Doc(Id, FolderId, Name): (2, 1, 'd2') (3, 2, 'd3')
+  Folder(Id, Name): (1, 'f1') (2, 'f2')
+  Page(Id, DocId, Name): (3, 2, 'p3') (4, 2, 'p4')
+
+## cas-orphan-required-clear
+# Required FK: folder.Docs.Clear(), pages not loaded.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  COMMIT
+  returned 2
+  tracker after:
+    Folder{1} Unchanged: Id=1, Name='f1'
+ tables
+  Doc(Id, FolderId, Name): (3, 2, 'd3')
+  Folder(Id, Name): (1, 'f1') (2, 'f2')
+
+## cas-orphan-optional
+# Optional FK (ClientSetNull): remove one memo from folder.Memos.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Memo" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0=null]
+  returned 1
+  tracker after:
+    Folder{1} Unchanged: Id=1, Name='f1'
+    Memo{1} Unchanged: Id=1, FolderId=1, Name='k1'
+    Memo{2} Unchanged: Id=2, FolderId=null, Name='k2'
+    Memo{3} Unchanged: Id=3, FolderId=1, Name='k3'
+ tables
+  Folder(Id, Name): (1, 'f1')
+  Memo(Id, FolderId, Name): (1, 1, 'k1') (2, null, 'k2') (3, 1, 'k3')
+
+## cas-orphan-optional-cascade
+# Optional FK with Cascade: remove one clip from folder.Clips. Deleted or set to null?
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Clip" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0=null]
+  returned 1
+  tracker after:
+    Clip{1} Unchanged: Id=1, FolderId=1, Name='k1'
+    Clip{2} Unchanged: Id=2, FolderId=null, Name='k2'
+    Clip{3} Unchanged: Id=3, FolderId=1, Name='k3'
+    Folder{1} Unchanged: Id=1, Name='f1'
+ tables
+  Clip(Id, FolderId, Name): (1, 1, 'k1') (2, null, 'k2') (3, 1, 'k3')
+  Folder(Id, Name): (1, 'f1')
+
+## cas-orphan-required-moved
+# A doc is taken out of folder 1 and added to folder 2: an update, not a delete.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Doc" SET "FolderId" = @p0, "Name" = @p1 WHERE "Id" = @p2 RETURNING 1  [@p2=1, @p0=2, @p1='d1']
+  returned 1
+  tracker after:
+    Doc{1} Unchanged: Id=1, FolderId=2, Name='d1'
+    Doc{2} Unchanged: Id=2, FolderId=1, Name='d2'
+    Doc{3} Unchanged: Id=3, FolderId=2, Name='d3'
+    Folder{1} Unchanged: Id=1, Name='f1'
+    Folder{2} Unchanged: Id=2, Name='f2'
+ tables
+  Doc(Id, FolderId, Name): (1, 2, 'd1') (2, 1, 'd2') (3, 2, 'd3')
+  Folder(Id, Name): (1, 'f1') (2, 'f2')
+  Page(Id, DocId, Name): (1, 1, 'p1') (2, 1, 'p2') (3, 2, 'p3') (4, 2, 'p4')
+
+## cas-reference-nulled-required
+# Required FK: doc.Folder = null on a loaded doc.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  returned 1
+  tracker after:
+    Folder{2} Unchanged: Id=2, Name='f2'
+ tables
+  Doc(Id, FolderId, Name): (1, 1, 'd1') (2, 1, 'd2')
+  Folder(Id, Name): (1, 'f1') (2, 'f2')
+  Page(Id, DocId, Name): (1, 1, 'p1') (2, 1, 'p2') (3, 2, 'p3') (4, 2, 'p4')
+
+## cas-parent-removed-new-child
+# Remove a loaded folder, then add a new doc to its collection.
+  tracker before SaveChanges (no DetectChanges yet):
+    Doc{3} Deleted: Id=3, FolderId=2, Name='d3'
+    Folder{2} Deleted: Id=2, Name='f2'
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 2 (1 statement)
+    s2: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  COMMIT
+  returned 2
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (1, 1, 'd1') (2, 1, 'd2')
+  Folder(Id, Name): (1, 'f1')
+  Page(Id, DocId, Name): (1, 1, 'p1') (2, 1, 'p2') (3, 2, 'p3') (4, 2, 'p4')
+
+## cas-parent-removed-new-child-by-fk
+# Remove a folder, then Add a new doc with FolderId of that folder.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  returned 1
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (1, 1, 'd1') (2, 1, 'd2')
+  Folder(Id, Name): (1, 'f1')
+  Page(Id, DocId, Name): (1, 1, 'p1') (2, 1, 'p2') (3, 2, 'p3') (4, 2, 'p4')
+
+## cas-new-child-then-parent-removed
+# Add a new doc for folder 2 first, then Remove folder 2.
+  tracker after Remove, before SaveChanges:
+    Folder{2} Deleted: Id=2, Name='f2'
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  returned 1
+  tracker after: empty
+ tables
+  Doc(Id, FolderId, Name): (1, 1, 'd1') (2, 1, 'd2')
+  Folder(Id, Name): (1, 'f1')
+  Page(Id, DocId, Name): (1, 1, 'p1') (2, 1, 'p2') (3, 2, 'p3') (4, 2, 'p4')
+
+## cas-parent-removed-child-moved
+# Docs loaded; doc 1 moved to folder 2 by FK, then folder 1 removed.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 2 (1 statement)
+    s2: UPDATE "Doc" SET "FolderId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 3
+  tracker after:
+    Doc{1} Unchanged: Id=1, FolderId=2, Name='d1'
+ tables
+  Doc(Id, FolderId, Name): (1, 2, 'd1') (3, 2, 'd3')
+  Folder(Id, Name): (2, 'f2')
+  Page(Id, DocId, Name): (1, 1, 'p1') (2, 1, 'p2')
+
+## cas-two-parents
+# Remove folder 2 and then folder 1, all docs loaded. Order of parents and of their children.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 3 (1 statement)
+    s3: DELETE FROM "Doc" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 4 (1 statement)
+    s4: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 5 (1 statement)
+    s5: DELETE FROM "Folder" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  COMMIT
+  returned 5
+  tracker after: empty
+ tables
+
+## ins-one-type
+# Add c, a, b (generated int keys). Returned keys follow the statement order.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='c']
+  command 2 (1 statement)
+    s2: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a']
+  command 3 (1 statement)
+    s3: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='b']
+  COMMIT
+  returned 3
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='c'
+    Alpha{2} Unchanged: Id=2, Name='a'
+    Alpha{3} Unchanged: Id=3, Name='b'
+ tables
+  banana(Id, Name): (1, 'c') (2, 'a') (3, 'b')
+
+## ins-addrange-remove-readd
+# Add x, y, z; detach x (Remove of an Added row); Add x again. Is the order by first add or by last add?
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='y']
+  command 2 (1 statement)
+    s2: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='z']
+  command 3 (1 statement)
+    s3: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='x']
+  COMMIT
+  returned 3
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='y'
+    Alpha{2} Unchanged: Id=2, Name='z'
+    Alpha{3} Unchanged: Id=3, Name='x'
+ tables
+  banana(Id, Name): (1, 'y') (2, 'z') (3, 'x')
+
+## ins-three-unrelated
+# Add Alpha, Beta, Gamma, Alpha, Beta, Gamma (tables banana, Cherry, Apple).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Apple" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='g1']
+  command 2 (1 statement)
+    s2: INSERT INTO "Apple" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='g2']
+  command 3 (1 statement)
+    s3: INSERT INTO "Cherry" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='b1']
+  command 4 (1 statement)
+    s4: INSERT INTO "Cherry" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='b2']
+  command 5 (1 statement)
+    s5: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a1']
+  command 6 (1 statement)
+    s6: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a2']
+  COMMIT
+  returned 6
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='a1'
+    Alpha{2} Unchanged: Id=2, Name='a2'
+    Beta{1} Unchanged: Id=1, Name='b1'
+    Beta{2} Unchanged: Id=2, Name='b2'
+    Gamma{1} Unchanged: Id=1, Name='g1'
+    Gamma{2} Unchanged: Id=2, Name='g2'
+ tables
+  Apple(Id, Name): (1, 'g1') (2, 'g2')
+  Cherry(Id, Name): (1, 'b1') (2, 'b2')
+  banana(Id, Name): (1, 'a1') (2, 'a2')
+
+## ins-three-unrelated-reversed
+# The same rows added as Gamma, Beta, Alpha.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Apple" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='g1']
+  command 2 (1 statement)
+    s2: INSERT INTO "Apple" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='g2']
+  command 3 (1 statement)
+    s3: INSERT INTO "Cherry" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='b1']
+  command 4 (1 statement)
+    s4: INSERT INTO "Cherry" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='b2']
+  command 5 (1 statement)
+    s5: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a1']
+  command 6 (1 statement)
+    s6: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a2']
+  COMMIT
+  returned 6
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='a1'
+    Alpha{2} Unchanged: Id=2, Name='a2'
+    Beta{1} Unchanged: Id=1, Name='b1'
+    Beta{2} Unchanged: Id=2, Name='b2'
+    Gamma{1} Unchanged: Id=1, Name='g1'
+    Gamma{2} Unchanged: Id=2, Name='g2'
+ tables
+  Apple(Id, Name): (1, 'g1') (2, 'g2')
+  Cherry(Id, Name): (1, 'b1') (2, 'b2')
+  banana(Id, Name): (1, 'a1') (2, 'a2')
+
+## ins-child-added-first
+# Add two books before their authors, linked by navigation. Book of the second author added first.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a2']
+  command 2 (1 statement)
+    s2: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a1']
+  command 3 (1 statement)
+    s3: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p1, @p2) RETURNING "Id"  [@p1=1, @p2='of-a2']
+  command 4 (1 statement)
+    s4: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=2, @p1='of-a1']
+  COMMIT
+  returned 4
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a2'
+    Author{2} Unchanged: Id=2, Name='a1'
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='of-a2'
+    Book{2} Unchanged: Id=2, AuthorId=2, Title='of-a1'
+ tables
+  Author(Id, Name): (1, 'a2') (2, 'a1')
+  Book(Id, AuthorId, Title): (1, 1, 'of-a2') (2, 2, 'of-a1')
+
+## ins-graph-by-parent
+# Add two authors, each with two books in the collection; one Add call per author.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a1']
+  command 2 (1 statement)
+    s2: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a2']
+  command 3 (1 statement)
+    s3: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p1, @p2) RETURNING "Id"  [@p1=1, @p2='b1']
+  command 4 (1 statement)
+    s4: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=1, @p1='b2']
+  command 5 (1 statement)
+    s5: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=2, @p1='b3']
+  command 6 (1 statement)
+    s6: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=2, @p1='b4']
+  COMMIT
+  returned 6
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Author{2} Unchanged: Id=2, Name='a2'
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='b1'
+    Book{2} Unchanged: Id=2, AuthorId=1, Title='b2'
+    Book{3} Unchanged: Id=3, AuthorId=2, Title='b3'
+    Book{4} Unchanged: Id=4, AuthorId=2, Title='b4'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2')
+  Book(Id, AuthorId, Title): (1, 1, 'b1') (2, 1, 'b2') (3, 2, 'b3') (4, 2, 'b4')
+
+## ins-chain-and-unrelated
+# Add Gamma (table Apple), then Book with new Author, then Alpha (table banana). Shows dependency levels against table names.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Apple" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='g']
+  command 2 (1 statement)
+    s2: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a']
+  command 3 (1 statement)
+    s3: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='z']
+  command 4 (1 statement)
+    s4: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p1, @p2) RETURNING "Id"  [@p1=1, @p2='t']
+  COMMIT
+  returned 4
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='z'
+    Author{1} Unchanged: Id=1, Name='a'
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='t'
+    Gamma{1} Unchanged: Id=1, Name='g'
+ tables
+  Apple(Id, Name): (1, 'g')
+  Author(Id, Name): (1, 'a')
+  Book(Id, AuthorId, Title): (1, 1, 't')
+  banana(Id, Name): (1, 'z')
+
+## ins-new-child-of-old-parent
+# New books for a stored author and for a new author; new-author book added first.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='new']
+  command 2 (1 statement)
+    s2: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=1, @p1='for-old']
+  command 3 (1 statement)
+    s3: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p2, @p3) RETURNING "Id"  [@p2=2, @p3='for-new']
+  COMMIT
+  returned 3
+  tracker after:
+    Author{2} Unchanged: Id=2, Name='new'
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='for-old'
+    Book{2} Unchanged: Id=2, AuthorId=2, Title='for-new'
+ tables
+  Author(Id, Name): (1, 'old') (2, 'new')
+  Book(Id, AuthorId, Title): (1, 1, 'for-old') (2, 2, 'for-new')
+
+## ins-explicit-keys
+# Manual keys added as 3, 1, 20, 2.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=1, @p1='m1']
+  command 2 (1 statement)
+    s2: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=2, @p1='m2']
+  command 3 (1 statement)
+    s3: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=3, @p1='m3']
+  command 4 (1 statement)
+    s4: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=20, @p1='m20']
+  COMMIT
+  returned 4
+  tracker after:
+    Manual{1} Unchanged: Id=1, Name='m1'
+    Manual{20} Unchanged: Id=20, Name='m20'
+    Manual{2} Unchanged: Id=2, Name='m2'
+    Manual{3} Unchanged: Id=3, Name='m3'
+ tables
+  Manual(Id, Name): (1, 'm1') (2, 'm2') (3, 'm3') (20, 'm20')
+
+## ins-explicit-on-generated
+# Generated-key type with keys set by the app (30, 10) mixed with unset ones.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='gen1']
+  command 2 (1 statement)
+    s2: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='gen2']
+  command 3 (1 statement)
+    s3: INSERT INTO "banana" ("Id", "Name") VALUES (@p0, @p1)  [@p0=10, @p1='set10']
+  command 4 (1 statement)
+    s4: INSERT INTO "banana" ("Id", "Name") VALUES (@p0, @p1)  [@p0=30, @p1='set30']
+  COMMIT
+  returned 4
+  tracker after:
+    Alpha{10} Unchanged: Id=10, Name='set10'
+    Alpha{1} Unchanged: Id=1, Name='gen1'
+    Alpha{2} Unchanged: Id=2, Name='gen2'
+    Alpha{30} Unchanged: Id=30, Name='set30'
+ tables
+  banana(Id, Name): (1, 'gen1') (2, 'gen2') (10, 'set10') (30, 'set30')
+
+## ins-string-keys
+# String keys added as b, A, a, B, _x, a10, a9.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='_x', @p1='n']
+  command 2 (1 statement)
+    s2: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='a', @p1='n']
+  command 3 (1 statement)
+    s3: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='A', @p1='n']
+  command 4 (1 statement)
+    s4: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='a10', @p1='n']
+  command 5 (1 statement)
+    s5: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='a9', @p1='n']
+  command 6 (1 statement)
+    s6: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='b', @p1='n']
+  command 7 (1 statement)
+    s7: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='B', @p1='n']
+  COMMIT
+  returned 7
+  tracker after:
+    Code{'A'} Unchanged: Id='A', Name='n'
+    Code{'B'} Unchanged: Id='B', Name='n'
+    Code{'_x'} Unchanged: Id='_x', Name='n'
+    Code{'a'} Unchanged: Id='a', Name='n'
+    Code{'a10'} Unchanged: Id='a10', Name='n'
+    Code{'a9'} Unchanged: Id='a9', Name='n'
+    Code{'b'} Unchanged: Id='b', Name='n'
+ tables
+  Code(Id, Name): ('A', 'n') ('B', 'n') ('_x', 'n') ('a', 'n') ('a9', 'n') ('a10', 'n') ('b', 'n')
+
+## ins-guid-keys-set
+# GUID keys set by the app, added as 3, 1, 2 (first four bytes differ).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Token" ("Id", "Name") VALUES (@p0, @p1)  [@p0=00000001-0000-0000-0000-000000000000, @p1='t1']
+  command 2 (1 statement)
+    s2: INSERT INTO "Token" ("Id", "Name") VALUES (@p0, @p1)  [@p0=00000002-0000-0000-0000-000000000000, @p1='t2']
+  command 3 (1 statement)
+    s3: INSERT INTO "Token" ("Id", "Name") VALUES (@p0, @p1)  [@p0=00000003-0000-0000-0000-000000000000, @p1='t3']
+  COMMIT
+  returned 3
+  tracker after:
+    Token{00000001-0000-0000-0000-000000000000} Unchanged: Id=00000001-0000-0000-0000-000000000000, Name='t1'
+    Token{00000002-0000-0000-0000-000000000000} Unchanged: Id=00000002-0000-0000-0000-000000000000, Name='t2'
+    Token{00000003-0000-0000-0000-000000000000} Unchanged: Id=00000003-0000-0000-0000-000000000000, Name='t3'
+ tables
+  Token(Id, Name): (00000001-0000-0000-0000-000000000000, 't1') (00000002-0000-0000-0000-000000000000, 't2') (00000003-0000-0000-0000-000000000000, 't3')
+
+## ins-guid-key-generated-one
+# One row with an unset GUID key: the value is made in the app and sent, nothing is read back.
+  note: key set at Add: True
+ SaveChanges
+  command 1 (1 statement)
+    s1: INSERT INTO "Token" ("Id", "Name") VALUES (@p0, @p1)  [@p0=<guid1>, @p1='t']
+  returned 1
+  tracker after:
+    Token{<guid1>} Unchanged: Id=<guid1>, Name='t'
+ tables
+  Token(Id, Name): (<guid1>, 't')
+
+## ins-guid-keys-generated-many
+# Eight rows with unset GUID keys. Only the facts about the order are recorded, the keys differ per run.
+ SaveChanges (statements not listed)
+  returned 8
+  note: order sent equals add order: False
+  note: order sent equals ascending .NET Guid order of the keys: True
+ tables
+  Token(Id, Name): (<guid1>, 't1') (<guid2>, 't2') (<guid3>, 't3') (<guid4>, 't4') (<guid5>, 't5') (<guid6>, 't6') (<guid7>, 't7') (<guid8>, 't8')
+
+## ins-composite-keys
+# Seat(Hall, Num) added as (b,1), (a,10), (a,2), (B,1).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Seat" ("Hall", "Num", "Name") VALUES (@p0, @p1, @p2)  [@p0='a', @p1=2, @p2='s']
+  command 2 (1 statement)
+    s2: INSERT INTO "Seat" ("Hall", "Num", "Name") VALUES (@p0, @p1, @p2)  [@p0='a', @p1=10, @p2='s']
+  command 3 (1 statement)
+    s3: INSERT INTO "Seat" ("Hall", "Num", "Name") VALUES (@p0, @p1, @p2)  [@p0='b', @p1=1, @p2='s']
+  command 4 (1 statement)
+    s4: INSERT INTO "Seat" ("Hall", "Num", "Name") VALUES (@p0, @p1, @p2)  [@p0='B', @p1=1, @p2='s']
+  COMMIT
+  returned 4
+  tracker after:
+    Seat{'B',1} Unchanged: Hall='B', Num=1, Name='s'
+    Seat{'a',10} Unchanged: Hall='a', Num=10, Name='s'
+    Seat{'a',2} Unchanged: Hall='a', Num=2, Name='s'
+    Seat{'b',1} Unchanged: Hall='b', Num=1, Name='s'
+ tables
+  Seat(Hall, Num, Name): ('B', 1, 's') ('a', 2, 's') ('a', 10, 's') ('b', 1, 's')
+
+## chg-updates-by-key
+# Read rows one by one as 9, 2, 5, 3 and change each in that order.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0='m2!']
+  command 2 (1 statement)
+    s2: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0='m3!']
+  command 3 (1 statement)
+    s3: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=5, @p0='m5!']
+  command 4 (1 statement)
+    s4: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=9, @p0='m9!']
+  COMMIT
+  returned 4
+  tracker after:
+    Manual{2} Unchanged: Id=2, Name='m2!'
+    Manual{3} Unchanged: Id=3, Name='m3!'
+    Manual{5} Unchanged: Id=5, Name='m5!'
+    Manual{9} Unchanged: Id=9, Name='m9!'
+ tables
+  Manual(Id, Name): (2, 'm2!') (3, 'm3!') (5, 'm5!') (9, 'm9!')
+
+## chg-deletes-by-key
+# Read and Remove rows as 9, 2, 5, 3.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 2 (1 statement)
+    s2: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 3 (1 statement)
+    s3: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=5]
+  command 4 (1 statement)
+    s4: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=9]
+  COMMIT
+  returned 4
+  tracker after: empty
+ tables
+
+## chg-mixed-one-table
+# Add 7, change 9, delete 5, add 1, change 3, delete 2 (one table).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=5]
+  command 2 (1 statement)
+    s2: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0='up3']
+  command 3 (1 statement)
+    s3: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=9, @p0='up9']
+  command 4 (1 statement)
+    s4: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 5 (1 statement)
+    s5: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=1, @p1='new1']
+  command 6 (1 statement)
+    s6: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=7, @p1='new7']
+  COMMIT
+  returned 6
+  tracker after:
+    Manual{1} Unchanged: Id=1, Name='new1'
+    Manual{3} Unchanged: Id=3, Name='up3'
+    Manual{7} Unchanged: Id=7, Name='new7'
+    Manual{9} Unchanged: Id=9, Name='up9'
+ tables
+  Manual(Id, Name): (1, 'new1') (3, 'up3') (7, 'new7') (9, 'up9')
+
+## chg-delete-update-insert-remove-2-then-5
+# Remove 2 then 5, change 9 and 3, add 7 and 1.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 2 (1 statement)
+    s2: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0='up3']
+  command 3 (1 statement)
+    s3: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=9, @p0='up9']
+  command 4 (1 statement)
+    s4: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=5]
+  command 5 (1 statement)
+    s5: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=1, @p1='new1']
+  command 6 (1 statement)
+    s6: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=7, @p1='new7']
+  COMMIT
+  returned 6
+  tracker after:
+    Manual{1} Unchanged: Id=1, Name='new1'
+    Manual{3} Unchanged: Id=3, Name='up3'
+    Manual{7} Unchanged: Id=7, Name='new7'
+    Manual{9} Unchanged: Id=9, Name='up9'
+ tables
+  Manual(Id, Name): (1, 'new1') (3, 'up3') (7, 'new7') (9, 'up9')
+
+## chg-delete-update-no-insert
+# Remove 5 then 2, change 9 and 3, no insert: plain Deleted-before-Modified.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 2 (1 statement)
+    s2: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=5]
+  command 3 (1 statement)
+    s3: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0='up3']
+  command 4 (1 statement)
+    s4: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=9, @p0='up9']
+  COMMIT
+  returned 4
+  tracker after:
+    Manual{3} Unchanged: Id=3, Name='up3'
+    Manual{9} Unchanged: Id=9, Name='up9'
+ tables
+  Manual(Id, Name): (3, 'up3') (9, 'up9')
+
+## chg-three-deletes-one-insert
+# Remove 9, 2, 5 (in that order), change 3, add 1.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 2 (1 statement)
+    s2: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=9]
+  command 3 (1 statement)
+    s3: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0='up3']
+  command 4 (1 statement)
+    s4: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=5]
+  command 5 (1 statement)
+    s5: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=1, @p1='new1']
+  COMMIT
+  returned 5
+  tracker after:
+    Manual{1} Unchanged: Id=1, Name='new1'
+    Manual{3} Unchanged: Id=3, Name='up3'
+ tables
+  Manual(Id, Name): (1, 'new1') (3, 'up3')
+
+## chg-three-deletes-last-is-smallest
+# Remove 9, 5, 2 (in that order), change 3, add 1.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=5]
+  command 2 (1 statement)
+    s2: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=9]
+  command 3 (1 statement)
+    s3: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0='up3']
+  command 4 (1 statement)
+    s4: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 5 (1 statement)
+    s5: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=1, @p1='new1']
+  COMMIT
+  returned 5
+  tracker after:
+    Manual{1} Unchanged: Id=1, Name='new1'
+    Manual{3} Unchanged: Id=3, Name='up3'
+ tables
+  Manual(Id, Name): (1, 'new1') (3, 'up3')
+
+## chg-delete-insert-other-tables
+# Table Apple has a delete and an insert; unrelated inserts into Cherry and banana and an update in Cherry. The Apple insert goes to a later level.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Apple" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: UPDATE "Cherry" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='up']
+  command 3 (1 statement)
+    s3: INSERT INTO "Cherry" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='b2']
+  command 4 (1 statement)
+    s4: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a']
+  command 5 (1 statement)
+    s5: INSERT INTO "Apple" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='g2']
+  COMMIT
+  returned 5
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='a'
+    Beta{1} Unchanged: Id=1, Name='up'
+    Beta{2} Unchanged: Id=2, Name='b2'
+    Gamma{2} Unchanged: Id=2, Name='g2'
+ tables
+  Apple(Id, Name): (2, 'g2')
+  Cherry(Id, Name): (1, 'up') (2, 'b2')
+  banana(Id, Name): (1, 'a')
+
+## chg-mixed-tables-1
+# Insert into Apple, update Cherry, delete from banana (unrelated tables).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Apple" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='g2']
+  command 2 (1 statement)
+    s2: UPDATE "Cherry" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='b2']
+  command 3 (1 statement)
+    s3: DELETE FROM "banana" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 3
+  tracker after:
+    Beta{1} Unchanged: Id=1, Name='b2'
+    Gamma{2} Unchanged: Id=2, Name='g2'
+ tables
+  Apple(Id, Name): (1, 'g') (2, 'g2')
+  Cherry(Id, Name): (1, 'b2')
+
+## chg-mixed-tables-2
+# Delete from Apple, update Cherry, insert into banana: table name or state first?
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Apple" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  command 2 (1 statement)
+    s2: UPDATE "Cherry" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='b2']
+  command 3 (1 statement)
+    s3: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a2']
+  COMMIT
+  returned 3
+  tracker after:
+    Alpha{2} Unchanged: Id=2, Name='a2'
+    Beta{1} Unchanged: Id=1, Name='b2'
+ tables
+  Cherry(Id, Name): (1, 'b2')
+  banana(Id, Name): (1, 'a') (2, 'a2')
+
+## chg-update-columns
+# Only changed columns are written; column order in SET; a value set back to the old one is not written.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Item" SET "Stock" = @p0, "Version" = @p1 WHERE "Id" = @p2 AND "Version" = @p3 RETURNING 1  [@p2=1, @p0=6, @p1=2, @p3=1]
+  returned 1
+  tracker after:
+    Item{1} Unchanged: Id=1, Name='i', Stock=6, Version=2
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i', 6, 2)
+
+## chg-delete-add-same-key-new-object
+# Remove row 3 and Add a new object with key 3 (and a new name).
+  tracker before SaveChanges:
+    Manual{3} Added: Id=3, Name='again'
+    Manual{3} Deleted: Id=3, Name='m3'
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Manual" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0='again']
+  returned 1
+  tracker after:
+    Manual{3} Unchanged: Id=3, Name='again'
+ tables
+  Manual(Id, Name): (2, 'm2') (3, 'again') (5, 'm5') (9, 'm9')
+
+## chg-delete-add-same-key-equal-values
+# Remove row 3 and Add a new object with the same key and the same values.
+ SaveChanges
+  returned 0
+  tracker after:
+    Manual{3} Unchanged: Id=3, Name='m3'
+ tables
+  Manual(Id, Name): (2, 'm2') (3, 'm3') (5, 'm5') (9, 'm9')
+
+## chg-delete-add-same-object
+# Remove row 3 and Add the same object again (name changed).
+  tracker before SaveChanges:
+    Manual{3} Added: Id=3, Name='again'
+ SaveChanges
+  command 1 (1 statement)
+    s1: INSERT INTO "Manual" ("Id", "Name") VALUES (@p0, @p1)  [@p0=3, @p1='again']
+  threw DbUpdateException: SQLite Error 19: 'UNIQUE constraint failed: Manual.Id'.
+  exception entries: Manual{3} Added
+  tracker after:
+    Manual{3} Added: Id=3, Name='again'
+ tables
+  Manual(Id, Name): (2, 'm2') (3, 'm3') (5, 'm5') (9, 'm9')
+
+## chg-unique-swap
+# Swap the unique Position of two rows.
+ SaveChanges
+  threw InvalidOperationException: Unable to save changes because a circular dependency was detected in the data to be saved: 'Slot [Modified] <-
+  tracker after:
+    Slot{1} Modified: Id=1, Name='a', Position=2 (original 1)*
+    Slot{2} Modified: Id=2, Name='b', Position=1 (original 2)*
+    Slot{3} Unchanged: Id=3, Name='c', Position=3
+ tables
+  Slot(Id, Position, Name): (1, 1, 'a') (2, 2, 'b') (3, 3, 'c')
+
+## chg-unique-chain
+# Row 1 takes position 2, row 2 moves to 4: row 2 must be written first although its key is larger.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Slot" SET "Position" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0=4]
+  command 2 (1 statement)
+    s2: UPDATE "Slot" SET "Position" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=2]
+  COMMIT
+  returned 2
+  tracker after:
+    Slot{1} Unchanged: Id=1, Name='a', Position=2
+    Slot{2} Unchanged: Id=2, Name='b', Position=4
+    Slot{3} Unchanged: Id=3, Name='c', Position=3
+ tables
+  Slot(Id, Position, Name): (1, 2, 'a') (2, 4, 'b') (3, 3, 'c')
+
+## chg-unique-delete-then-take
+# Delete row 3 and give its position to row 1 and a new row takes row 1's old position.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Slot" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 2 (1 statement)
+    s2: UPDATE "Slot" SET "Position" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=3]
+  command 3 (1 statement)
+    s3: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='new', @p1=1]
+  COMMIT
+  returned 3
+  tracker after:
+    Slot{1} Unchanged: Id=1, Name='a', Position=3
+    Slot{2} Unchanged: Id=2, Name='b', Position=2
+    Slot{4} Unchanged: Id=4, Name='new', Position=1
+ tables
+  Slot(Id, Position, Name): (1, 3, 'a') (2, 2, 'b') (4, 1, 'new')
+
+## chg-self-insert-child-first
+# New tree added leaf first, linked by navigation.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Node" ("Name", "ParentId") VALUES (@p0, @p1) RETURNING "Id"  [@p0='root', @p1=null]
+  command 2 (1 statement)
+    s2: INSERT INTO "Node" ("Name", "ParentId") VALUES (@p0, @p1) RETURNING "Id"  [@p0='other-root', @p1=null]
+  command 3 (1 statement)
+    s3: INSERT INTO "Node" ("Name", "ParentId") VALUES (@p2, @p3) RETURNING "Id"  [@p2='mid', @p3=1]
+  command 4 (1 statement)
+    s4: INSERT INTO "Node" ("Name", "ParentId") VALUES (@p4, @p5) RETURNING "Id"  [@p4='leaf', @p5=3]
+  COMMIT
+  returned 4
+  tracker after:
+    Node{1} Unchanged: Id=1, Name='root', ParentId=null
+    Node{2} Unchanged: Id=2, Name='other-root', ParentId=null
+    Node{3} Unchanged: Id=3, Name='mid', ParentId=1
+    Node{4} Unchanged: Id=4, Name='leaf', ParentId=3
+ tables
+  Node(Id, Name, ParentId): (1, 'root', null) (2, 'other-root', null) (3, 'mid', 1) (4, 'leaf', 3)
+
+## chg-self-delete-tree
+# All nodes loaded and removed, root first.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Node" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  command 2 (1 statement)
+    s2: DELETE FROM "Node" WHERE "Id" = @p0 RETURNING 1  [@p0=4]
+  command 3 (1 statement)
+    s3: DELETE FROM "Node" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 4 (1 statement)
+    s4: DELETE FROM "Node" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 4
+  tracker after: empty
+ tables
+
+## chg-self-delete-root-only
+# All nodes loaded, only root removed (optional self FK, ClientSetNull).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Node" SET "ParentId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0=null]
+  command 2 (1 statement)
+    s2: UPDATE "Node" SET "ParentId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=3, @p0=null]
+  command 3 (1 statement)
+    s3: DELETE FROM "Node" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 3
+  tracker after:
+    Node{2} Unchanged: Id=2, Name='kid1', ParentId=null
+    Node{3} Unchanged: Id=3, Name='kid2', ParentId=null
+    Node{4} Unchanged: Id=4, Name='grandkid', ParentId=2
+ tables
+  Node(Id, Name, ParentId): (2, 'kid1', null) (3, 'kid2', null) (4, 'grandkid', 2)
+
+## chg-self-cycle-insert
+# Two new nodes that are each other's parent.
+ SaveChanges
+  threw InvalidOperationException: Unable to save changes because a circular dependency was detected in the data to be saved: 'Node [Added] ForeignKeyConstraint { 'ParentId' } <-
+  tracker after:
+    Node{temp} Added: Id=temp, Name='a', ParentId=temp
+    Node{temp} Added: Id=temp, Name='b', ParentId=temp
+ tables
+
+## chg-two-tables-new-cycle
+# New team whose captain is a new player of that team.
+ SaveChanges
+  threw InvalidOperationException: Unable to save changes because a circular dependency was detected in the data to be saved: 'Team [Added] <-
+  tracker after:
+    Player{temp} Added: Id=temp, Name='p', TeamId=temp
+    Team{temp} Added: Id=temp, CaptainId=temp, Name='t'
+ tables
+
+## chg-two-tables-new-no-cycle
+# New team with players, one other new team whose captain is a player of the first.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Team" ("CaptainId", "Name") VALUES (@p0, @p1) RETURNING "Id"  [@p0=null, @p1='t1']
+  command 2 (1 statement)
+    s2: INSERT INTO "Player" ("Name", "TeamId") VALUES (@p2, @p3) RETURNING "Id"  [@p2='p', @p3=1]
+  command 3 (1 statement)
+    s3: INSERT INTO "Team" ("CaptainId", "Name") VALUES (@p4, @p5) RETURNING "Id"  [@p4=1, @p5='t2']
+  COMMIT
+  returned 3
+  tracker after:
+    Player{1} Unchanged: Id=1, Name='p', TeamId=1
+    Team{1} Unchanged: Id=1, CaptainId=null, Name='t1'
+    Team{2} Unchanged: Id=2, CaptainId=1, Name='t2'
+ tables
+  Player(Id, Name, TeamId): (1, 'p', 1)
+  Team(Id, Name, CaptainId): (1, 't1', null) (2, 't2', 1)
+
+## chg-two-tables-delete-cycle
+# Team, players and captain link loaded; Remove(team).
+  tracker after Remove, before SaveChanges:
+    Player{1} Deleted: Id=1, Name='p1', TeamId=1
+    Player{2} Deleted: Id=2, Name='p2', TeamId=1
+    Team{1} Deleted: Id=1, CaptainId=1, Name='t'
+ SaveChanges
+  threw InvalidOperationException: Unable to save changes because a circular dependency was detected in the data to be saved: 'Team [Deleted] ForeignKeyConstraint { 'CaptainId' } <-
+  tracker after:
+    Player{1} Deleted: Id=1, Name='p1', TeamId=1
+    Player{2} Deleted: Id=2, Name='p2', TeamId=1
+    Team{1} Deleted: Id=1, CaptainId=1, Name='t'
+ tables
+  Player(Id, Name, TeamId): (1, 'p1', 1) (2, 'p2', 1)
+  Team(Id, Name, CaptainId): (1, 't', 1)
+
+## chg-two-tables-delete-captain
+# Remove the player who is captain (team loaded, optional FK).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Team" SET "CaptainId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=null]
+  command 2 (1 statement)
+    s2: DELETE FROM "Player" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 2
+  tracker after:
+    Player{2} Unchanged: Id=2, Name='p2', TeamId=1
+    Team{1} Unchanged: Id=1, CaptainId=null, Name='t'
+ tables
+  Player(Id, Name, TeamId): (2, 'p2', 1)
+  Team(Id, Name, CaptainId): (1, 't', null)
+
+## ins-string-keys-culture-da
+# CurrentCulture da-DK (where 'aa' sorts after 'z'): string keys added as b, aa, z.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='b', @p1='n']
+  command 2 (1 statement)
+    s2: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='z', @p1='n']
+  command 3 (1 statement)
+    s3: INSERT INTO "Code" ("Id", "Name") VALUES (@p0, @p1)  [@p0='aa', @p1='n']
+  COMMIT
+  returned 3
+  tracker after:
+    Code{'aa'} Unchanged: Id='aa', Name='n'
+    Code{'b'} Unchanged: Id='b', Name='n'
+    Code{'z'} Unchanged: Id='z', Name='n'
+ tables
+  Code(Id, Name): ('aa', 'n') ('b', 'n') ('z', 'n')
+
+## join-favourite-add
+# Add favourites by FK values as (3,2), (1,2), (3,1), (1,1).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Favourite" ("ArticleId", "UserId") VALUES (@p0, @p1)  [@p0=1, @p1=1]
+  command 2 (1 statement)
+    s2: INSERT INTO "Favourite" ("ArticleId", "UserId") VALUES (@p0, @p1)  [@p0=2, @p1=1]
+  command 3 (1 statement)
+    s3: INSERT INTO "Favourite" ("ArticleId", "UserId") VALUES (@p0, @p1)  [@p0=1, @p1=3]
+  command 4 (1 statement)
+    s4: INSERT INTO "Favourite" ("ArticleId", "UserId") VALUES (@p0, @p1)  [@p0=2, @p1=3]
+  COMMIT
+  returned 4
+  tracker after:
+    Favourite{1,1} Unchanged: UserId=1, ArticleId=1
+    Favourite{1,2} Unchanged: UserId=1, ArticleId=2
+    Favourite{3,1} Unchanged: UserId=3, ArticleId=1
+    Favourite{3,2} Unchanged: UserId=3, ArticleId=2
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (3, 1) (3, 2)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-favourite-new-both
+# Favourite of a new article by a new user, added through the join row only.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Article" ("Title") VALUES (@p0) RETURNING "Id"  [@p0='t']
+  command 2 (1 statement)
+    s2: INSERT INTO "User" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='u']
+  command 3 (1 statement)
+    s3: INSERT INTO "Favourite" ("ArticleId", "UserId") VALUES (@p1, @p2)  [@p1=1, @p2=1]
+  COMMIT
+  returned 3
+  tracker after:
+    Article{1} Unchanged: Id=1, Title='t'
+    Favourite{1,1} Unchanged: UserId=1, ArticleId=1
+    User{1} Unchanged: Id=1, Name='u'
+ tables
+  Article(Id, Title): (1, 't')
+  Favourite(UserId, ArticleId): (1, 1)
+  User(Id, Name): (1, 'u')
+
+## join-favourite-remove-loaded
+# Read one favourite and Remove it.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Favourite" WHERE "ArticleId" = @p0 AND "UserId" = @p1 RETURNING 1  [@p0=1, @p1=2]
+  returned 1
+  tracker after: empty
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue') (1, 'red')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-favourite-remove-stub
+# Remove(new Favourite { keys }) without reading.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Favourite" WHERE "ArticleId" = @p0 AND "UserId" = @p1 RETURNING 1  [@p0=1, @p1=2]
+  returned 1
+  tracker after: empty
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue') (1, 'red')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-favourite-remove-from-collection
+# Remove the join row from user.Favourites.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Favourite" WHERE "ArticleId" = @p0 AND "UserId" = @p1 RETURNING 1  [@p0=2, @p1=1]
+  returned 1
+  tracker after:
+    Favourite{1,1} Unchanged: UserId=1, ArticleId=1
+    User{1} Unchanged: Id=1, Name='u1'
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue') (1, 'red')
+  Favourite(UserId, ArticleId): (1, 1) (2, 1) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-favourite-add-duplicate-unseen
+# Add a favourite that the database already holds and the context has not read.
+ SaveChanges
+  command 1 (1 statement)
+    s1: INSERT INTO "Favourite" ("ArticleId", "UserId") VALUES (@p0, @p1)  [@p0=1, @p1=1]
+  threw DbUpdateException: SQLite Error 19: 'UNIQUE constraint failed: Favourite.UserId, Favourite.ArticleId'.
+  exception entries: Favourite{1,1} Added
+  tracker after:
+    Favourite{1,1} Added: UserId=1, ArticleId=1
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue') (1, 'red')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (2, 1) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-favourite-add-duplicate-tracked
+# Add a favourite with the key of a tracked one.
+  threw outside SaveChanges InvalidOperationException: The instance of entity type 'Favourite' cannot be tracked because another instance with the same key value for {'UserId', 'ArticleId'} is already being tracked. When attaching existing entities, ensure that only one entity instance with a given key value is attached. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the conflicting key values.
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue') (1, 'red')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (2, 1) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-follow-add-remove
+# Follow and unfollow in one save: add (3,1), delete (1,2), add (2,3).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Follow" WHERE "FollowedId" = @p0 AND "FollowerId" = @p1 RETURNING 1  [@p0=2, @p1=1]
+  command 2 (1 statement)
+    s2: INSERT INTO "Follow" ("FollowedId", "FollowerId") VALUES (@p0, @p1)  [@p0=3, @p1=2]
+  command 3 (1 statement)
+    s3: INSERT INTO "Follow" ("FollowedId", "FollowerId") VALUES (@p0, @p1)  [@p0=1, @p1=3]
+  COMMIT
+  returned 3
+  tracker after:
+    Follow{2,3} Unchanged: FollowerId=2, FollowedId=3
+    Follow{3,1} Unchanged: FollowerId=3, FollowedId=1
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue') (1, 'red')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (2, 1) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 3) (2, 1) (2, 3) (3, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-user-delete-loaded
+# Remove a user with favourites and follows loaded.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Favourite" WHERE "ArticleId" = @p0 AND "UserId" = @p1 RETURNING 1  [@p0=1, @p1=1]
+  command 2 (1 statement)
+    s2: DELETE FROM "Favourite" WHERE "ArticleId" = @p0 AND "UserId" = @p1 RETURNING 1  [@p0=2, @p1=1]
+  command 3 (1 statement)
+    s3: DELETE FROM "Follow" WHERE "FollowedId" = @p0 AND "FollowerId" = @p1 RETURNING 1  [@p0=2, @p1=1]
+  command 4 (1 statement)
+    s4: DELETE FROM "Follow" WHERE "FollowedId" = @p0 AND "FollowerId" = @p1 RETURNING 1  [@p0=3, @p1=1]
+  command 5 (1 statement)
+    s5: DELETE FROM "User" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 5
+  tracker after: empty
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue') (1, 'red')
+  Favourite(UserId, ArticleId): (2, 1) (2, 2)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (2, 'u2') (3, 'u3')
+
+## join-tag-add-existing
+# Add two stored labels to article 2 (red first).
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "ArticleLabel" ("ArticlesId", "LabelsId") VALUES (@p0, @p1)  [@p0=2, @p1='blue']
+  command 2 (1 statement)
+    s2: INSERT INTO "ArticleLabel" ("ArticlesId", "LabelsId") VALUES (@p0, @p1)  [@p0=2, @p1='red']
+  COMMIT
+  returned 2
+  tracker after:
+    ArticleLabel{2,'blue'} Unchanged: ArticlesId=2, LabelsId='blue'
+    ArticleLabel{2,'red'} Unchanged: ArticlesId=2, LabelsId='red'
+    Article{2} Unchanged: Id=2, Title='y'
+    Label{'blue'} Unchanged: Id='blue'
+    Label{'red'} Unchanged: Id='red'
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (2, 'blue') (2, 'red')
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-tag-new-article
+# New article with two new labels and one stored label.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Article" ("Title") VALUES (@p0) RETURNING "Id"  [@p0='n']
+  command 2 (1 statement)
+    s2: INSERT INTO "Label" ("Id") VALUES (@p0)  [@p0='alpha']
+  command 3 (1 statement)
+    s3: INSERT INTO "Label" ("Id") VALUES (@p0)  [@p0='zeta']
+  command 4 (1 statement)
+    s4: INSERT INTO "ArticleLabel" ("ArticlesId", "LabelsId") VALUES (@p1, @p2)  [@p1=3, @p2='alpha']
+  command 5 (1 statement)
+    s5: INSERT INTO "ArticleLabel" ("ArticlesId", "LabelsId") VALUES (@p0, @p1)  [@p0=3, @p1='red']
+  command 6 (1 statement)
+    s6: INSERT INTO "ArticleLabel" ("ArticlesId", "LabelsId") VALUES (@p0, @p1)  [@p0=3, @p1='zeta']
+  COMMIT
+  returned 6
+  tracker after:
+    ArticleLabel{3,'alpha'} Unchanged: ArticlesId=3, LabelsId='alpha'
+    ArticleLabel{3,'red'} Unchanged: ArticlesId=3, LabelsId='red'
+    ArticleLabel{3,'zeta'} Unchanged: ArticlesId=3, LabelsId='zeta'
+    Article{3} Unchanged: Id=3, Title='n'
+    Label{'alpha'} Unchanged: Id='alpha'
+    Label{'red'} Unchanged: Id='red'
+    Label{'zeta'} Unchanged: Id='zeta'
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y') (3, 'n')
+  ArticleLabel(ArticlesId, LabelsId): (3, 'alpha') (3, 'red') (3, 'zeta')
+  Label(Id): ('alpha') ('blue') ('red') ('zeta')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-tag-from-label-side
+# Add an article to label.Articles.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "ArticleLabel" ("ArticlesId", "LabelsId") VALUES (@p0, @p1)  [@p0=1, @p1='red']
+  command 2 (1 statement)
+    s2: INSERT INTO "ArticleLabel" ("ArticlesId", "LabelsId") VALUES (@p0, @p1)  [@p0=2, @p1='red']
+  COMMIT
+  returned 2
+  tracker after:
+    ArticleLabel{1,'red'} Unchanged: ArticlesId=1, LabelsId='red'
+    ArticleLabel{2,'red'} Unchanged: ArticlesId=2, LabelsId='red'
+    Article{1} Unchanged: Id=1, Title='x'
+    Article{2} Unchanged: Id=2, Title='y'
+    Label{'red'} Unchanged: Id='red'
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'red') (2, 'red')
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-tag-remove
+# Remove one label from article.Labels: the label stays, the join row goes.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "ArticleLabel" WHERE "ArticlesId" = @p0 AND "LabelsId" = @p1 RETURNING 1  [@p0=1, @p1='red']
+  returned 1
+  tracker after:
+    ArticleLabel{1,'blue'} Unchanged: ArticlesId=1, LabelsId='blue'
+    Article{1} Unchanged: Id=1, Title='x'
+    Label{'blue'} Unchanged: Id='blue'
+    Label{'red'} Unchanged: Id='red'
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'blue')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (2, 1) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-tag-clear-and-readd
+# Labels cleared and one added back before the save.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "ArticleLabel" WHERE "ArticlesId" = @p0 AND "LabelsId" = @p1 RETURNING 1  [@p0=1, @p1='blue']
+  returned 1
+  tracker after:
+    ArticleLabel{1,'red'} Unchanged: ArticlesId=1, LabelsId='red'
+    Article{1} Unchanged: Id=1, Title='x'
+    Label{'blue'} Unchanged: Id='blue'
+    Label{'red'} Unchanged: Id='red'
+ tables
+  Article(Id, Title): (1, 'x') (2, 'y')
+  ArticleLabel(ArticlesId, LabelsId): (1, 'red')
+  Favourite(UserId, ArticleId): (1, 1) (1, 2) (2, 1) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-article-delete-loaded
+# Remove an article with its labels loaded.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "ArticleLabel" WHERE "ArticlesId" = @p0 AND "LabelsId" = @p1 RETURNING 1  [@p0=1, @p1='blue']
+  command 2 (1 statement)
+    s2: DELETE FROM "ArticleLabel" WHERE "ArticlesId" = @p0 AND "LabelsId" = @p1 RETURNING 1  [@p0=1, @p1='red']
+  command 3 (1 statement)
+    s3: DELETE FROM "Article" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  COMMIT
+  returned 3
+  tracker after:
+    Label{'blue'} Unchanged: Id='blue'
+    Label{'red'} Unchanged: Id='red'
+ tables
+  Article(Id, Title): (2, 'y')
+  Favourite(UserId, ArticleId): (1, 2) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## join-article-delete-not-loaded
+# Remove an article with nothing else loaded: the database cascades the join rows.
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Article" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  returned 1
+  tracker after: empty
+ tables
+  Article(Id, Title): (2, 'y')
+  Favourite(UserId, ArticleId): (1, 2) (2, 2)
+  Follow(FollowerId, FollowedId): (1, 2) (1, 3) (2, 1)
+  Label(Id): ('blue') ('red')
+  User(Id, Name): (1, 'u1') (2, 'u2') (3, 'u3')
+
+## fix-by-navigation
+# book.Author = a2.
+  note: before save: AuthorId=1
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=2]
+  returned 1
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Author{2} Unchanged: Id=2, Name='a2'
+    Book{1} Unchanged: Id=1, AuthorId=2, Title='b1'
+  note: after save: AuthorId=2, Author=a2, in that author's Books=True
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 2, 'b1')
+
+## fix-by-foreign-key
+# book.AuthorId = 2 with author 2 tracked: the navigation follows at save.
+  note: before save: Author=a1
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=2]
+  returned 1
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Author{2} Unchanged: Id=2, Name='a2'
+    Book{1} Unchanged: Id=1, AuthorId=2, Title='b1'
+  note: after save: AuthorId=2, Author=a2, in that author's Books=True
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 2, 'b1')
+
+## fix-by-foreign-key-unloaded
+# book.AuthorId = 2 with author 2 not tracked.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=2]
+  returned 1
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Book{1} Unchanged: Id=1, AuthorId=2, Title='b1'
+  note: after save: AuthorId=2, Author=null, in that author's Books=
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 2, 'b1')
+
+## fix-conflict
+# book.Author = a2 and book.AuthorId = 3 (navigation set first).
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=3]
+  returned 1
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Author{2} Unchanged: Id=2, Name='a2'
+    Author{3} Unchanged: Id=3, Name='a3'
+    Book{1} Unchanged: Id=1, AuthorId=3, Title='b1'
+  note: after save: AuthorId=3, Author=a3, in that author's Books=True
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 3, 'b1')
+
+## fix-conflict-fk-first
+# book.AuthorId = 3 and then book.Author = a2.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=3]
+  returned 1
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Author{2} Unchanged: Id=2, Name='a2'
+    Author{3} Unchanged: Id=3, Name='a3'
+    Book{1} Unchanged: Id=1, AuthorId=3, Title='b1'
+  note: after save: AuthorId=3, Author=a3, in that author's Books=True
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 3, 'b1')
+
+## fix-new-row-conflict
+# New book with Author = a new author and AuthorId = 2.
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='new']
+  command 2 (1 statement)
+    s2: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p1, @p2) RETURNING "Id"  [@p1=4, @p2='n']
+  COMMIT
+  returned 2
+  tracker after:
+    Author{4} Unchanged: Id=4, Name='new'
+    Book{2} Unchanged: Id=2, AuthorId=4, Title='n'
+  note: after save: AuthorId=4, Author=new, in that author's Books=True
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3') (4, 'new')
+  Book(Id, AuthorId, Title): (1, 1, 'b1') (2, 4, 'n')
+
+## fix-new-row-by-fk
+# New book with only AuthorId: navigation is set at Add from the tracked author.
+  note: at Add: Author=a2, a2.Books=1
+ SaveChanges
+  command 1 (1 statement)
+    s1: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=2, @p1='n']
+  returned 1
+  tracker after:
+    Author{2} Unchanged: Id=2, Name='a2'
+    Book{2} Unchanged: Id=2, AuthorId=2, Title='n'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 1, 'b1') (2, 2, 'n')
+
+## fix-collection-add-new
+# author.Books.Add(new Book) without context.Add.
+ SaveChanges
+  command 1 (1 statement)
+    s1: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=2, @p1='n']
+  returned 1
+  tracker after:
+    Author{2} Unchanged: Id=2, Name='a2'
+    Book{2} Unchanged: Id=2, AuthorId=2, Title='n'
+  note: after save: AuthorId=2, Author=a2, in that author's Books=True
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 1, 'b1') (2, 2, 'n')
+
+## fix-collection-add-loaded
+# a2.Books.Add(book of a1): the book moves.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=2]
+  returned 1
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Author{2} Unchanged: Id=2, Name='a2'
+    Book{1} Unchanged: Id=1, AuthorId=2, Title='b1'
+  note: after save: AuthorId=2, Author=a2, in that author's Books=True
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 2, 'b1')
+
+## fix-collection-add-key-set
+# author.Books.Add of an untracked object whose generated key is set: update, not insert.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0, "Title" = @p1 WHERE "Id" = @p2 RETURNING 1  [@p2=1, @p0=2, @p1='stub']
+  returned 1
+  tracker after:
+    Author{2} Unchanged: Id=2, Name='a2'
+    Book{1} Unchanged: Id=1, AuthorId=2, Title='stub'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 2, 'stub')
+
+## fix-read-again-after-change
+# Change a tracked row, query it again: same object, changed value kept, old value kept.
+  note: same object=True, Title=mine
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "Title" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='mine']
+  returned 1
+  tracker after:
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='mine'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 1, 'mine')
+
+## fix-read-again-after-other-writer
+# Someone else changes the row; this context reads it again, then changes another column.
+  note: someone else changed the database here (not recorded)
+  note: read again gives Title=b1
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0=2]
+  returned 1
+  tracker after:
+    Book{1} Unchanged: Id=1, AuthorId=2, Title='b1'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 2, 'theirs')
+
+## fix-query-by-value-after-change
+# After a change, a query for the new value does not find the row (SQL sees the old one).
+  note: rows with Title 'mine'=0, with 'b1'=1
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "Title" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='mine']
+  returned 1
+  tracker after:
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='mine'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 1, 'mine')
+
+## fix-late-load-fixes-up
+# Load books, then authors: navigations join up without Include.
+  note: before: Author=null
+  note: after: Author=a1
+ SaveChanges
+  returned 0
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a1'
+    Author{2} Unchanged: Id=2, Name='a2'
+    Author{3} Unchanged: Id=3, Name='a3'
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='b1'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 1, 'b1')
+
+## fix-update-call
+# context.Update on a tracked, unchanged row writes every non-key column.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Book" SET "AuthorId" = @p0, "Title" = @p1 WHERE "Id" = @p2 RETURNING 1  [@p2=1, @p0=1, @p1='b1']
+  returned 1
+  tracker after:
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='b1'
+ tables
+  Author(Id, Name): (1, 'a1') (2, 'a2') (3, 'a3')
+  Book(Id, AuthorId, Title): (1, 1, 'b1')
+
+## save-twice
+# Add, save; change the same object and add another, save.
+ first SaveChanges
+  command 1 (1 statement)
+    s1: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='one']
+  returned 1
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='one'
+ second SaveChanges
+  BEGIN
+  command 2 (1 statement)
+    s2: UPDATE "banana" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='one-changed']
+  command 3 (1 statement)
+    s3: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='two']
+  COMMIT
+  returned 2
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='one-changed'
+    Alpha{2} Unchanged: Id=2, Name='two'
+ tables
+  banana(Id, Name): (1, 'one-changed') (2, 'two')
+
+## save-delete-then-again
+# Remove, save, save again.
+ first SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Manual" WHERE "Id" = @p0 RETURNING 1  [@p0=3]
+  returned 1
+  tracker after: empty
+ second SaveChanges
+  returned 0
+  tracker after: empty
+ tables
+  Manual(Id, Name): (2, 'm2') (5, 'm5') (9, 'm9')
+
+## save-nothing
+# Rows read, one value set to itself: no transaction, no statement, returns 0.
+ SaveChanges
+  returned 0
+  tracker after:
+    Manual{3} Unchanged: Id=3, Name='m3'
+ tables
+  Manual(Id, Name): (2, 'm2') (3, 'm3') (5, 'm5') (9, 'm9')
+
+## save-unique-half-way
+# Three new slots, the second repeats a stored position. Then fix it and save again.
+ first SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='ok1', @p1=10]
+  command 2 (1 statement)
+    s2: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='bad', @p1=1]
+  threw DbUpdateException: SQLite Error 19: 'UNIQUE constraint failed: Slot.Position'.
+  exception entries: Slot{temp} Added
+  tracker after:
+    Slot{temp} Added: Id=temp, Name='bad', Position=1
+    Slot{temp} Added: Id=temp, Name='ok1', Position=10
+    Slot{temp} Added: Id=temp, Name='ok2', Position=11
+ second SaveChanges
+  BEGIN
+  command 3 (1 statement)
+    s3: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='ok1', @p1=10]
+  command 4 (1 statement)
+    s4: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='bad', @p1=12]
+  command 5 (1 statement)
+    s5: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='ok2', @p1=11]
+  COMMIT
+  returned 3
+  tracker after:
+    Slot{4} Unchanged: Id=4, Name='ok1', Position=10
+    Slot{5} Unchanged: Id=5, Name='bad', Position=12
+    Slot{6} Unchanged: Id=6, Name='ok2', Position=11
+ tables
+  Slot(Id, Position, Name): (1, 1, 'a') (2, 2, 'b') (3, 3, 'c') (4, 10, 'ok1') (5, 12, 'bad') (6, 11, 'ok2')
+
+## save-update-then-failing-insert
+# A change, a delete and a failing insert; nothing may stay. Then drop the bad row and save again.
+ first SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Slot" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 2 (1 statement)
+    s2: UPDATE "Slot" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='changed']
+  command 3 (1 statement)
+    s3: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='bad', @p1=3]
+  threw DbUpdateException: SQLite Error 19: 'UNIQUE constraint failed: Slot.Position'.
+  exception entries: Slot{temp} Added
+  tracker after:
+    Slot{1} Modified: Id=1, Name='changed' (original 'a')*, Position=1
+    Slot{2} Deleted: Id=2, Name='b', Position=2
+    Slot{3} Unchanged: Id=3, Name='c', Position=3
+    Slot{temp} Added: Id=temp, Name='bad', Position=3
+ second SaveChanges
+  BEGIN
+  command 4 (1 statement)
+    s4: DELETE FROM "Slot" WHERE "Id" = @p0 RETURNING 1  [@p0=2]
+  command 5 (1 statement)
+    s5: UPDATE "Slot" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='changed']
+  COMMIT
+  returned 2
+  tracker after:
+    Slot{1} Unchanged: Id=1, Name='changed', Position=1
+    Slot{3} Unchanged: Id=3, Name='c', Position=3
+ tables
+  Slot(Id, Position, Name): (1, 1, 'changed') (3, 3, 'c')
+
+## save-same-again-after-failure
+# Save the same failing set twice.
+ first SaveChanges
+  command 1 (1 statement)
+    s1: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='bad', @p1=1]
+  threw DbUpdateException: SQLite Error 19: 'UNIQUE constraint failed: Slot.Position'.
+  exception entries: Slot{temp} Added
+  tracker after:
+    Slot{temp} Added: Id=temp, Name='bad', Position=1
+ second SaveChanges
+  command 2 (1 statement)
+    s2: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='bad', @p1=1]
+  threw DbUpdateException: SQLite Error 19: 'UNIQUE constraint failed: Slot.Position'.
+  exception entries: Slot{temp} Added
+  tracker after:
+    Slot{temp} Added: Id=temp, Name='bad', Position=1
+ tables
+  Slot(Id, Position, Name): (1, 1, 'a') (2, 2, 'b') (3, 3, 'c')
+
+## save-foreign-key-half-way
+# A new author with a book, plus a book for an author that does not exist.
+ first SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a']
+  command 2 (1 statement)
+    s2: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p0, @p1) RETURNING "Id"  [@p0=99, @p1='bad']
+  threw DbUpdateException: SQLite Error 19: 'FOREIGN KEY constraint failed'.
+  exception entries: Book{temp} Added
+  tracker after:
+    Author{temp} Added: Id=temp, Name='a'
+    Book{temp} Added: Id=temp, AuthorId=99, Title='bad'
+    Book{temp} Added: Id=temp, AuthorId=temp, Title='good'
+ second SaveChanges
+  BEGIN
+  command 3 (1 statement)
+    s3: INSERT INTO "Author" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='a']
+  command 4 (1 statement)
+    s4: INSERT INTO "Book" ("AuthorId", "Title") VALUES (@p1, @p2) RETURNING "Id"  [@p1=1, @p2='good']
+  COMMIT
+  returned 2
+  tracker after:
+    Author{1} Unchanged: Id=1, Name='a'
+    Book{1} Unchanged: Id=1, AuthorId=1, Title='good'
+ tables
+  Author(Id, Name): (1, 'a')
+  Book(Id, AuthorId, Title): (1, 1, 'good')
+
+## save-inside-own-transaction
+# BeginTransaction; a good save, a failing save, Commit.
+  note: transaction begun by the case
+ first SaveChanges
+  SAVEPOINT
+  command 1 (1 statement)
+    s1: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='kept', @p1=10]
+  RELEASE SAVEPOINT
+  returned 1
+  tracker after:
+    Slot{4} Unchanged: Id=4, Name='kept', Position=10
+ second SaveChanges
+  SAVEPOINT
+  command 2 (1 statement)
+    s2: INSERT INTO "Slot" ("Name", "Position") VALUES (@p0, @p1) RETURNING "Id"  [@p0='bad', @p1=1]
+  ROLLBACK TO SAVEPOINT
+  RELEASE SAVEPOINT
+  threw DbUpdateException: SQLite Error 19: 'UNIQUE constraint failed: Slot.Position'.
+  exception entries: Slot{temp} Added
+  tracker after:
+    Slot{4} Unchanged: Id=4, Name='kept', Position=10
+    Slot{temp} Added: Id=temp, Name='bad', Position=1
+  note: committed by the case
+ tables
+  Slot(Id, Position, Name): (1, 1, 'a') (2, 2, 'b') (3, 3, 'c') (4, 10, 'kept')
+
+## save-own-transaction-rolled-back
+# A good save inside a transaction that is then rolled back: the tracker still holds the row as saved.
+ first SaveChanges
+  SAVEPOINT
+  command 1 (1 statement)
+    s1: INSERT INTO "banana" ("Name") VALUES (@p0) RETURNING "Id"  [@p0='gone']
+  RELEASE SAVEPOINT
+  returned 1
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='gone'
+ second SaveChanges
+  returned 0
+  tracker after:
+    Alpha{1} Unchanged: Id=1, Name='gone'
+ tables
+
+## con-update-row-gone
+# Change a row someone else deleted. Then save again.
+  note: someone else changed the database here (not recorded)
+ first SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Plain" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='mine']
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Plain{1} Modified
+  tracker after:
+    Plain{1} Modified: Id=1, Name='mine' (original 'p1')*, Stock=1
+ second SaveChanges
+  command 2 (1 statement)
+    s2: UPDATE "Plain" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='mine']
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Plain{1} Modified
+  tracker after:
+    Plain{1} Modified: Id=1, Name='mine' (original 'p1')*, Stock=1
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i1', 1, 1) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (2, 'p2', 1)
+
+## con-delete-row-gone
+# Remove a row someone else deleted.
+  note: someone else changed the database here (not recorded)
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Plain" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Plain{1} Deleted
+  tracker after:
+    Plain{1} Deleted: Id=1, Name='p1', Stock=1
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i1', 1, 1) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (2, 'p2', 1)
+
+## con-second-of-three-gone
+# Three writes, the middle row is gone: which statements are sent, what stays.
+  note: someone else changed the database here (not recorded)
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: UPDATE "Plain" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='mine1']
+  command 2 (1 statement)
+    s2: UPDATE "Plain" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=2, @p0='mine2']
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Plain{2} Modified
+  tracker after:
+    Plain{1} Modified: Id=1, Name='mine1' (original 'p1')*, Stock=1
+    Plain{2} Modified: Id=2, Name='mine2' (original 'p2')*, Stock=1
+    Plain{temp} Added: Id=temp, Name='new', Stock=3
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i1', 1, 1) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (1, 'p1', 1)
+
+## con-plain-changed
+# No token: someone else changed another column; only my column is written.
+  note: someone else changed the database here (not recorded)
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Plain" SET "Name" = @p0 WHERE "Id" = @p1 RETURNING 1  [@p1=1, @p0='mine']
+  returned 1
+  tracker after:
+    Plain{1} Unchanged: Id=1, Name='mine', Stock=1
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i1', 1, 1) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (1, 'mine', 7) (2, 'p2', 1)
+
+## con-token-changed
+# Token Version: someone else raised it before my update.
+  note: someone else changed the database here (not recorded)
+ first SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Item" SET "Name" = @p0 WHERE "Id" = @p1 AND "Version" = @p2 RETURNING 1  [@p1=1, @p0='mine', @p2=1]
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Item{1} Modified
+  tracker after:
+    Item{1} Modified: Id=1, Name='mine' (original 'i1')*, Stock=1, Version=1
+ second SaveChanges
+  command 2 (1 statement)
+    s2: UPDATE "Item" SET "Name" = @p0 WHERE "Id" = @p1 AND "Version" = @p2 RETURNING 1  [@p1=1, @p0='mine', @p2=1]
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Item{1} Modified
+  tracker after:
+    Item{1} Modified: Id=1, Name='mine' (original 'i1')*, Stock=1, Version=1
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i1', 1, 2) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (1, 'p1', 1) (2, 'p2', 1)
+
+## con-token-delete-changed
+# Token Version: someone else raised it before my delete.
+  note: someone else changed the database here (not recorded)
+ SaveChanges
+  command 1 (1 statement)
+    s1: DELETE FROM "Item" WHERE "Id" = @p0 AND "Version" = @p1 RETURNING 1  [@p0=1, @p1=1]
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Item{1} Deleted
+  tracker after:
+    Item{1} Deleted: Id=1, Name='i1', Stock=1, Version=1
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i1', 1, 2) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (1, 'p1', 1) (2, 'p2', 1)
+
+## con-token-ok
+# Token checked with the old value, new value written.
+ SaveChanges
+  command 1 (1 statement)
+    s1: UPDATE "Item" SET "Stock" = @p0, "Version" = @p1 WHERE "Id" = @p2 AND "Version" = @p3 RETURNING 1  [@p2=1, @p0=2, @p1=2, @p3=1]
+  returned 1
+  tracker after:
+    Item{1} Unchanged: Id=1, Name='i1', Stock=2, Version=2
+ tables
+  Item(Id, Name, Stock, Version): (1, 'i1', 2, 2) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (1, 'p1', 1) (2, 'p2', 1)
+
+## con-cascade-child-gone
+# Remove a parent whose loaded child someone else already deleted.
+  note: someone else changed the database here (not recorded)
+ SaveChanges
+  BEGIN
+  command 1 (1 statement)
+    s1: DELETE FROM "Book" WHERE "Id" = @p0 RETURNING 1  [@p0=1]
+  threw DbUpdateConcurrencyException: The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.
+  exception entries: Book{1} Deleted
+  tracker after:
+    Author{1} Deleted: Id=1, Name='a'
+    Book{1} Deleted: Id=1, AuthorId=1, Title='b'
+ tables
+  Author(Id, Name): (1, 'a')
+  Item(Id, Name, Stock, Version): (1, 'i1', 1, 1) (2, 'i2', 1, 1)
+  Plain(Id, Name, Stock): (1, 'p1', 1) (2, 'p2', 1)
+

@@ -1,0 +1,9 @@
+# welds save() against EF, PostgreSQL (B2S_WELDS_SAVE=1): q06
+30c30
+< q06 update changed columns|rows with no change 0
+---
+> q06 update changed columns|rows with no change 1
+2c2
+< Persons|2|Bob|Bob@example.invalid|edited|changed-elsewhere|\x0102ff|\x
+---
+> Persons|2|Bob|Bob@example.invalid|edited|NULL|\x0102ff|\x

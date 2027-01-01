@@ -1,0 +1,35 @@
+<button id="toggle" (click)="toggle()">toggle</button>
+<button id="rename" (click)="name.set('two')">rename</button>
+<button id="remove" (click)="shown.set(false)">remove</button>
+@if (shown()) { <app-child [name]="name()"></app-child> }
+
+<p *ifSignedIn="true; else guest" id="secret">only for members {{ name() }}</p>
+<p *ifSignedIn="false" id="visitor">only for guests</p>
+<ng-template #guest><p id="guest">please sign in</p></ng-template>
+
+<ng-template #line let-word let-mark="mark"><b class="line">{{ word }}{{ mark }} {{ name() }}</b></ng-template>
+<ng-container *ngTemplateOutlet="line; context: { $implicit: 'drawn', mark: '!' }"></ng-container>
+
+<div id="attacks">
+  @for (attack of attacks; track $index) { <div class="attack" [innerHTML]="attack"></div> }
+</div>
+
+<svg><a><animate attributeName="href" [attr.values]="script"></animate><text y="20">svg link</text></a></svg>
+
+<button id="sign" (click)="member.set(!member())">sign</button>
+@if (member()) {
+  <div id="one" class="only-members" [innerHTML]="secret"></div>
+  <input id="password" type="password" />
+} @else {
+  <div id="two"></div>
+  <input id="open" type="text" />
+}
+<div id="legacy" *ngIf="member(); else away"><input type="password" /></div>
+<ng-template #away><div id="away"><input type="text" /></div></ng-template>
+
+<nav>
+  <a id="to-mine" routerLink="/mine">mine</a> <a id="to-theirs" routerLink="/theirs">theirs</a>
+  <a id="to-one" routerLink="/item/1">one</a> <a id="to-two" routerLink="/item/2">two</a>
+  <a id="to-broken" routerLink="/broken">broken</a>
+</nav>
+<router-outlet />
