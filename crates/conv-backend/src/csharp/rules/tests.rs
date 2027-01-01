@@ -2299,9 +2299,9 @@ fn statements_are_accounted_for_by_rule_and_numbered_for_the_model() {
         let Some(tally) = &function.account else {
             continue;
         };
-        assert_eq!(tally.by, WrittenBy::Rules);
-        assert!(tally.accounted(), "{}: {tally:?}", function.symbol.0);
-        assert_eq!(tally.matched, tally.statements);
+        assert!(tally.by == WrittenBy::Rules, "{}", function.symbol.0);
+        assert!(tally.accounted(), "{}", function.symbol.0);
+        assert!(tally.matched == tally.statements, "{}", function.symbol.0);
         with_statements += usize::from(tally.statements > 0);
     }
     assert!(with_statements >= 2, "{with_statements}");

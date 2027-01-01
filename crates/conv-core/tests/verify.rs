@@ -1411,7 +1411,8 @@ fn a_body_the_drift_check_flagged_and_a_retry_corrected_is_marked() {
     let (_run, llm, v) = reviewed(&[("f", Some(drifts)), ("f", Some(COMPLETE))]);
     assert_eq!(llm.calls("f"), 2);
     let tally = result(&v, "f").account.clone().unwrap();
-    assert!(tally.drift.is_empty() && tally.corrected, "{tally:?}");
+    assert!(tally.drift.is_empty());
+    assert!(tally.corrected);
 }
 
 #[test]
