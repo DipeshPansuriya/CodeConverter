@@ -1159,6 +1159,29 @@ mod tests {
         assert!(boxed.prove(Path::new(SANDBOX), "(version 1)(oops").is_err());
     }
 
+    /// For a failed restore: whether the box reaches the port at all, by an
+    /// IPv4 and by an IPv4-mapped address, and what the system says it denied.
+    fn why_not_reached(boxed: &LockedBox, port: u16) -> String {
+        let profile = LockedBox::profile(&Network::Feed(port));
+        let mut said = String::new();
+        for host in ["127.0.0.1", "::ffff:127.0.0.1"] {
+            let mut probe = boxed.command(&profile, Path::new("/usr/bin/nc"));
+            probe.args(["-v", "-z", "-n", "-w", "5", host, &port.to_string()]);
+            said += &format!("{host}: {:?}\n", probe.output());
+        }
+        let log = Command::new("/usr/bin/log")
+            .args(["show", "--last", "2m", "--style", "compact", "--predicate"])
+            .arg(r#"eventMessage CONTAINS "deny(" AND eventMessage CONTAINS "network""#)
+            .output();
+        match log {
+            Ok(log) => String::from_utf8_lossy(&log.stdout)
+                .lines()
+                .filter(|line| line.contains("Sandbox:"))
+                .fold(said, |said, line| said + line + "\n"),
+            Err(e) => said + &e.to_string(),
+        }
+    }
+
     /// The restore runs no file of the project, and .NET reaches only the feed.
     /// The store of this test has nothing, so nothing leaves this computer.
     #[test]
@@ -1192,7 +1215,11 @@ mod tests {
         };
         assert_ne!(run.exit_code, Some(0));
         assert!(run.stdout.contains("Made.Up.Nothing"), "{run:?}");
-        assert!(run.sent > 0, "the feed was not asked: {run:?}");
+        assert!(
+            run.sent > 0,
+            "the feed was not asked: {run:?}\n{}",
+            why_not_reached(&boxed, feed.port())
+        );
         assert!(!boxed.source_dir().join("ran-in-restore").exists());
     }
 
