@@ -14,6 +14,11 @@ scripts/check.sh
 ```
 Tests that need third-party sample projects under `fixtures/cache` skip when they are absent.
 
+One test (`a_written_project_passes_the_licence_check` in `conv-backend`) runs the licence
+gate on a generated project. It needs `.tools/bin/cargo-deny` from the first command above and
+the network, as it downloads the newest crates that project asks for. CI runs it with the
+backend tests.
+
 ## Pull requests
 - Keep one change per pull request and describe how you checked it.
 - Do not commit secrets, `.env` files, personal data or machine-specific paths.
