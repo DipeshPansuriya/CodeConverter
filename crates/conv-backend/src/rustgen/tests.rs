@@ -1603,16 +1603,14 @@ fn a_written_project_passes_the_licence_check() {
     let deny = repository.join(".tools/bin/cargo-deny");
     let folder = tempfile::tempdir().unwrap();
     write_project(folder.path(), &[]);
-    cargo(
-        folder.path(),
-        &["generate-lockfile", "--quiet", "--offline"],
-    );
+    // Online: a computer that built nothing yet has none of these crates.
+    cargo(folder.path(), &["generate-lockfile", "--quiet"]);
     let out = Command::new(deny)
         .arg("--manifest-path")
         .arg(folder.path().join("Cargo.toml"))
         .arg("--config")
         .arg(repository.join("deny.toml"))
-        .args(["--offline", "check", "licenses", "bans", "sources"])
+        .args(["check", "licenses", "bans", "sources"])
         .env("CARGO", env!("CARGO"))
         .output()
         .unwrap();
