@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3001: a throwaway SQL Server for the judges (Developer edition: development and test only).
+# A throwaway SQL Server for the judges (Developer edition: development and test only).
 #   ./db.sh start    start, wait until a query answers, print the path of the env file
 #   ./db.sh status   exit 0 and the port when it answers, 1 otherwise
 #   ./db.sh stop     remove this container and the env file; safe to run at any time

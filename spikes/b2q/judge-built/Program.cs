@@ -1,4 +1,4 @@
-// Row 2930: the judge of the built queries. EF Core makes and seeds a throwaway
+// The judge of the built queries. EF Core makes and seeds a throwaway
 // database, then runs the same C#. built_main.rs holds the same calls.
 using System.Data;
 using System.Data.Common;

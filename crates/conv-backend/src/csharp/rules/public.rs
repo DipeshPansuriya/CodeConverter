@@ -1,4 +1,4 @@
-//! The reach walk (row 2925): what the code of one address can touch in C#.
+//! The reach walk: what the code of one address can touch in C#.
 //! It decides whether an address may open to people who are not logged in, so
 //! it errs one way: a name it cannot account for is `Unknown`, never `Clean`.
 //!
@@ -289,7 +289,7 @@ fn walked(
     }
     walk.run();
     let (level, way) = walk.worst;
-    // A write is judged by both: that it saves hides neither (row 2983).
+    // A write is judged by both: that it saves hides neither.
     let writes = world.saving.is_some();
     match level {
         Level::Clean => Reach::Clean,
@@ -391,7 +391,7 @@ pub(super) fn reach_at(
         .collect();
     world.converted = converted.to_vec();
     world.saving = saving.map(<[String]>::to_vec);
-    // Only the walk of a write takes them (row 2983).
+    // Only the walk of a write takes them.
     if saving.is_some() {
         world.generated = generated
             .iter()

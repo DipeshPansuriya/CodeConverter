@@ -1,4 +1,4 @@
-// The judge of the specification classes (row 3028): the package and EF Core
+// The judge of the specification classes: the package and EF Core
 // answer each action of the planted project. `probe` prints what the package does.
 using Ardalis.Specification;
 using Ardalis.Specification.EntityFrameworkCore;

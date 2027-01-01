@@ -1,4 +1,4 @@
-//! The hang-up rule (row 2983): ASP.NET cancels the request's token when the
+//! The hang-up rule: ASP.NET cancels the request's token when the
 //! caller goes away, and only code that was given the token stops. A request
 //! ends with its caller when the action takes the token and every step from it
 //! is given it; anything else runs to its end.

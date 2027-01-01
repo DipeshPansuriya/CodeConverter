@@ -1,12 +1,11 @@
-//! Sets of values (row 3014): `list.Contains(x.Column)` in a query `Where`,
+//! Sets of values: `list.Contains(x.Column)` in a query `Where`,
 //! `ToHashSetAsync` of a query of one column, and
 //! `list.Where(x => !set.Contains(x))` over strings. In the query the database
 //! compares text by its collation, as for EF; in memory the set must be one
 //! the body made with the default comparer, so both sides compare ordinally.
-//! [`KARAN_REVIEWED_EDIT`] guards what only an edit needs, and the query in a
-//! body that saves; a read is open. It was opened by Dipesh's decision on
-//! 2026-12-30 for SQLite and PostgreSQL only ([`Tx::edit_open`]); reviewed by
-//! karan-security the same day (security-review-edit.md), condition F1 met.
+//! [`REVIEWED_EDIT`] guards what only an edit needs, and the query in a
+//! body that saves; a read is open. It is open for SQLite and
+//! PostgreSQL only ([`Tx::edit_open`]), after a security review.
 
 use tree_sitter::Node;
 
@@ -17,17 +16,15 @@ use crate::csharp::data::query::{Cond, Table};
 use crate::csharp::syntax;
 use crate::rustgen::ident;
 
-/// Article edit (row 3014): opened by Dipesh's decision on 2026-12-30.
-/// Reviewed by karan-security on 2026-12-30 (security-review-edit.md),
-/// condition F1 met.
-pub(super) const KARAN_REVIEWED_EDIT: bool = true;
+/// Article edit: on since it passed a security review.
+pub(super) const REVIEWED_EDIT: bool = true;
 
 /// The databases an edit was reviewed on.
 const EDIT_DIALECTS: &[Dialect] = &[Dialect::Sqlite, Dialect::Postgres];
 
 #[cfg(test)]
 std::thread_local! {
-    static EDIT: std::cell::Cell<bool> = const { std::cell::Cell::new(KARAN_REVIEWED_EDIT) };
+    static EDIT: std::cell::Cell<bool> = const { std::cell::Cell::new(REVIEWED_EDIT) };
 }
 
 /// Runs `test` as if the switch said `on`.
@@ -43,7 +40,7 @@ fn open() -> bool {
     #[cfg(test)]
     let on = EDIT.get();
     #[cfg(not(test))]
-    let on = KARAN_REVIEWED_EDIT;
+    let on = REVIEWED_EDIT;
     on
 }
 

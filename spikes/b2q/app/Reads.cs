@@ -124,7 +124,7 @@ public class ReadsController(ShopContext context) : ControllerBase
     public async Task<List<Post>> ChainedPaged(int skip, int take) =>
         await context.Posts.AllData().OrderByDescending(x => x.PostId).Skip(skip).Take(take).ToListAsync();
 
-    // Row 3014: a list of the body asked of a column.
+    // A list of the body asked of a column.
     [HttpGet("37")]
     public async Task<List<int>> ByNotes(string[] notes) =>
         await context.Items.Where(x => x.Note != null && notes.Contains(x.Note)).OrderBy(x => x.Id).Select(x => x.Id).ToListAsync();

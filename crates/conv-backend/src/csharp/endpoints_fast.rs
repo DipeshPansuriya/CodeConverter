@@ -1,4 +1,4 @@
-//! The exact shape of a FastEndpoints class (rule 2.15b, row 3010). Anything
+//! The exact shape of a FastEndpoints class (rule 2.15b). Anything
 //! that is not listed here keeps the address of the class closed.
 //!
 //! FastEndpoints 9.0.0: a class asks for a login unless `Configure` says

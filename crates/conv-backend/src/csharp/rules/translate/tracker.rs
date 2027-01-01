@@ -1,4 +1,4 @@
-//! Removes through the change tracker of `conv_db` (row 2920, slice 1 of
+//! Removes through the change tracker of `conv_db` (slice 1 of
 //! `docs/plan/SAVING-DESIGN.md`): one tracked query with `Include`, `Remove` of
 //! rows it gave, one `SaveChangesAsync`, and nothing after it but the answer.
 //! Everything else gives `None`; the old writes stay with what they take.

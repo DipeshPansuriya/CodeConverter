@@ -1,4 +1,4 @@
-// The judge of the layered project (row 2996): EF Core makes and seeds a
+// The judge of the layered project: EF Core makes and seeds a
 // throwaway database, the registrations of the project build the objects.
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;

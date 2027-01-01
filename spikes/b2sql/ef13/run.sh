@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3024: EF only, on spikes/b2sql's throwaway SQL Server. Nothing is downloaded.
+# EF only, on spikes/b2sql's throwaway SQL Server. Nothing is downloaded.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 db="$here/../db.sh"

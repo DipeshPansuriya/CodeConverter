@@ -1,6 +1,6 @@
 # Second real-model run (qwen3:8b), after S1b
 
-Date: 2026-12-23. Row 2793. Run by the developer (arjun-fullstack), so the verdicts below are not an independent review. Code: commit `e925fa6`. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, temperature 0, through the app's own `convert` command into new output folders. Old numbers: `baseline-qwen3-8b.md` (commit `2c88b84`).
+Date: 2026-12-23. Run by the developer, so the verdicts below are not an independent review. Code: commit `e925fa6`. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, temperature 0, through the app's own `convert` command into new output folders. Old numbers: `baseline-qwen3-8b.md` (commit `2c88b84`).
 
 ## The same 20 functions
 

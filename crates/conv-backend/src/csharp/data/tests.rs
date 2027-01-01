@@ -401,7 +401,7 @@ fn of_two_classes_with_one_name_the_context_sees_one() {
     assert!(found.entities[0].certain(), "{}", found.describe());
 }
 
-/// Row 3039: `?.` on the navigation found says nothing of the tables, and two
+/// `?.` on the navigation found says nothing of the tables, and two
 /// classes of one name are told apart by the context that names them, also
 /// where another context comes first.
 #[test]

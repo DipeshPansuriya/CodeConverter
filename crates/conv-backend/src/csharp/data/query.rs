@@ -1,4 +1,4 @@
-//! Read queries (row 2905): what the rules need of the data model, and the one
+//! Read queries: what the rules need of the data model, and the one
 //! SQL text of a query for the project's database, as EF Core writes it.
 //!
 //! Nothing here reads C#: the rules hand in what they read, and get SQL only

@@ -1,4 +1,4 @@
-//! The inputs of the security retest (row 2779, R1 to R8) and variants of
+//! The inputs of the security retest (R1 to R8) and variants of
 //! them. Each project is written to disk and scanned, as a real run does.
 
 use std::collections::BTreeMap;
@@ -383,7 +383,7 @@ fn a_version_that_says_more_than_a_version_still_closes() {
     ]);
 }
 
-/// Row 2888: a `packageSourceMapping` whose only key is `nuget.org` adds no
+/// A `packageSourceMapping` whose only key is `nuget.org` adds no
 /// source. Every other shape closes.
 #[test]
 fn a_source_mapping_of_nuget_org_alone_is_read() {

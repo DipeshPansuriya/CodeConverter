@@ -273,8 +273,7 @@ impl<'w, 't> Walk<'w, 't> {
     }
     /// Whether `receiver.User` reads a property of a request: the receiver is
     /// a parameter whose written type is one class of the project that
-    /// declares `User`, or the lambda parameter of a validator of such a type
-    /// (row 3025).
+    /// declares `User`, or the lambda parameter of a validator of such a type.
     fn request_user(
         &self,
         unit: Unit<'t>,

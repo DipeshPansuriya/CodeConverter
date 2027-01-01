@@ -2,7 +2,7 @@
 
 > **Read [PLAN-V2.md](PLAN-V2.md) first** (2026-12-23): where it differs from this file, it wins. Gap tick-off: [GAPS.md](GAPS.md).
 
-Owner: Mahesh (architect). Row 2683. Date: 2026-12-22. Status: ready for Dipesh's two approvals (section 12). No app code exists yet.
+Date: 2026-12-22. Status: ready for the maintainer's two approvals (section 12). No app code exists yet.
 "CodeConverter" is a working name. Crate names use the neutral prefix `conv-`; the product name lives in one constant and one `[[bin]]` entry.
 
 This is the only live plan.
@@ -15,11 +15,11 @@ This is the only live plan.
 - Step 1 needs no downloads and can start now. Everything after it waits for approval of the dependency list (section 8).
 - 100% automatic conversion is not realistic. Every file and function gets an honest status.
 
-Fixed by Dipesh: converter written in Rust; native window, no browser or localhost UI; same file and function names; OSS only; offline with a local LLM by default; always on `main`; simple end-user UI.
+Fixed by the maintainer: converter written in Rust; native window, no browser or localhost UI; same file and function names; OSS only; offline with a local LLM by default; always on `main`; simple end-user UI.
 
 ## 2. ADR-001: one app, shared core, two converters
 
-**Context.** Two separate plans (rows 2628, 2630) described two apps with about the same skeleton: folder pick, scan, rules first, local LLM fallback, real compiler as judge, name map, report, desktop UI. Neither has code.
+**Context.** Two separate plans described two apps with about the same skeleton: folder pick, scan, rules first, local LLM fallback, real compiler as judge, name map, report, desktop UI. Neither has code.
 
 **Options.**
 
@@ -135,7 +135,7 @@ No database and no secrets. The app needs no `.env`.
 | Toolchain | 1.100.1 | 1.100.1, MSRV 1.95 | **stable (1.100.1), `rust-version = "1.98"`** | `oxc_parser` 0.164.0 needs 1.98, so 1.95 was wrong |
 | oxc version | not used | 0.164.0 | **0.163.0 in phase 4** | The template parser to be vendored pins 0.163; move only together with it |
 | Cloud models (BYOK) | in MVP, key in Keychain | in MVP, Keychain | **after MVP (v1)** | Offline is the default; no cloud code keeps the offline guarantee simple |
-| Parallel work | worktrees allowed | worktrees then merge | **lanes on `main`, no worktrees, no shared file** | Dipesh's main-only rule |
+| Parallel work | worktrees allowed | worktrees then merge | **lanes on `main`, no worktrees, no shared file** | the maintainer's main-only rule |
 | Order of work | C# first, Python in MVP | own POC | **section 6** | |
 
 Kept from the backend plan because only it had them: sea-orm for ORM code plus sqlx for raw SQL in generated projects; secret masking before any prompt. Kept from the Angular plan: parser behind a trait with `tree-sitter-angular` as plan B; `@angular/compiler` as a test-only reference.
@@ -177,7 +177,7 @@ Not POC: database code, DI, auth, parity tests, window, resume.
 
 It proves the whole shared core with the fewest moving parts. What it does **not** prove: that translated logic behaves the same (POC leaves data code as stubs), or anything about Angular.
 
-## 7. Phases and build order (Arjun)
+## 7. Phases and build order (developer)
 
 Every step ends with: `scripts/check.sh` exit 0, committed on `main`, `git branch` shows only `main`. A lane touches only the files listed for it. Root `Cargo.toml`, crate manifests and `lib.rs` change only in steps 1 and 2.
 
@@ -186,7 +186,7 @@ Every step ends with: `scripts/check.sh` exit 0, committed on `main`, `git branc
 | Step | Build | Files | Needs | Parallel with | Done when |
 |---|---|---|---|---|---|
 | 1 | Workspace skeleton, **no external crates** | root files, three crate stubs, `scripts/check.sh`, `.gitignore` | nothing | | fmt, clippy `-D warnings` and test pass; `cargo run -p conv-app -- --version` prints the version; `Cargo.lock` lists only the three crates |
-| | **Gate: Dipesh approves section 8** | | | | |
+| | **Gate: the maintainer approves section 8** | | | | |
 | 2 | Core contracts: model, trait, diagnostics, status, name map; all POC dependencies declared; empty modules for steps 3 to 9; `deny.toml` | `conv-core/src/{lib,model,convert}.rs`, manifests | 1 | | a fake converter in a test runs through the trait; model types round-trip through JSON; `cargo-deny check licenses bans sources` passes and `check.sh` runs it |
 | 3 | Scan, safe writer, state file, git commits | `conv-core/src/{scan,fsio,state,git}.rs` | 2 | 4, 5, 6 | tests: ignore rules obeyed, `bin/obj` skipped; writing outside the output is refused; source hash unchanged; a temp repo gets one commit |
 | 4 | LLM client, cache, offline guard | `conv-core/src/llm/` | 2 | 3, 5, 6 | against a fake local server: valid reply, bad JSON retried once, timeout; non-loopback URL and `:cloud` model refused; one manual run against Splash is logged |
@@ -195,7 +195,7 @@ Every step ends with: `scripts/check.sh` exit 0, committed on `main`, `git branc
 | 7 | C# rules of section 5.1, holes, reply checks, `docs/CONVERSION_RULES.md` | `conv-backend/src/csharp/{rules,accept}.rs` | 5, 6 | 8 | mini fixture output passes `cargo check`; each rule has a snapshot test; a reply containing `include_str!` or `unsafe` is rejected |
 | 8 | Verify loop: run checks, map errors to functions, capped retries, stub on failure | `conv-core/src/verify.rs` | 2 | 3 to 7 | a deliberately broken project: error points to the right function, ends as stub, project builds |
 | 9 | Pipeline, `name-map.json`, `report.json`, `REPORT.md`, commands `scan`, `convert`, `report` | `conv-core/src/{pipeline,report}.rs`, `conv-app/src/` | 3, 4, 7, 8 | | mini fixture converts end to end with exit code 2 or 0; second run reuses the LLM cache; runs with both LLMs off (stubs) |
-| 10 | **POC gate**: run on the sample app, measure, fix | rules and tests | 9 | | sample at the pinned commit: every `.cs` file is converted or listed with a skip reason; every method has a name-map entry and a status; output passes `cargo check` with no hand edits; source hash unchanged; counts of green, amber, red written to `docs/poc-result.md`; Varun review and Aditya QA pass |
+| 10 | **POC gate**: run on the sample app, measure, fix | rules and tests | 9 | | sample at the pinned commit: every `.cs` file is converted or listed with a skip reason; every method has a name-map entry and a status; output passes `cargo check` with no hand edits; source hash unchanged; counts of green, amber, red written to `docs/poc-result.md`; Code review and QA pass |
 
 Lanes after step 2: {3}, {4}, {5 then 7}, {6 then 7}, {8}.
 
@@ -210,7 +210,7 @@ Steps in order; those marked together do not share files. Exact crates are appro
 | M3 | EF Core to sea-orm, raw SQL to sqlx, DI to state, middleware, config, JWT, secret masking | sample data code compiles; a planted secret never appears in a prompt log |
 | M4 | Side-by-side view, `report.html`, CSV export | clicking a function shows source, output and codes |
 | M5 | API parity: OpenAPI diff and old-versus-new contract tests (optional, needs .NET) | differences listed for the sample |
-| M6 | `doctor`, `scripts/preflight.sh`, `.app` with cargo-packager, ad-hoc signed | `.app` opens from a clean user account and converts the mini fixture; QA, review and security (Karan) pass |
+| M6 | `doctor`, `scripts/preflight.sh`, `.app` with cargo-packager, ad-hoc signed | `.app` opens from a clean user account and converts the mini fixture; QA, review and security pass |
 
 ### Phase 3 (Python) and Phase 4 (Angular)
 
@@ -285,17 +285,17 @@ Allowed licences in `deny.toml`: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, IS
 | Malicious source code or reply | `cargo check` runs macros and build scripts | Only our pinned dependencies; reply checks of section 3.5 |
 | Trait fits backend only | Designed before the Angular converter | Review the trait at the start of phase 4 |
 
-**Not verified by this plan:** indirect crate licences; Ollama's switch for turning thinking off on its OpenAI path; accuracy and speed on a real project; every Angular-phase version, size and claim from row 2630 (only the oxc pin, parser files and `oxc_parser` minimum Rust were re-checked); market-scan claims.
+**Not verified by this plan:** indirect crate licences; Ollama's switch for turning thinking off on its OpenAI path; accuracy and speed on a real project; every Angular-phase version, size and claim from earlier research (only the oxc pin, parser files and `oxc_parser` minimum Rust were re-checked); market-scan claims.
 
 ## 10. Workflow rules
 
-Work and commit on `main`; no worktrees or lane branches; parallel lanes never share a file; Mira pushes; no remote exists yet. CI is `scripts/check.sh`; a Jenkinsfile that calls it is added when the repo has a GitHub remote. A rule change updates `docs/CONVERSION_RULES.md` in the same commit.
+Work and commit on `main`; no worktrees or lane branches; parallel lanes never share a file; the coordinator pushes; no remote exists yet. CI is `scripts/check.sh`; a Jenkinsfile that calls it is added when the repo has a GitHub remote. A rule change updates `docs/CONVERSION_RULES.md` in the same commit.
 
 ## 11. Documents
 
 [README](../../README.md), [ARCHITECTURE](../ARCHITECTURE.md), [API](../API.md), [DATABASE: not applicable](../DATABASE.md), [document status](../README.md).
 
-## 12. Decisions for Dipesh
+## 12. Decisions for the maintainer
 
 Only these are his. Everything else above is settled.
 

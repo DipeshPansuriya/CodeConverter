@@ -1,7 +1,7 @@
 //! The login check of a FastAPI project, written by the tool from the functions
 //! of its dependency chain. The settings are read from the environment at
 //! start; no secret stands in this file. The `.env` file of the original is not
-//! read. Compared with the running RealWorld sample (row 3035): no token was
+//! read. Compared with the running RealWorld sample: no token was
 //! taken here that Python refused; some it takes are refused here.
 
 use std::sync::OnceLock;

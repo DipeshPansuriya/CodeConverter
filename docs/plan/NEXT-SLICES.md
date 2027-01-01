@@ -1,6 +1,6 @@
 # Next slices: from RealWorld to other C# projects
 
-Owner: Mahesh. Date: 2026-12-24. Row 2990. Plan only, no product code.
+Date: 2026-12-24. Plan only, no product code.
 
 ## 1. Answer first
 
@@ -132,7 +132,7 @@ User and role management with `UserManager`/`RoleManager` (15 eS routes) is **no
 | C | 5, 8 | 5 shares `startup.rs` with 3, so after it; 8 after 6 |
 | D | 9, then 10 | after the decisions |
 
-Row 2920 and row 2983 work was still changing `data/` and `rules/translate`: start slices 6 to 8 only when those are committed.
+Saving and ownership work was still changing `data/` and `rules/translate`: start slices 6 to 8 only when those are committed.
 
 ## 7. Options considered
 

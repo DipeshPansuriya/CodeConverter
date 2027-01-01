@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3050: convert the sample and the planted app, point the sample's one
+# Convert the sample and the planted app, point the sample's one
 # outside address at the loopback API (in this test copy only), and build both.
 #   spikes/a2/look.sh <codeconverter binary>
 cd "$(dirname "$0")" || exit 1

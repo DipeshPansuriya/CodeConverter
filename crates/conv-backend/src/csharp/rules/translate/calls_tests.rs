@@ -1,5 +1,5 @@
-//! A call of a static or extension method that another file declares (row
-//! 2920): found as C# finds it, or the body is refused.
+//! A call of a static or extension method that another file declares:
+//! found as C# finds it, or the body is refused.
 
 use conv_core::model::SourceFile;
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 2994: class hierarchies, judged by what they print. .NET runs app/; the converted
+# Class hierarchies, judged by what they print. .NET runs app/; the converted
 # classes run the same cases from a driver. Per case: same / different / not built.
 # Packages come from this Mac's NuGet folder only; the app needs none.
 #   ./run.sh             check the committed .NET output, then judge the converted app

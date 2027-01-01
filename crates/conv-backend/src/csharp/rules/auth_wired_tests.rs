@@ -1,4 +1,4 @@
-//! Login converted into a new app (row 2914): a planted app of its own, and
+//! Login converted into a new app: a planted app of its own, and
 //! what closes it. The answers were compared with ASP.NET by hand (100 cases).
 
 use conv_core::model::SourceFile;
@@ -218,7 +218,7 @@ fn a_scheme_named_by_a_constant_is_read() {
     assert!(!named("Names.Scheme", &twice));
 }
 
-/// Row 2928: what `MapIdentityApi` adds answers 501 at its own addresses.
+/// What `MapIdentityApi` adds answers 501 at its own addresses.
 #[test]
 fn the_identity_addresses_are_registered_and_listed() {
     let program = PROGRAM.replace(
@@ -433,7 +433,7 @@ fn with_login_converted_reading_the_caller_does_not_close() {
     let unread = LOGIN.replace("OnMessageReceived", "OnChallenge");
     assert!(on_the_way(&unread, MINE).contains(&walk));
 
-    // With saving on (row 2983) the walk of a route that writes accepts both
+    // With saving on the walk of a route that writes accepts both
     // a write and a read of the verified caller. The save hook of this
     // project is not converted, so the address stays closed by it.
     crate::csharp::rules::saving::with_saving(true, || {
@@ -450,7 +450,7 @@ fn with_login_converted_reading_the_caller_does_not_close() {
     });
 }
 
-/// Karan F1: a GET that writes and also reads the caller must stay closed.
+/// F1: a GET that writes and also reads the caller must stay closed.
 #[test]
 fn a_get_that_writes_and_reads_the_caller_stays_closed() {
     let walk = "walk of the code".to_owned();

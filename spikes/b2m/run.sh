@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3006: minimal API handlers (rule 2.15a) judged against ASP.NET Core of the
+# Minimal API handlers (rule 2.15a) judged against ASP.NET Core of the
 # installed SDK; no package is used. B2M_TOOL is a `codeconverter` binary; with
 # the switch of `rules/handlers.rs` off every converted case answers 501.
 #   same / stricter / lenient / refused (501) / different, per line of cases.txt

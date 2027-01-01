@@ -1020,7 +1020,7 @@ impl Stream {
     }
 }
 
-/// See the report of row 2878 for each rule in plain words.
+/// Each rule is explained where it is written.
 const PROFILE: &str = r#"(version 1)
 (deny default)
 

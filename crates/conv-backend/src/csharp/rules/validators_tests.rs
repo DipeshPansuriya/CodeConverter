@@ -1,4 +1,4 @@
-//! Row 2890: FluentValidation rules.
+//! FluentValidation rules.
 
 use conv_core::model::{SourceFile, Status};
 
@@ -223,7 +223,7 @@ fn a_stopping_element_rule_counts_from_before_the_elements() {
     assert!(before < text.find("for (at, item) in").unwrap(), "{text}");
 }
 
-/// Row 2989, L1: a property pattern is false for no object, whatever is
+/// L1: A property pattern is false for no object, whatever is
 /// negated around it.
 #[test]
 fn a_false_flag_pattern_is_false_for_no_object() {

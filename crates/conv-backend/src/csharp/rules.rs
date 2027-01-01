@@ -49,7 +49,7 @@ mod model_tests;
 mod path;
 #[cfg(test)]
 mod path_tests;
-// Called by row 2921 (part A); until then only its tests read it.
+// Called by the startup acceptances; until then only its tests read it.
 #[cfg(test)]
 mod form_tests;
 #[cfg_attr(not(test), allow(dead_code))]

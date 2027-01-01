@@ -1,4 +1,4 @@
-//! The set-up method that registers the database (row 2921, rule book 2.13e).
+//! The set-up method that registers the database (rule book 2.13e).
 //! Its shape is read in full: locals taken from the configuration, one `switch`
 //! over the provider, and a `default` that stops the start. The new app has one
 //! provider; at start it compares the configured one with it and stops when

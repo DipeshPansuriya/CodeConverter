@@ -1,4 +1,4 @@
-//! Row 2888: registrations, lifetimes and construction of injected classes.
+//! Registrations, lifetimes and construction of injected classes.
 
 use conv_core::model::SourceFile;
 
@@ -334,7 +334,7 @@ fn an_interface_that_may_not_be_the_context_is_not_wired() {
     assert!(!reads("builder.Services.AddScoped<IDb, Db>();", &saves));
 }
 
-// ---- row 3030 (M4): a registration for one `T` against the open one ----
+// ---- M4: a registration for one `T` against the open one ----
 
 const REPOSITORIES: &str = r#"#nullable enable
 using Microsoft.AspNetCore.Mvc;
@@ -409,7 +409,7 @@ fn a_registration_for_one_type_wins_however_the_names_are_written() {
     }
 }
 
-/// Row 3025, A5: `?` and a `using` alias do not hide the type argument.
+/// A5: `?` and a `using` alias do not hide the type argument.
 #[test]
 fn a_registration_for_one_type_wins_written_nullable_or_through_an_alias() {
     let (text, _) = with_open("AddScoped<IRepository<Order?>, ActiveOrders>()");

@@ -187,7 +187,7 @@ fn every_listed_item_is_in_the_saved_prompt() {
     );
 }
 
-/// Row 2846: the model is told the Rust form of the checks the source uses,
+/// The model is told the Rust form of the checks the source uses,
 /// and the rule writes them itself where it can.
 #[test]
 fn a_blank_test_is_said_to_the_model_and_written_by_rule() {

@@ -1,4 +1,4 @@
-//! Row 2879: skeleton rules (exception constructors).
+//! Skeleton rules (exception constructors).
 
 use super::tests::{Converted, convert, one};
 

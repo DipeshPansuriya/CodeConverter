@@ -12,7 +12,7 @@ use super::*;
 
 /// The use of the front waits for its security review; the generated
 /// `conv_front.rs` holds the same switch.
-pub const KARAN_REVIEWED_FRONT: bool = false;
+pub const REVIEWED_FRONT: bool = false;
 
 /// Said by every way to use the front until then.
 pub const NOT_REVIEWED: &str = "the front to the old app is switched off until its security \

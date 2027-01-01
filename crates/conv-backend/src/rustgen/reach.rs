@@ -26,7 +26,7 @@ const DEEPEST: usize = 8;
 const SENDER: [&str; 2] = ["conv_runtime", "Sender"];
 
 /// Written first in a route handler whose C#, on a write, reads who calls.
-pub const CALLER_MARK: &str = "// The source reads who calls here (row 2983).";
+pub const CALLER_MARK: &str = "// The source reads who calls here.";
 
 type Path = Vec<String>;
 

@@ -22,8 +22,7 @@ use crate::csharp::syntax;
 pub(in crate::csharp) struct Pipeline {
     /// The behaviours that run the validators, in the order they run.
     pub(super) validation: Vec<String>,
-    /// Behaviours that only pass a marked request on, each with its marker
-    /// (row 2921).
+    /// Behaviours that only pass a marked request on, each with its marker.
     pub(super) through: BTreeMap<String, String>,
     /// Those of `through` that run every other request in a transaction.
     #[serde(default)]
@@ -97,7 +96,7 @@ pub(super) fn head(written: &str) -> &str {
 /// Read every source file of the project.
 pub(in crate::csharp) fn pipeline(project: &Sources) -> Pipeline {
     let mut files = Vec::new();
-    // The test projects the gate leaves out (row 2921): what they do to a
+    // The test projects the gate leaves out: what they do to a
     // sender is not done in the app.
     let tests = match setup::reviewed() {
         true => crate::csharp::gate::tests_apart(project),

@@ -1,6 +1,6 @@
 # CodeConverter plan V2: give a folder, press Start
 
-Owner: Mahesh (architect). Date: 2026-12-23. Status: the single live plan. Phase 1 approved and started; later phases wait for the gate before them.
+Date: 2026-12-23. Status: the single live plan. Phase 1 approved and started; later phases wait for the gate before them.
 Where V2 and [PLAN.md](PLAN.md) differ, V2 wins. Gap tick-off: [GAPS.md](GAPS.md). Picks, reasons and spikes: [DECISIONS.md](DECISIONS.md). Flow: [flow-v2.html](flow-v2.html); sample graph draft: [graph-sample.html](graph-sample.html).
 Research: [backend](../research/round3-backend.md), [Angular](../research/round3-angular.md). A pick marked "spike" is not depended on until its spike passes.
 
@@ -100,7 +100,7 @@ The output is run two ways: **running app** (Rust in front, old app behind it fo
 - Fixed loopback target; listens on `127.0.0.1` by default; client-sent forwarding headers are removed.
 - Routes that share in-memory state switch together; background jobs stay in the old app; cookie-login routes stay forwarded.
 - **Route blockers.** A route is not opened in Rust and never labelled proven while something on its path is unhandled: a pipeline behaviour or filter (access checks above all), a save interceptor, `SaveChanges` override or published event behind a write, a custom attribute on the request type, or an entry style not read. The report names the blocker; the route stays on the old app. Replay alone does not lift it.
-- **Karan must review** the front and the locked box before first use (O2, O4), and re-check the row 2780 gate fixes, which no security review has seen.
+- **A security review must cover** the front and the locked box before first use (O2, O4), and re-check the later gate fixes, which no security review has seen.
 - **What any user may do** (comment, favorite, follow): where the old app lets a second user write too, proven only if a request without or with a changed login is refused and changes nothing, rows match request by request, and every user column the second user's request writes names the second user. It shows new = old, not that the rule is wise.
 - **Guarded addresses** are also asked with an expired token, a wrong issuer, a wrong audience and another key; the old app must refuse each, the new app must do the same. A token that cannot be remade with the test key: not proven. A write that names a row in path, query or body needs the second-user check.
 - Every GET is compared with and without relations (follow, favorite) made first.
@@ -246,7 +246,7 @@ Same rule for Python and Angular. Until D12 is approved, every gate says "no 10K
 
 Each step ends with `scripts/check.sh` exit 0, committed on `main`. Steps in one lane set touch different files. Shared types (`graph.rs`, `progress.rs`, status changes in `model.rs`) are written by one step, alone. Phases run in number order, except where a step says it may run beside another.
 
-### Phase 1: see it (no downloads). Dipesh sees: the graph of a project, live progress, the first drop
+### Phase 1: see it (no downloads). the user sees: the graph of a project, live progress, the first drop
 | Step | Build | Files | Done when | With |
 |---|---|---|---|---|
 | S1 | Truthful base: namespace and `using` aware lookup; "Not needed" status for schema code; signature always written; output folder with foreign build files refused; every review finding in GAPS rows K* re-run as a test | `model.rs`, `rules/{types,items}.rs`, `report.rs`, `fsio.rs` | two same-named classes convert; sample shows 17 not needed and no `fn X()` for a source function with parameters; K tests pass | first |
@@ -256,7 +256,7 @@ Each step ends with `scripts/check.sh` exit 0, committed on `main`. Steps in one
 | S4 | Progress events with the section 7 shared fields, live line, `status`, graph colouring | `conv-core/src/{progress,pipeline}.rs`, `conv-app` | a test reads `progress.jsonl`: every stage that ran once, totals equal the report; a line with an unknown stage and extra field is read without error | S2 |
 | S5, S5b | Statement numbers, coverage and drift check judged by the tool; model asked for code only (`account.rs` holds no C# names; the construct table stays in `csharp/`) | `csharp/`, `conv-core/src/account.rs`, reply schema | a body that leaves out a statement with a firm sign names it; the two baseline wrong bodies are flagged; the same 20 functions re-run and written | done in code; re-run to report |
 | S6 | Phase gate: sample plus `CleanArchitecture` | `docs/results/phase1.md` | first run: not passed; run again after S7 | last |
-| S7 | Fix gate defects D1 to D8 (row 2818), route reading for minimal APIs, groups and helpers included | per defect | each defect has a fixture that failed before and passes | before the S6 re-run |
+| S7 | Fix gate defects D1 to D8, route reading for minimal APIs, groups and helpers included | per defect | each defect has a fixture that failed before and passes | before the S6 re-run |
 
 **Phase 1 passes when:**
 1. S7: D1 to D8 fixed, each with a fixture.
@@ -266,26 +266,26 @@ Each step ends with `scripts/check.sh` exit 0, committed on `main`. Steps in one
 5. Totals agree across live line, `status`, report and graph; stubs and bodiless declarations are not "has code".
 6. S6 re-run by QA; the missing 10K+ and held-out projects are named. Converting business logic is **not** a Phase 1 condition.
 
-### Phase 2: ready to run, and your model (two lane sets). Dipesh sees: the old app started by the tool, a provider test, cost before start
+### Phase 2: ready to run, and your model (two lane sets). the user sees: the old app started by the tool, a provider test, cost before start
 | Step | Build | Done when |
 |---|---|---|
 | O1 | Preflight (read only) and the "Before we start" list, command line first; default build choices of a template project named | the sample lists exactly its needs; a fixture with a private package store and an outside service asks those two; no project code runs |
-| O2 | Locked box (macOS sandbox): restore may reach package stores only; build and run reach loopback only; home secrets unreadable; environment cleared. Also used for our own build check | planted build script and canary file: nothing read, written or sent; **Karan confirms** |
+| O2 | Locked box (macOS sandbox): restore may reach package stores only; build and run reach loopback only; home secrets unreadable; environment cleared. Also used for our own build check | planted build script and canary file: nothing read, written or sent; **security review confirms** |
 | O3 | Build and run the old app on a work copy with test keys and test database | sample starts and answers; a broken one gives a plain reason and the run goes on without proof |
 | V3 | Behaviour proof runner: request sources of section 9, replayer, row comparison, value tests | 5 planted differences all found; old app against itself shows none |
 | M1 | Provider interface, local and no-AI, detection | local run unchanged; no-AI lists what stays manual before starting |
-| M2 | Own key: separate hosted client, HTTPS, Keychain, consent, masking, caps, pause and resume, parallel | no call without consent; planted secret never in a request log; a fake 429 pauses and resumes; Karan's review of the hosted route passed |
+| M2 | Own key: separate hosted client, HTTPS, Keychain, consent, masking, caps, pause and resume, parallel | no call without consent; planted secret never in a request log; a fake 429 pauses and resumes; the security review of the hosted route passed |
 | M3 | Spike, then the Copilot SDK route with the user's own tool (not bundled) | canary file not read, canary command not run; publisher terms read and recorded |
 | M4 | Quality benchmark of 30 functions (the baseline 20 included) | table per provider in `docs/results/providers.md`: compiles, accounted, same behaviour, rounds used |
 | M5 | Task pack: export tasks, import replies | an imported reply passes the same filter and checks as a model reply |
 
-### Phase 3: routes answer. Dipesh sees: a running app from day one, then routes moving to Rust
+### Phase 3: routes answer. the user sees: a running app from day one, then routes moving to Rust
 | Step | Build | Done when |
 |---|---|---|
 | B0 | Package mapping table with licence and "no equivalent" | every package of the sample is mapped or listed |
 | B1 | Skeleton: state, DI wiring, dispatch, settings, errors | sample compiles with real signatures, no placeholder constructors |
-| B1g | Guards, side effects and blockers: pipeline behaviours, filters, attributes on request types, save hooks, events, `#if` choice; per route list; gate extended. **Karan confirms** | a route behind an `[Authorize]` behaviour stays closed and forwarded; each planted blocker is named and keeps the route from "Rust" and "proven" |
-| O4 | Rust front and forwarding (3.4), route labels, per-route switch | all 19 routes give the old app's answers through the front; a login route refuses as before; planted address-based check refuses forwarding; **Karan confirms** |
+| B1g | Guards, side effects and blockers: pipeline behaviours, filters, attributes on request types, save hooks, events, `#if` choice; per route list; gate extended. **security review confirms** | a route behind an `[Authorize]` behaviour stays closed and forwarded; each planted blocker is named and keeps the route from "Rust" and "proven" |
+| O4 | Rust front and forwarding (3.4), route labels, per-route switch | all 19 routes give the old app's answers through the front; a login route refuses as before; planted address-based check refuses forwarding; **security review confirms** |
 | B2s | Data spike (DECISIONS 1), before B2 | 10 queries give the same rows and writes as EF on SQL Server, PostgreSQL and SQLite |
 | B2 | Data layer: entities, relations, SQL per dialect, converters, transactions | every entity reads and writes an existing database on SQL Server and PostgreSQL (fixtures) and the sample on SQLite; schema dump identical before and after |
 | B2i | Save interceptors and events on save | audit columns and event effects equal the old app's in the row comparison; an unknown interceptor blocks its write routes |
@@ -296,7 +296,7 @@ Each step ends with `scripts/check.sh` exit 0, committed on `main`. Steps in one
 | B4 | Model bodies in graph order with the section 5 repair loop, tiers and long-function split | every body of the sample was tried; reason and rounds for each failure in the report |
 | B5 | Phase gate (sample, `CleanArchitecture`, large building project, held-out project) | counts per project against section 11; no blocker ignored; data checks on SQL Server (D7) and PostgreSQL, a check not run is named |
 
-### Phase 4: same behaviour. Dipesh sees: API tests green, an old user logs in on Rust
+### Phase 4: same behaviour. the user sees: API tests green, an old user logs in on Rust
 | Step | Build | Done when |
 |---|---|---|
 | V1 | Auth, identity, password and token compatibility | a user and token made by the old app work on the new one, and the reverse |
@@ -305,20 +305,20 @@ Each step ends with `scripts/check.sh` exit 0, committed on `main`. Steps in one
 | V5 | Type fidelity suite | decimal, date, GUID, null, case vectors equal |
 | V6 | Phase gate (same projects) | five counts per project; 19 sample routes proven or listed with cause |
 
-### Phase 5: the window (can start after S4). Dipesh sees: choose folder, Start, watch, Run
+### Phase 5: the window (can start after S4). the user sees: choose folder, Start, watch, Run
 | Step | Build | Done when |
 |---|---|---|
 | U1 | Window: folder, "Before we start", progress, graph, report, Run | one run from folder pick to running app without the command line, no question after the "Before we start" screen |
 | U2 | Resume, re-run changed only, keep edits, undo per file | kill and resume; change one source file, only dependants redone |
 | U3 | Useful output: README, start script, Dockerfile, health route, logging, folder layout without `src/src` | a fresh user starts the output from its README |
 
-### Phase 6: real C# projects. Dipesh sees: his own project measured
+### Phase 6: real C# projects. the user sees: his own project measured
 | Step | Build | Done when |
 |---|---|---|
 | R1 | Multi-project solutions, shared libraries, generated and conditional code, reflection, dead code | `CleanArchitecture` graphs and converts as one workspace |
 | R2 | Jobs, queues, cache, mail, outbound HTTP, real-time, gRPC, files, streaming, paging, versioning, rate limits | a fixture per feature converts and its test passes, or a prepared stub with instructions |
 | R3 | Top-level statements and other entry styles | fixture routes pass |
-| R4 | Gate on Dipesh's project (D5) | five counts reported |
+| R4 | Gate on the maintainer's project (D5) | five counts reported |
 
 ### Phase 7: Python, right after C#. Same quality, shared parts reused
 | Step | Build | Files | Done when |
@@ -336,7 +336,7 @@ Each step ends with `scripts/check.sh` exit 0, committed on `main`. Steps in one
 | P10 | Django and DRF: URL config, serializers, models, middleware, signals, sessions, Celery to `apalis`; admin stays on the old app | `python/django.rs` | same checks on a Django project; admin listed as not converted |
 
 ### Track A: Angular to React (after Phase 1, parallel; own crate `conv-angular`; DECISIONS 6, 15)
-| Step | Build | Done when | Dipesh sees |
+| Step | Build | Done when | the maintainer sees |
 |---|---|---|---|
 | A0 | Spikes: compiler helper on RealWorld Angular; hook order; styles; keeping unconverted screens in Angular (by route first, then per component) | templates read; hook logs and styles equal; wrap result written | go or change |
 | A1 | Detect version, graph, join HTTP calls to API routes; reduced graph without Node | RealWorld graph; mismatched call listed | one graph of front and back |
@@ -354,7 +354,7 @@ Local models are promised nothing for Angular until 30 real components are measu
 ### Release
 | Step | Build | Done when |
 |---|---|---|
-| Z0 | **Before any other user:** locked box extended to the Angular helper and graph helper; rules-writer and gate review closed | Karan confirms |
+| Z0 | **Before any other user:** locked box extended to the Angular helper and graph helper; rules-writer and gate review closed | security review confirms |
 | Z1 | `.app`, `doctor`, CI (GitHub and Jenkins), security review, licence report, supported-system statement | fresh Mac installs and converts the sample |
 
 ## 13. Downloads
@@ -383,7 +383,7 @@ Only the Phase 1 test project is approved. **Everything else below needs approva
 | Z1 | `cargo-packager` 0.11.8 Apache-2.0 OR MIT | `.app` |
 Already on this Mac: Node 26, .NET SDK 10.0.404. Indirect crates and npm packages are not listed one by one; the licence gate covers crates, and an npm licence gate is part of A2.
 
-## 14. Decisions for Dipesh (open ones only)
+## 14. Decisions for the maintainer (open ones only)
 D0, D2, D3, D13 and D14 were answered on 2026-12-23 (DECISIONS 17).
 
 | # | Decision | Options (first recommended) | Impact |
@@ -396,9 +396,9 @@ D0, D2, D3, D13 and D14 were answered on 2026-12-23 (DECISIONS 17).
 | D7 | Where do SQL Server checks run? (both SQL engines must be proven) | **(a) A SQL Server test database on an x86 machine you control, not the live one, with made-up or scrubbed data** (b) Microsoft's container on this Mac under x86 emulation (c) An x86 server or CI runner that starts the container for the checks | (a) supported, your real version, no download here; the locked box allows that one host. (b) all local; Microsoft says emulation is not tested or supported, so results are marked "emulated"; image download needs approval; may break with a Docker update. (c) supported platform, slower, download there, host not checked. No answer: nothing on SQL Server is marked proven. Never live data |
 | D15 | Which NoSQL engines do your projects use? | **(a) MongoDB, then Redis** (default if unanswered) (b) Name others | (a) covers the two planned first; test images already here. (b) reorders section 4.2; adds one driver and one test store per engine. Blocks nothing in Phase 1 or 2 |
 | D6 | Will CodeConverter be open source? | **(a) Decide at release; private now** (b) Open now | (a) reversible; ChatGPT plan route waits. (b) publishing is hard to undo |
-| D8 | Ask Anthropic (and Google) in writing whether the app may use a user's subscription | **(a) Mira drafts, you approve the send** (b) Do not ask | (a) may open a route; sends a message outward. (b) API key or task pack only |
+| D8 | Ask Anthropic (and Google) in writing whether the app may use a user's subscription | **(a) the coordinator drafts, you approve the send** (b) Do not ask | (a) may open a route; sends a message outward. (b) API key or task pack only |
 | D9 | Copilot route depends on GitHub's closed tool on the user's Mac | **(a) Optional, never bundled** (b) Leave it out | (a) Copilot-only users work; our code stays open-source parts. (b) they get local, key or task pack |
 
 ## 15. Not verified
-Every target and budget number; the forwarding and locked-box design (nothing built or reviewed); that the row 2780 gate fixes hold (no security re-check); ASP.NET cookie and Django session compatibility; call accuracy; that the drift check catches the two baseline errors; every spike; no source measures C# to Rust; AWS Transform details were read once; Copilot publisher terms; indirect licences; Python tool versions.
+Every target and budget number; the forwarding and locked-box design (nothing built or reviewed); that the later gate fixes hold (no security re-check); ASP.NET cookie and Django session compatibility; call accuracy; that the drift check catches the two baseline errors; every spike; no source measures C# to Rust; AWS Transform details were read once; Copilot publisher terms; indirect licences; Python tool versions.
 NoSQL data-format fidelity, emulator choices for cloud-only engines, the SQL Server image size, and whether `tiberius` passes B2s are all unchecked.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 2923: the judge for saving. EF runs each planted case on a fresh copy of one seed; the
+# The judge for saving. EF runs each planted case on a fresh copy of one seed; the
 # converted app runs the same case; both databases are read the same way. Per case:
 # same / different / refused / not built. SQLite, then PostgreSQL (own throwaway container).
 #   ./run.sh             check committed EF results, then judge the converted app
@@ -18,7 +18,7 @@ feed=${B2W_FEED:-$HOME/.nuget/packages}
 container=
 server=
 db="$root/spikes/b2sql/db.sh"
-# B2W_ENGINES="sqlserver" (row 3004) judges SQL Server, on spikes/b2sql's throwaway one.
+# B2W_ENGINES="sqlserver" judges SQL Server, on spikes/b2sql's throwaway one.
 # Never PostgreSQL and SQL Server side by side.
 engines=${B2W_ENGINES:-sqlite postgres}
 cleanup() {

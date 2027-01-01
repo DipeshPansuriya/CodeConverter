@@ -11,7 +11,7 @@ TEXT = [ABSENT, None, "", " ", "  ", "\t\n", "\u00a0", "\u200b", "a", "ab", "abc
 WRONG = [1, 0, True, [], {}, 1.5]
 NUMBER = [ABSENT, 0, 1, 17, 18, -1, "x", None, 1.5, 3000000000]
 # A number written as text and the depth limit of 32 are the work of the
-# runtime's body check (rows 2890, 2909), which this judge does not call.
+# runtime's body check, which this judge does not call.
 FLAG = [ABSENT, True, False, None, "true", 1]
 ITEM = [ABSENT, None, {}, {"title": "", "count": 0}, {"title": "t", "count": 1}, "x", []]
 

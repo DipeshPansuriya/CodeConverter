@@ -1,4 +1,4 @@
-//! `Include` and `ThenInclude` (row 2913): the joins and the code that puts
+//! `Include` and `ThenInclude`: the joins and the code that puts
 //! the joined rows together as EF does, one object for one row.
 //!
 //! EF also fills navigations that the query did not ask for. Where that could

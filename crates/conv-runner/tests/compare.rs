@@ -345,7 +345,7 @@ app.MapGet("/", () => "made-up");
 app.Run();
 "#;
 
-/// Row 2917. The build writes down where the web files are, as whole paths of
+/// The build writes down where the web files are, as whole paths of
 /// the box that built, some below `obj`: the next box has to start all the same.
 #[test]
 fn an_app_with_web_files_starts_in_the_second_box() {
@@ -416,7 +416,7 @@ fn an_app_with_web_files_starts_in_the_second_box() {
     );
 }
 
-/// Row 2917: no OpenAPI document, so the body comes from the types of the
+/// No OpenAPI document, so the body comes from the types of the
 /// controller.
 const ORDERS: &str = r#"using Microsoft.AspNetCore.Mvc;
 var builder = WebApplication.CreateBuilder(args);

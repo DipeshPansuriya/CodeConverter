@@ -1,4 +1,4 @@
-"""Row 3025: live checks of login, registration and the change of one's own user in the
+"""Live checks of login, registration and the change of one's own user in the
 converted RealWorld app. Usage: accounts.py APP_BINARY WORK_DIR
 Loopback and SQLite only; keys, names and passwords are made here, in the run, and never printed.
 Expected answers are read from the C# (Features/Users/{Login,Create,Edit}.cs, User.cs); hashes

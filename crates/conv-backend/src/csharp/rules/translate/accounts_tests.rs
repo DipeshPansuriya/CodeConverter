@@ -1,4 +1,4 @@
-//! Account handlers (row 3025): each shape with the switch on, and its planted
+//! Account handlers: each shape with the switch on, and its planted
 //! wrong neighbour that stays refused.
 
 use crate::csharp::rules::accounts::with_switch;
@@ -67,7 +67,7 @@ fn on_database(providers: &[&str], method: &str) -> String {
     part_of(&done, "A.cs", "Caller.Go")
 }
 
-/// Row 3025: shipped open for SQLite and PostgreSQL only.
+/// Shipped open for SQLite and PostgreSQL only.
 #[test]
 fn accounts_open_per_database() {
     let method = "public bool Go(Asked a) { return a.Nick == null; }";

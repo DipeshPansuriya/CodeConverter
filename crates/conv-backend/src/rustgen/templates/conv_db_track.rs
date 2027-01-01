@@ -1,5 +1,5 @@
 
-// ----- the change tracker of a request (row 2920) -----
+// ----- the change tracker of a request -----
 //
 // What EF Core does with the rows of a request: one object per key, a removed
 // row takes the loaded rows that depend on it, an added row takes its foreign
@@ -367,7 +367,7 @@ impl Tracker {
             })
     }
 
-    /// The rows to write in EF's order (spikes/b2wo, row 2942): layer by layer,
+    /// The rows to write in EF's order (spikes/b2wo): layer by layer,
     /// each layer what waits for nothing still to be written; inside a layer by
     /// table name, then deletes, updates, inserts, then key. What EF was not
     /// seen to do is refused before the first statement.

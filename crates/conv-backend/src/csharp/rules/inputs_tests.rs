@@ -1,4 +1,4 @@
-//! Row 2890: a body ASP.NET refuses is refused the same way, or the route is
+//! A body ASP.NET refuses is refused the same way, or the route is
 //! closed.
 
 use conv_core::model::{RouteAccess, SourceFile};
@@ -170,7 +170,7 @@ fn an_older_or_unknown_framework_closes() {
     }
 }
 
-/// Row 2909: every value serde reads more leniently than System.Text.Json is
+/// Every value serde reads more leniently than System.Text.Json is
 /// checked before it.
 #[test]
 fn a_value_that_serde_reads_otherwise_gets_its_own_check() {
@@ -284,7 +284,7 @@ public class OrdersController : ControllerBase
 }
 "#;
 
-/// Row 2983: a body that holds a class reading itself through its setters is
+/// A body that holds a class reading itself through its setters is
 /// bound; such a class is still never written into an answer.
 #[test]
 fn a_body_with_setters_that_store_and_flag_is_bound() {

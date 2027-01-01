@@ -1,4 +1,4 @@
-// Row 3025. Two modes:
+// Two modes:
 //   serve <sqlite|postgres> <connection string>   RealWorld's user addresses on loopback
 //   db    <sqlite|postgres> <base>                one JSON command a line on stdin, for
 //                                                 users.py: tables, rows, its hasher

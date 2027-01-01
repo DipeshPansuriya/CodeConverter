@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3038: convert both Angular projects, then type check and build each.
+# Convert both Angular projects, then type check and build each.
 #   spikes/a2/run.sh <codeconverter binary> <folder holding fixtures/>
 # Downloads only what the generated package.json names, with no install scripts.
 set -u

@@ -1,4 +1,4 @@
-//! The signed-in person (row 2919): one method shape that reads a claim of the
+//! The signed-in person: one method shape that reads a claim of the
 //! request. The claim comes from `conv_db::signed_in_claim` and nowhere else.
 
 use tree_sitter::Node;

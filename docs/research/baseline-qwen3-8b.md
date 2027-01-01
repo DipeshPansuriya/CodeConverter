@@ -1,6 +1,6 @@
 # Baseline: first real-model run (qwen3:8b)
 
-Date: 2026-12-23. Row 2769. Tester: aditya-qa. Code: commit `2c88b84`. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, context 32768, temperature 0.
+Date: 2026-12-23. Tester: QA. Code: commit `2c88b84`. Server: local Ollama `127.0.0.1:11434`, model `qwen3:8b`, context 32768, temperature 0.
 
 ## Results
 

@@ -1,5 +1,5 @@
 //! Whether every handler of a context runs inside one database transaction
-//! (row 2920, DECISIONS 24): a Mediator pipeline behaviour, registered for all
+//! (DECISIONS 24): a Mediator pipeline behaviour, registered for all
 //! requests, that begins it before the handler. Read by its whole shape.
 
 use conv_core::model::SourceFile;

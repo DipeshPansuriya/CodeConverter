@@ -1,4 +1,4 @@
-//! The database as the C# source describes it (row 2901): entity classes,
+//! The database as the C# source describes it: entity classes,
 //! `DbContext`, attributes, EF Core conventions and fluent configuration.
 //!
 //! Nothing is guessed. What the reader does not understand makes the entity

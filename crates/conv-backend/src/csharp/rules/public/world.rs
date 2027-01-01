@@ -52,13 +52,13 @@ pub(super) struct World<'t> {
     pub(super) broken: Option<String>,
     /// Comments and literals of each file, read a second way.
     pub(super) readings: Vec<lexical::Reading>,
-    /// The classes the new app writes itself (rows 2914, 3025): their own code is
+    /// The classes the new app writes itself: their own code is
     /// not walked, as what runs in its place is not it.
     pub(super) writers: Vec<usize>,
     /// Behaviours whose `Handle` is converted as a whole: the transaction of
-    /// a write (row 2983). They are made and their `Handle` is not walked.
+    /// a write. They are made and their `Handle` is not walked.
     pub(super) converted: Vec<String>,
-    /// Set for the reading of a route that writes (row 2983): the classes
+    /// Set for the reading of a route that writes: the classes
     /// whose save hook is converted, if the data layer agrees. Their override
     /// is not walked, and `DateTime.UtcNow` is what a write stores.
     pub(super) saving: Option<Vec<String>>,

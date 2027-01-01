@@ -1,4 +1,4 @@
-//! A query built step by step and projected (row 2919): the SQL of its count
+//! A query built step by step and projected: the SQL of its count
 //! and of its list, with one `WHERE` part for each step that was taken.
 
 use super::Dialect;

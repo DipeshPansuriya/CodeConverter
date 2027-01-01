@@ -1,12 +1,12 @@
 //! The switch of account handlers: login, registration and the change of one's
-//! own user (row 3025). A rule that writes their code asks first whether the
+//! own user. A rule that writes their code asks first whether the
 //! project's database is one they are opened for.
 
 use crate::csharp::data::Dialect;
 
-/// karan-security reviewed the three handlers: yes, with conditions
+/// A security review passed the three handlers: yes, with conditions
 /// (internal report), for [`OPEN_DIALECTS`] only.
-pub(super) const KARAN_REVIEWED_ACCOUNTS: bool = true;
+pub(super) const REVIEWED_ACCOUNTS: bool = true;
 
 /// The databases the three handlers were judged on.
 const OPEN_DIALECTS: &[Dialect] = &[Dialect::Sqlite, Dialect::Postgres];
@@ -15,7 +15,7 @@ const OPEN_DIALECTS: &[Dialect] = &[Dialect::Sqlite, Dialect::Postgres];
 std::thread_local! {
     /// What [`opens`] says in this test: what is shipped, unless the test
     /// asks for the other side with [`with_switch`].
-    static ACCOUNTS: std::cell::Cell<bool> = const { std::cell::Cell::new(KARAN_REVIEWED_ACCOUNTS) };
+    static ACCOUNTS: std::cell::Cell<bool> = const { std::cell::Cell::new(REVIEWED_ACCOUNTS) };
 }
 
 /// Runs `test` as if the switch said `on`.
@@ -32,7 +32,7 @@ pub(super) fn opens() -> bool {
     #[cfg(test)]
     let on = ACCOUNTS.get();
     #[cfg(not(test))]
-    let on = KARAN_REVIEWED_ACCOUNTS;
+    let on = REVIEWED_ACCOUNTS;
     on
 }
 

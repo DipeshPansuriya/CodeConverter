@@ -170,7 +170,7 @@ fn planted_names_and_overrides_stay_closed() {
     )]);
 }
 
-/// The running sample writes the fields in the order of the classes (row 3035).
+/// The running sample writes the fields in the order of the classes.
 #[test]
 fn the_user_is_answered_with_the_fields_in_the_order_of_the_classes() {
     let files = sample();

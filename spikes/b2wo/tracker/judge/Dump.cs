@@ -1,4 +1,4 @@
-// Row 2966. `prepare` seeds one database per case with the case's own seed; `tables`
+// `prepare` seeds one database per case with the case's own seed; `tables`
 // prints each database as ../../judge does (its Harness.Tables, by reflection).
 //   dotnet judge.dll prepare|tables <engine> <base> <dir> <names file>
 using System.Globalization;

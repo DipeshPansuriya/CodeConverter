@@ -1,4 +1,4 @@
-//! Row 2996: controller -> service behind an interface -> repository behind an
+//! Controller -> service behind an interface -> repository behind an
 //! interface -> context. The project is `spikes/b2q/app-layers`, which
 //! `spikes/b2q/run.sh` also answers against EF.
 

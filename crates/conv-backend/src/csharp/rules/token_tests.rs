@@ -1,4 +1,4 @@
-//! The token writer and the password hasher of a known shape (row 2914): a
+//! The token writer and the password hasher of a known shape: a
 //! planted app of its own. The key and the passwords are made up. Tokens and
 //! hashes were compared with .NET by hand.
 
@@ -674,7 +674,7 @@ fn edit(files: &mut [(&'static str, String)], file: &str, from: &str, to: &str) 
     found.1 = found.1.replacen(from, to, 1);
 }
 
-/// Row 2914, question B: the walk does not read the writer it has read whole.
+/// Question B: the walk does not read the writer it has read whole.
 #[test]
 fn the_walk_accepts_the_writer_that_is_written() {
     assert_eq!(walk(&asks_for_a_token()), "");
@@ -750,7 +750,7 @@ fn options_held_elsewhere_or_a_base_class_keep_the_walk() {
     assert_ne!(walk(&files), "");
 }
 
-/// Row 3025: a handler calls the hasher and compares what it says.
+/// A handler calls the hasher and compares what it says.
 #[test]
 fn a_handler_asks_the_hasher_only_behind_the_account_switch() {
     const GATE: &str = "using Microsoft.AspNetCore.Mvc;\nusing Microsoft.AspNetCore.Identity;\nnamespace App;\npublic record Words(string? Word, byte[] Kept);\n[ApiController]\npublic class Gate(ISecrets secrets) : ControllerBase\n{\n    [HttpPost(\"enter\")]\n    public async Task<bool> Enter([FromBody] Words w)\n    {\n        var said = secrets.Check(w.Word, w.Kept, []);\n        if (said == PasswordVerificationResult.SuccessRehashNeeded)\n        {\n            await secrets.Make(w.Word, []);\n        }\n        return said == PasswordVerificationResult.Failed;\n    }\n}\n";

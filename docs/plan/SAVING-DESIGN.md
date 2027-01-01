@@ -1,4 +1,4 @@
-# Saving: a small change tracker in the generated app (row 2941, for row 2920)
+# Saving: a small change tracker in the generated app
 
 Date 2026-12-24. Status: proposed. Counts and effort marked (estimate) are estimates.
 
@@ -14,7 +14,7 @@ of one function, so each new handler shape needs new rules.
 
 - Today: `csharp/rules/translate/writes.rs` follows every tracked object at conversion time and
   writes the SQL calls into the body. Judges: 0 different. RealWorld write handlers converted: 0 of 9
-  (row 2920, fourth part).
+  (fourth part).
 - Wanted: point at a folder, everything converts, builds and runs. A different save is never
   acceptable; a refusal is.
 - This replaces one line of `PLAN-V2.md`: "No ... change tracking is assumed: loads and writes are
@@ -120,7 +120,7 @@ to dependents; require one affected row for each update and delete; on any error
 leave the tracker as it was, including temporary keys; on success the current values become the
 originals. The existing unique-error override stays.
 
-**Command order.** Recorded from EF Core 10.0.15 (row 2942, `spikes/b2wo`, 116 cases, same on
+**Command order.** Recorded from EF Core 10.0.15 (`spikes/b2wo`, 116 cases, same on
 SQLite and PostgreSQL):
 
 1. Dependency graph, run level by level (all commands with nothing unmet form a level). Not one
@@ -137,7 +137,7 @@ Remove then Add of the same object is an INSERT that fails.
 Built (slice 1): deletes only. Refused until built: string keys that decide an order, two schemas,
 made GUID keys, the held-back delete (needs inserts).
 
-Unproven (row 2942): schema names, two entity types in one table, DateTime or decimal keys; which
+Unproven: schema names, two entity types in one table, DateTime or decimal keys; which
 delete counts as last after a cascade or a detach; order of temporary keys of children found only by
 change detection; string order under another ICU or invariant globalization; very large saves; SQL
 Server; EF versions other than 10.0.15.
@@ -172,7 +172,7 @@ An unknown must stop the conversion, never change a save.
   both add orders; unique value swapped between two rows; owned value replaced; unchanged converted
   date; interceptor on added, modified and owned-changed rows; `Update` on a graph; orphan by
   `RemoveAll` on a backing field; HiLo.
-- SQL Server, row 3004: several generated-key inserts in one save are allowed. EF sends them as a
+- SQL Server: several generated-key inserts in one save are allowed. EF sends them as a
   `MERGE` that returns each row's position; its keys followed the order of adding as on SQLite and
   PostgreSQL (`spikes/b2wo`), and the tracker's one-by-one inserts got 1, 2, 3 in that order
   (`spikes/b2sql/probe.sh`). Not the same: after a failed save the identity gap may differ.
@@ -187,7 +187,7 @@ An unknown must stop the conversion, never change a save.
 | SQL builders, save-hook and transaction code in `rules/translate/writes.rs` | reuse |
 | `State`, `Tracked`, `at_top`, `alone`, `order`, `writes_only`, `lost_change` | keep until the tracker passes all current cases, then delete together |
 | `rules/translate/changes.rs` | keep for plain objects |
-| `row-2920-delete-wip.patch` | do not apply whole. Reuse: `ValueTask<Unit>`/`Unit.Value`, the field service with no context (needs the security look it names), its tests. Drop: the tracked-`Include`, shadow column and `Remove` parts |
+| the earlier delete patch | do not apply whole. Reuse: `ValueTask<Unit>`/`Unit.Value`, the field service with no context (needs the security look it names), its tests. Drop: the tracked-`Include`, shadow column and `Remove` parts |
 
 ## Build order
 

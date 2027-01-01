@@ -1,4 +1,4 @@
-//! Row 2921: the database and login set-up methods.
+//! The database and login set-up methods.
 
 use conv_core::model::{Project, RouteAccess, SourceFile};
 
@@ -392,7 +392,7 @@ fn with(program: &str, setup: &str, data: &str, app: &str, skipped: bool) -> boo
         .any(|r| r.path == "/c" && r.open)
 }
 
-/// What a caller of the reach walk has to check beside it (row 2915).
+/// What a caller of the reach walk has to check beside it.
 #[test]
 fn what_the_walk_does_not_see_still_closes() {
     assert!(with(PROGRAM, SETUP, DATA, APP, false));

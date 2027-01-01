@@ -1,4 +1,4 @@
-// Row 2930: calls the converted built queries (the routes are closed), one scope each.
+// Calls the converted built queries (the routes are closed), one scope each.
 // Written together with judge-built/Program.cs: the same calls in the same order.
 use crate::Reads::ReadsController;
 use crate::conv_runtime::{Scope, net_json};

@@ -962,7 +962,7 @@ fn manual_real_model() {
     assert!(llm.complete(&hole, &[], &go()).unwrap().cached);
 }
 
-// ---- the cache reads plain files only (row 2713 review, F3) ----
+// ---- the cache reads plain files only (review finding F3) ----
 
 const ENTRY: &str = r#"{"code":"PLANTED"}"#;
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3067: builds the old Angular app, on a copy, in a box. The theme and the
+# Builds the old Angular app, on a copy, in a box. The theme and the
 # pictures are in a submodule that is not fetched: both apps get an empty one.
 #   spikes/a2/old.sh <angular project> <work folder holding node_modules> [api]
 set -eu

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 2920: writes shaped like RealWorld's handlers, judged as spikes/b2w does. EF runs each planted case on a fresh copy of one seed; the
+# Writes shaped like RealWorld's handlers, judged as spikes/b2w does. EF runs each planted case on a fresh copy of one seed; the
 # converted app runs the same case; both databases are read the same way. Per case:
 # same / different / refused / not built. SQLite, then PostgreSQL (own throwaway container).
 #   ./run.sh             check committed EF results, then judge the converted app

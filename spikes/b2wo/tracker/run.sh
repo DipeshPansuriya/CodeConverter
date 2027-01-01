@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 2966: the cases of ../judge that the converter's change tracker can express, done
+# The cases of ../judge that the converter's change tracker can express, done
 # through it (driver.rs on the conv_db.rs of a converted app) on SQLite and PostgreSQL,
 # against ../expected: statements in order, save result, final rows. Case files and
 # expected results are not touched.
@@ -41,7 +41,7 @@ build() {
 
 start_postgres() {
   password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
-  container="row2966-wo-$$"
+  container="conv-wo-pg-$$"
   POSTGRES_PASSWORD="$password" docker run -d --rm --pull never --name "$container" \
     --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD -p 127.0.0.1:0:5432 \
     sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f >/dev/null

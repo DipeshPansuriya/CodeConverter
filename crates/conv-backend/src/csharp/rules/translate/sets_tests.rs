@@ -1,4 +1,4 @@
-//! `Contains` in a query, `ToHashSetAsync` and `!set.Contains` (row 3014).
+//! `Contains` in a query, `ToHashSetAsync` and `!set.Contains`.
 
 use super::sets::with_edit;
 use conv_core::model::SourceFile;

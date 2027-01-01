@@ -1,4 +1,4 @@
-//! Saving (row 2920): a change EF would store is written, or nothing is.
+//! Saving: a change EF would store is written, or nothing is.
 
 use crate::csharp::rules::tests::{convert_project, one, part_of};
 
@@ -240,7 +240,7 @@ fn a_row_that_may_be_missing_and_is_not_thrown_on_is_refused() {
     );
 }
 
-/// Row 2969: `rowisnull` is a name, not the test `row is null`.
+/// `rowisnull` is a name, not the test `row is null`.
 #[test]
 fn a_guard_is_the_null_test_and_not_a_name_like_it() {
     let guarded = |test: &str| {
@@ -255,7 +255,7 @@ fn a_guard_is_the_null_test_and_not_a_name_like_it() {
     assert!(guarded("oneisnull").contains("BE-X"));
 }
 
-/// Row 2969: a call named inside a literal reads nothing without tracking, so
+/// A call named inside a literal reads nothing without tracking, so
 /// a change no statement here stores is not dropped.
 #[test]
 fn a_literal_does_not_stop_the_tracking_of_a_row() {
@@ -271,7 +271,7 @@ fn a_literal_does_not_stop_the_tracking_of_a_row() {
 
 const POSTGRES: &str = "<Project Sdk=\"Microsoft.NET.Sdk.Web\"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup><ItemGroup><PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" Version=\"10.0.0\" /></ItemGroup></Project>";
 
-/// Row 2969: a method called `newDateTime` is not `new DateTime`.
+/// A method called `newDateTime` is not `new DateTime`.
 #[test]
 fn only_a_made_date_is_known_to_be_utc() {
     let stamped = |at: &str| {

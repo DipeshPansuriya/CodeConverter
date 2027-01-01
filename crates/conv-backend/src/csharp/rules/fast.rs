@@ -1,4 +1,4 @@
-//! FastEndpoints classes (rule 2.15b, row 3010). `endpoints_fast` says which
+//! FastEndpoints classes (rule 2.15b). `endpoints_fast` says which
 //! class has the exact shape; this writes its handler. FastEndpoints 9.0.0 is
 //! the reference (`spikes/b2f`): an address opens only with `AllowAnonymous`.
 
@@ -17,13 +17,13 @@ use super::wiring;
 use crate::csharp::mapped::Mapped;
 use crate::rustgen::{Route, Verb};
 
-/// Stays `false` until karan-security has reviewed these classes: nothing of
+/// Stays `false` until a security review of these classes: nothing of
 /// them is read or opened.
-pub(super) const KARAN_REVIEWED_ENDPOINTS: bool = false;
+pub(super) const REVIEWED_ENDPOINTS: bool = false;
 
 #[cfg(test)]
 std::thread_local! {
-    static OPEN: std::cell::Cell<bool> = const { std::cell::Cell::new(KARAN_REVIEWED_ENDPOINTS) };
+    static OPEN: std::cell::Cell<bool> = const { std::cell::Cell::new(REVIEWED_ENDPOINTS) };
 }
 
 /// Runs `test` as if the switch said `on`.
@@ -39,7 +39,7 @@ pub(super) fn opens() -> bool {
     #[cfg(test)]
     let on = OPEN.get();
     #[cfg(not(test))]
-    let on = KARAN_REVIEWED_ENDPOINTS;
+    let on = REVIEWED_ENDPOINTS;
     on
 }
 
@@ -457,7 +457,7 @@ mod tests {
 
     #[test]
     fn the_switch_is_off_and_only_the_known_statements_are_taken() {
-        assert!(!KARAN_REVIEWED_ENDPOINTS && !statement(false, "UseFastEndpoints", &[]));
+        assert!(!REVIEWED_ENDPOINTS && !statement(false, "UseFastEndpoints", &[]));
         with_endpoints(true, || {
             assert!(statement(false, "UseFastEndpoints", &[]));
             let prefix = ["c => c.Endpoints.RoutePrefix = \"x\"".to_owned()];

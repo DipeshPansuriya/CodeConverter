@@ -1,4 +1,4 @@
-// Row 3050: every screen of the converted sample, signed out and signed in.
+// Every screen of the converted sample, signed out and signed in.
 import { browser, sleep } from './cdp.mjs';
 
 const shots = new URL('./look/shots', import.meta.url).pathname;

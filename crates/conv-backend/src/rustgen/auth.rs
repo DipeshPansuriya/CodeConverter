@@ -1,6 +1,6 @@
 //! The login module of a generated project (rule book 2.17):
 //! `templates/conv_auth.rs`. A project gets it only when its login is converted
-//! (`KARAN_REVIEWED_LOGIN`).
+//! (`REVIEWED_LOGIN`).
 
 /// The module as a generated project would get it.
 pub(crate) const TEMPLATE: &str = include_str!("templates/conv_auth.rs");

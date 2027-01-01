@@ -1,4 +1,4 @@
-//! Row 2879: a request sent to its handler through the sender.
+//! A request sent to its handler through the sender.
 
 use conv_core::model::SourceFile;
 
@@ -127,7 +127,7 @@ fn a_handler_with_a_base_of_its_own_is_not_made_new() {
     assert!(!text.contains(".Handle(message)"), "{text}");
 }
 
-/// Row 2983: `Delete.Command` in `Shop.Favorites` is that namespace's own,
+/// `Delete.Command` in `Shop.Favorites` is that namespace's own,
 /// whatever a `using` also brings: C# looks there first.
 #[test]
 fn a_name_of_the_namespace_around_comes_before_a_using() {
@@ -179,7 +179,7 @@ fn a_name_of_the_namespace_around_comes_before_a_using() {
     assert!(unsure, "{:?}", c.diagnostics);
 }
 
-/// Row 2983: a request runs to its end although its caller is gone, unless
+/// A request runs to its end although its caller is gone, unless
 /// its route is marked as giving the token to every step.
 #[test]
 fn the_task_of_a_request_ends_only_with_a_marked_caller() {

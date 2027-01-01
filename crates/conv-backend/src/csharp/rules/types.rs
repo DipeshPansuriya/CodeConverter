@@ -1220,7 +1220,7 @@ impl<'a> Project<'a> {
     }
 
     /// Whether a request body can be read into it: as [`Self::serialisable`],
-    /// and also a class that `reads` itself through its setters (row 2987).
+    /// and also a class that `reads` itself through its setters.
     pub(super) fn deserialisable(&self, ty: &Ty, reads: &dyn Fn(&Symbol) -> bool) -> bool {
         self.serial_within(ty, &mut BTreeSet::new(), Some(reads))
     }

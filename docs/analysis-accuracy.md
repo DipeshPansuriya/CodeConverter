@@ -1,4 +1,4 @@
-# Call accuracy of the C# graph (row 2794, step S2)
+# Call accuracy of the C# graph (step S2)
 
 Measured 2026-12-23 on the pinned sample (`fixtures/cache/aspnetcore-realworld-example-app`), one app, 55 calls. It says how the analyser does on code of this shape, not on C# in general.
 
@@ -30,7 +30,7 @@ All in `Program.cs`, all shown as `unknown` with the candidate named:
 - No edge for: target-typed `new(...)`, `base(...)` and `this(...)` constructor calls, pipeline behaviors around a handler, property getters with logic, events.
 - A table read through a navigation is seen only with `Include` / `ThenInclude`; lazy loading is not.
 
-## After row 2818 (2026-12-23)
+## After the accuracy fixes (2026-12-23)
 
 - Sample: 55 of 55 labelled calls found, none wrong (was 51; the four `Program.cs` calls are now matched by name and argument shape).
 - `CleanArchitecture`, with the labels of `docs/results/phase1.md`: 39 edges, 36 right and 36 of 37 labelled calls found (92% and 97%, was 62% and 41%). The 3 others are calls to `IApplicationDbContext.SaveChangesAsync`. Two labels name the class by its project (`ServiceDefaults`), counted as the class `Extensions`. **Not a blind measure:** the labels were known while the reader was changed. It has to be measured again on another project.

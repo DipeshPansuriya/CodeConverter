@@ -2,7 +2,7 @@
 //! fallback policy ask of a caller (rule book 2.17), by exact shape. One
 //! thing that is not known is an error: the route stays closed.
 //!
-//! Routes that ask for login open only behind [`KARAN_REVIEWED_LOGIN`].
+//! Routes that ask for login open only behind [`REVIEWED_LOGIN`].
 
 use std::collections::BTreeMap;
 
@@ -26,15 +26,14 @@ mod tests;
 #[path = "auth_wired_tests.rs"]
 mod wired;
 
-/// Login as in .NET (row 2914): the token check, `[Authorize]` and the claims
-/// of a verified token. On since karan-security reviewed it at 33007ac
-/// (security-review-login.md, Part 4; the conditions there hold it). Write
+/// Login as in .NET: the token check, `[Authorize]` and the claims
+/// of a verified token. On since it passed a security review. Write
 /// routes stay closed: L4 and L9 are to be fixed before they open.
-pub(super) const KARAN_REVIEWED_LOGIN: bool = true;
+pub(super) const REVIEWED_LOGIN: bool = true;
 
 /// Whether a route that needs login may open at all.
 pub(super) fn opens() -> bool {
-    KARAN_REVIEWED_LOGIN || cfg!(test)
+    REVIEWED_LOGIN || cfg!(test)
 }
 
 /// The class of the set `set` of the context class `context`.

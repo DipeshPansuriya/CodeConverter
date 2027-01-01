@@ -1,4 +1,4 @@
-//! Row 2890: aliases and set-up methods of the project.
+//! Aliases and set-up methods of the project.
 
 use conv_core::model::{RouteAccess, SourceFile};
 
@@ -149,7 +149,7 @@ fn an_alias_used_for_anything_but_the_assembly_closes() {
     assert!(routes.all(|r| !r.open));
 }
 
-/// Row 2891, F3: the method that counts is the one C# would call.
+/// F3: The method that counts is the one C# would call.
 #[test]
 fn a_method_that_csharp_would_not_call_does_not_count() {
     let hiding = "namespace Unused;\npublic static class Hide\n{\n    public static IApplicationBuilder UseHostFiltering(this IApplicationBuilder app) => app;\n}\n";

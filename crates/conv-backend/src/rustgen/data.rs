@@ -1,4 +1,4 @@
-//! The `Db` module of a project with a database (row 2901), and its crates.
+//! The `Db` module of a project with a database, and its crates.
 //! `templates/conv_db.rs` holds all three databases; lines between `//@name`
 //! and `//@end` are kept for that database only.
 
@@ -178,7 +178,7 @@ mod tests {
         crate_for("sqlserver", include_str!("testdata/db_sqlserver.rs"), "run");
     }
 
-    /// Row 3024 (M3): a caller that hangs up. `CONV_TEST_DB` is the .NET
+    /// M3: A caller that hangs up. `CONV_TEST_DB` is the .NET
     /// connection string of a throwaway database of that kind.
     #[test]
     #[ignore = "needs a throwaway database: CONV_TEST_DB"]
@@ -197,7 +197,7 @@ mod tests {
         crate_for(dialect, include_str!("testdata/db_hangup.rs"), "run");
     }
 
-    /// Row 3030 (L14): `Command Timeout` of the address stops a statement.
+    /// L14: `Command Timeout` of the address stops a statement.
     #[test]
     #[ignore = "needs a throwaway database: CONV_TEST_DB"]
     fn db_time_limit_on_sqlite() {

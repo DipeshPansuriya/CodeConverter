@@ -1,4 +1,4 @@
-//! Changes of the row a tracked `Include` query gave (row 2920, slice 4b):
+//! Changes of the row a tracked `Include` query gave (slice 4b):
 //! columns assigned before the one save, through the change tracker.
 //! Everything else gives `None`.
 

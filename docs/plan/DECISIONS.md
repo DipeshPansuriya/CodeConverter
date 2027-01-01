@@ -1,6 +1,6 @@
 # Decisions after research (ADR)
 
-Owner: Mahesh. Date: 2026-12-23. Status: decided for the plan; rows marked "Spike" are not to be depended on until the spike passes.
+Date: 2026-12-23. Status: decided for the plan; rows marked "Spike" are not to be depended on until the spike passes.
 
 **Answer first:** the user gives a folder and presses Start; unproven routes are served by the old app; the goal of 100% is measured, not promised (sections 9 to 16, added after round 3). The measured small local model is weak (20 asked, 4 compiled, 2 behaved the same), so more work moves to rules, targets are lower, and "compiles", "accounted" and "proven" are reported separately.
 
@@ -59,7 +59,7 @@ pub async fn article_by_slug(db: &mut Tx<'_>, slug: &str) -> AppResult<Option<Ar
 
 - **Task pack (M5):** the app writes one file of tasks; you run your own assistant yourself, as you normally would; the app reads the replies back through the same filter and checks. The app never starts or signs in to that assistant. It is one manual step, so it is the fallback.
 - **Local guard against hosted routes:** two separate code paths. `llm/guard.rs` stays as it is (loopback address only, `:cloud` and forwarded models refused). A new hosted client is a different type that can only be built with (1) a stored consent for this source project and provider, (2) a fixed list of HTTPS hosts (Azure: the user's `*.openai.azure.com` only), (3) a key from the Keychain. The local path can never reach the internet by a setting.
-- SR allowed real runs with a **local model only**. Hosted routes need their own Karan review (in M2 done).
+- SR allowed real runs with a **local model only**. Hosted routes need their own security review (in M2 done).
 - **Spike M3:** the SDK built without the bundled tool, an empty allowed-tool list, a canary file and a canary command in the prompt. Pass: nothing read, run or sent to another host. The terms binding an app publisher were not found (UNVERIFIED): read them before release.
 
 ## 3. Translation method
@@ -150,7 +150,7 @@ pub async fn article_by_slug(db: &mut Tx<'_>, slug: &str) -> AppResult<Option<Ar
 - **Scope of the sandbox:** around the build check and tests (no network, reads denied by default, no writes outside the project); dependency download split from the check; review of the rules writer. The sidecar and graph helper use the same sandbox. `sandbox-exec` is marked deprecated by Apple and works on this Mac today.
 - **In S1 already:** refuse an output folder holding build files the tool did not write (SR finding N1).
 
-## 9. Path only, and what is promised (row 2784)
+## 9. Path only, and what is promised
 
 - **Context:** the user wants to set a path and get a converted, building, running app. Nobody has shown 100% unattended (R3B 1, 3; R3A page one).
 - **Options:** (a) promise 100% converted; (b) promise a running app that behaves as before, with a measured converted share; (c) promise only Rust code with stubs.
@@ -161,8 +161,8 @@ pub async fn article_by_slug(db: &mut Tx<'_>, slug: &str) -> AppResult<Option<Ar
 
 - **Options:** (a) forwarding in front, Rust serves proven routes only; (b) Rust serves every converted route, forwards only closed and stubbed ones; (c) no forwarding, 501.
 - **Decision:** (a), plus a Rust-only build. (b) rejected: an unproven write route can damage real data while the user thinks the app is fine.
-- **Security gate:** unchanged. It decides which Rust routes may open; "closed" now means "the old app answers", which applies its own checks. What could open a route is the front itself (the old app sees loopback instead of the real client), so forwarding is refused when access depends on address, host, forwarded headers, client certificate or Windows login. The gate still needs a security re-check (row 2779 found open routes; row 2780 fixes not re-reviewed), and replay with anonymous calls is a second barrier, not a proof.
-- **Untrusted source:** building and running the old app runs its code. Locked box (O2) first, one consent, copies only. **Karan reviews O2 and O4** before use.
+- **Security gate:** unchanged. It decides which Rust routes may open; "closed" now means "the old app answers", which applies its own checks. What could open a route is the front itself (the old app sees loopback instead of the real client), so forwarding is refused when access depends on address, host, forwarded headers, client certificate or Windows login. The gate still needs a security re-check (an earlier review found open routes; its fixes not re-reviewed), and replay with anonymous calls is a second barrier, not a proof.
+- **Untrusted source:** building and running the old app runs its code. Locked box (O2) first, one consent, copies only. **A security review covers O2 and O4** before use.
 - **Consequences:** needs a buildable original; two runtimes; never counted as converted.
 
 ## 11. Replay oracle before bulk bodies
@@ -211,7 +211,7 @@ pub async fn article_by_slug(db: &mut Tx<'_>, slug: &str) -> AppResult<Option<Ar
 | (c) Our own Rust template parser | all ours; large work, drifts from each Angular release |
 | (d) JavaScript engine inside the app | no Node for parsing; large new dependency, untried with this compiler |
 
-- **Decision:** (a), open for Dipesh (D11). Honest effect: CodeConverter is then not 100% Rust source.
+- **Decision:** (a), open for the maintainer (D11). Honest effect: CodeConverter is then not 100% Rust source.
 
 ## 16. Parked languages
 
@@ -222,7 +222,7 @@ Java, TypeScript/Node, Go and PHP are parked by the owner's scope (C#, Python; A
 | ID | Approved | What it does not cover |
 |---|---|---|
 | D0 | "No database migration" means same database, schema and data; only the code is converted | |
-| D3 | The tool may build and run the old app, in the locked box, on a copy of the data | A product decision. Each end user is still asked "May we build and run your old app" (default No); karan-security still reviews the locked box and the forwarder (O2, O4) before use |
+| D3 | The tool may build and run the old app, in the locked box, on a copy of the data | A product decision. Each end user is still asked "May we build and run your old app" (default No); the security reviewer still reviews the locked box and the forwarder (O2, O4) before use |
 | D13 | The old app may stay behind until a route is proven, and a Rust-only build is also given | |
 | D14 | Python order: FastAPI, then Flask, then Django | |
 | D2 (answered) | Owner's words: "our APIs use SQL Server, PostgreSQL, NoSQL is depended". Read as: both SQL engines are used and first-class; NoSQL in some projects, engine not named | No NoSQL engine chosen by him (D15); no download |
@@ -239,9 +239,9 @@ Still open (PLAN-V2 section 14): D4 to D12 and D15. Of the section 13 downloads 
 - **SQL Server on Apple silicon:** Microsoft states emulation is not tested or supported ([quickstart](https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker), opened 2026-12-23). Azure SQL Edge is retired (search summary, not opened) and is not used.
 - **Checked 2026-12-23:** driver versions and licences in the crates.io registry; MongoDB server [SSPL](https://www.mongodb.com/legal/licensing/community-edition); Redis [licences](https://redis.io/legal/licenses/); Valkey BSD-3 (its `COPYING`). Not checked: driver behaviour, server compatibility matrices, data-format fidelity.
 
-## 19. The model is not asked for a statement map (S5b, row 2816)
+## 19. The model is not asked for a statement map (S5b)
 
-- **Decided by** Mira (coordinator), 2026-12-23.
+- **Decided by** the coordinator, 2026-12-23.
 - **Context:** S5 asked the model which output lines carry each statement. `qwen3:8b` wrote `lines: [n]` for statement `n` whatever the code said; three of four flags on compiled bodies were false ([run](../research/s5-qwen3-8b.md)). Asking also cost compiling bodies.
 - **Options:** (a) reply is code only, the tool judges coverage; (b) keep the map and check it; (c) a second model call to map.
 - **Decision:** (a), `0ad36a2`.
@@ -264,30 +264,30 @@ Still open (PLAN-V2 section 14): D4 to D12 and D15. Of the section 13 downloads 
 
 ## 22. Approvals of 2026-12-23: Phase 2, Phase 3 start, the window
 
-- **Approved by Dipesh:** Phase 2; the first Phase 3 steps (B0, B1); the window with look A (Guided, `docs/design/app-window-v2.html`); the four window crates `eframe`, `egui`, `egui_extras` 0.38.1 and `rfd` 0.18.0 with the crates they pull in; the normal NuGet packages for the test apps.
-- **Limit:** the NuGet packages are used only after karan-security confirms the locked box.
+- **Approved by the maintainer:** Phase 2; the first Phase 3 steps (B0, B1); the window with look A (Guided, `docs/design/app-window-v2.html`); the four window crates `eframe`, `egui`, `egui_extras` 0.38.1 and `rfd` 0.18.0 with the crates they pull in; the normal NuGet packages for the test apps.
+- **Limit:** the NuGet packages are used only after the security reviewer confirms the locked box.
 - **Fonts:** none is bundled. The window reads the computer's own font files, because egui's default fonts carry licences (OFL-1.1, Ubuntu-font-1.0) that `deny.toml` does not allow.
 - **Consequence:** text looks a little different on each system; on a computer with none of the known fonts the window says so and stops.
 
-## 23. Data spike B2s: result (row 2900, 2026-12-23)
+## 23. Data spike B2s: result (2026-12-23)
 
 - **Decision:** (a) stands. SQL text with `sqlx` 0.9.1 (PostgreSQL, SQLite) and `tiberius` 0.13.0 (SQL Server). welds is dropped: same results only with workarounds, and its `save()` writes every column, which overwrote another session's change.
 - **Measured:** ten queries, same returned and stored rows as EF for both ways on SQLite and PostgreSQL 16.16 (`spikes/b2s/run.sh`, `spikes/b2s/evidence/`).
 - **SQL Server: not run.** The code compiles; SQL text compared by reading. Nothing on SQL Server is proven until D7.
 - **Corrects section 1:** `tiberius` has a transaction API; `BEGIN TRAN` is not needed. `bb8-tiberius` returns a connection with an open transaction to the pool, so the `Db` module must discard it.
 - **Rules for B2:** one `Session` type for with and without a transaction; `UPDATE` changed columns only; SQLite values in EF's text forms with an `EF_DECIMAL` collation; on SQL Server cast parameters for `datetime` and `varchar` columns; translate .NET connection strings.
-- **Detail:** internal report, row 2900 (table, stubs, order of work, counts).
+- **Detail:** internal report (table, stubs, order of work, counts).
 
-## 24. Order of inserts that differ only in a string key (row 2920, Mira, 2026-12-24)
+## 24. Order of inserts that differ only in a string key (the coordinator, 2026-12-24)
 
-- **Fact:** EF Core sorts such inserts by the current culture (row 2942). We cannot copy that order exactly.
-- **Decision:** they may be written in ordinal order, only when all of this is proven: same table and state; no database-generated value on them; no trigger or save hook that sees the order; all in one transaction. **Reason:** the saved rows are the same; the order in which a later read without ORDER BY returns them may differ on PostgreSQL (mixed case, accents, signs, or a culture that moves letters, e.g. da-DK; row 2986). Kept: neither program asks for an order there and PostgreSQL promises none. Each function that saves this way is named in REPORT.md (BE-W023).
+- **Fact:** EF Core sorts such inserts by the current culture. We cannot copy that order exactly.
+- **Decision:** they may be written in ordinal order, only when all of this is proven: same table and state; no database-generated value on them; no trigger or save hook that sees the order; all in one transaction. **Reason:** the saved rows are the same; the order in which a later read without ORDER BY returns them may differ on PostgreSQL (mixed case, accents, signs, or a culture that moves letters, e.g. da-DK). Kept: neither program asks for an order there and PostgreSQL promises none. Each function that saves this way is named in REPORT.md (BE-W023).
 - **Otherwise:** the handler is refused at conversion time, never at run time after something was saved.
-- **Deletes (row 2920, Mira):** the same conditions cover deletes of one table that differ only in a string key. Evidence (row 2986, sections 7 and 8): same rows, same later read order and same result when one row is gone. Two facts differ: with two or more rows gone the list of entries of the concurrency exception can differ, so a handler that reads `ex.Entries` is refused; and on PostgreSQL another writer that locks the same rows in a different order (the old .NET app running beside the new one) can deadlock with us: the database then ends one of the two with an error and nothing is half saved.
+- **Deletes (the coordinator):** the same conditions cover deletes of one table that differ only in a string key. Evidence (sections 7 and 8): same rows, same later read order and same result when one row is gone. Two facts differ: with two or more rows gone the list of entries of the concurrency exception can differ, so a handler that reads `ex.Entries` is refused; and on PostgreSQL another writer that locks the same rows in a different order (the old .NET app running beside the new one) can deadlock with us: the database then ends one of the two with an error and nothing is half saved.
 - **Status:** built for inserts (`save_ordinal`, article create). For deletes the tracker writes them; no translator asks for it yet.
-- **Proposal for prabhat-database (`spikes/b2wo`, not edited):** the string-key cases compare table rows and returned value; a difference in statement order is reported as its own count, not as "different". Cases and expected results stay as they are.
+- **Proposal for the database reviewer (`spikes/b2wo`, not edited):** the string-key cases compare table rows and returned value; a difference in statement order is reported as its own count, not as "different". Cases and expected results stay as they are.
 
-## 25. A solution with several programs becomes one app (row 2997, 2026-12-24)
+## 25. A solution with several programs becomes one app (2026-12-24)
 
 - **Fact:** each program of a solution is its own process with its own middleware, access rules, port and settings; the writer, the report, the runner and the window hold one app per output folder.
 - **Decision:** one Rust app, for the program with the most routes that are not pages; the others are named in the report as not converted and their routes stay closed (rule 2.13k). **Reason:** one app for two programs would give the routes of one the middleware, CORS, hosts or login of the other, or make every route wait for both.
@@ -295,12 +295,12 @@ Still open (PLAN-V2 section 14): D4 to D12 and D15. Of the section 13 downloads 
 - **Next step:** one output per program (`out/<program>/`), the library code written once per app; the CLI and the window get the program as a choice (`--old-app` already names one).
 - **Otherwise:** programs that cannot be told apart, or source that may travel without a `ProjectReference`: judged as one, as before.
 
-## 26. Saving is on for SQLite and PostgreSQL (row 3018, karan-security rows 3005 and 3019, 2026-12-24)
+## 26. Saving is on for SQLite and PostgreSQL (security review, 2026-12-24)
 
-- **Decision:** `KARAN_REVIEWED_SAVING = true`; a write opens only when the database of the project is one of `OPEN_DIALECTS` (SQLite, PostgreSQL). **Reason:** SQLite writes were judged live (b2live, rw2966, b2wo), PostgreSQL ones against EF (rw2966, b2wo); SQL Server saves have never run.
-- **Next:** SQL Server joins after `spikes/b2sql/all.sh` passes and the two questions of `row-3004.md` are answered.
+- **Decision:** `REVIEWED_SAVING = true`; a write opens only when the database of the project is one of `OPEN_DIALECTS` (SQLite, PostgreSQL). **Reason:** SQLite writes were judged live (b2live, writes, b2wo), PostgreSQL ones against EF (writes, b2wo); SQL Server saves have never run.
+- **Next:** SQL Server joins after `spikes/b2sql/all.sh` passes and the two questions of the SQL Server review notes are answered.
 - **Condition for use:** an app reachable from outside its computer sits behind a proxy with timeouts and a connection limit (L3).
 
-## 27. Paging without an order (row 3039, Mira, 2026-12-24)
+## 27. Paging without an order (the coordinator, 2026-12-24)
 
 - **Decision:** `Skip`/`Take` without `OrderBy` convert, since EF sends the same unordered statement. **Reason:** the same rows as the old app, chosen by the engine as before. Each function is named in REPORT.md (BE-W024).

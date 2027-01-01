@@ -1,4 +1,4 @@
-// Row 3067: our HTML cleaner (runtime/html.ts) beside Angular's own sanitizer.
+// Our HTML cleaner (runtime/html.ts) beside Angular's own sanitizer.
 // Serve the two builds of spikes/a7/hooks.sh first: Angular on 4302, ours on 4301.
 // "More lenient" = an element or an attribute (with its value) that ours keeps
 // and Angular does not.

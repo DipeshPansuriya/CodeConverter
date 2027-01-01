@@ -1,8 +1,8 @@
 #!/bin/sh
-# Row 2942: what EF Core does with the commands of one SaveChanges. EF only; no converted app.
+# What EF Core does with the commands of one SaveChanges. EF only; no converted app.
 #   ./run.sh            run every case and require the committed expected/ results
 #   ./run.sh expected   write expected/ anew, three times over, and require equal results
-# B2W_ENGINES="sqlserver" (row 3004) records EF on spikes/b2sql's throwaway SQL Server.
+# B2W_ENGINES="sqlserver" records EF on spikes/b2sql's throwaway SQL Server.
 # B2W_WORK (default: a new temporary folder, never inside a project) holds everything built.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)

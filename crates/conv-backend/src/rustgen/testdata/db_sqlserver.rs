@@ -1,4 +1,4 @@
-//! Runs the generated `Db` module against a SQL Server of the test (row 3004):
+//! Runs the generated `Db` module against a SQL Server of the test:
 //! what a transaction, a trigger and a slow statement do. Every check is printed.
 #![allow(dead_code)]
 
@@ -196,7 +196,7 @@ async fn main() {
     check("and nothing of it stays", number("SELECT COUNT(*) FROM Log WHERE Line LIKE N'%wait'").await == 0, ());
     check("the given up statements did not run later", number("SELECT V FROM A").await == 5, ());
 
-    // Row 3024 (L13): a trigger that rolls back and begins again. No statement
+    // L13: A trigger that rolls back and begins again. No statement
     // fails, but what was written before is gone: the commit must not say ok.
     run("CREATE TABLE W (Id int PRIMARY KEY, V int)").await;
     run("EXEC('CREATE TRIGGER W_again ON W AFTER INSERT AS IF EXISTS (SELECT 1 FROM inserted WHERE V = 9) BEGIN ROLLBACK; BEGIN TRAN END')").await;
@@ -229,7 +229,7 @@ async fn main() {
         check("after a serializable transaction the connection reads committed", level == Some(2), level);
     }
 
-    // Row 3024 (M3): a caller that hangs up while its statement runs or waits.
+    // M3: A caller that hangs up while its statement runs or waits.
     for connections in [1, 10] {
         held.truncate(10 - connections);
         for (what, locked, sql, write) in [

@@ -1,4 +1,4 @@
-//! Row 2969: what the data and saving rules read is the code, however it is
+//! What the data and saving rules read is the code, however it is
 //! spelled; comments, `@` and the inside of a literal are not code.
 
 use conv_core::model::SourceFile;

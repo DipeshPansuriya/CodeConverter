@@ -1,4 +1,4 @@
-// Row 3050: drives the installed Chrome, headless, with a throwaway profile. No
+// Drives the installed Chrome, headless, with a throwaway profile. No
 // name resolves but 127.0.0.1, and every request elsewhere is failed and listed.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
 export async function browser() {
-  const profile = mkdtempSync(join(tmpdir(), 'row3050-chrome-'));
+  const profile = mkdtempSync(join(tmpdir(), 'conv-chrome-'));
   const child = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run',
     '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-default-browser-check',
     '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--window-size=1100,900', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });

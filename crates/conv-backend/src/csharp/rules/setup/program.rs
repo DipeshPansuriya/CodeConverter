@@ -11,12 +11,12 @@ use super::super::behaviours::{Read, child, named_children, walk};
 use super::database::{CONNECT, TAKEN, arguments, derives, lambda, literal, type_of};
 use super::{All, Setup, called, login, variables};
 
-/// Karan reviews before this is turned on (row 3009).
-pub(in super::super) const KARAN_REVIEWED_PROGRAM: bool = false;
+/// A security review comes before this is turned on.
+pub(in super::super) const REVIEWED_PROGRAM: bool = false;
 
 #[cfg(test)]
 std::thread_local! {
-    static OPEN: std::cell::Cell<bool> = const { std::cell::Cell::new(KARAN_REVIEWED_PROGRAM) };
+    static OPEN: std::cell::Cell<bool> = const { std::cell::Cell::new(REVIEWED_PROGRAM) };
 }
 
 /// Runs `test` as if the switch said `on`.
@@ -32,7 +32,7 @@ pub(in super::super) fn opens() -> bool {
     #[cfg(test)]
     let on = OPEN.get();
     #[cfg(not(test))]
-    let on = KARAN_REVIEWED_PROGRAM;
+    let on = REVIEWED_PROGRAM;
     on
 }
 

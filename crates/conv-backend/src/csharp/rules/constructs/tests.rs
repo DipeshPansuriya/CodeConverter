@@ -417,7 +417,7 @@ fn the_checks_of_the_source_are_counted() {
     );
 }
 
-/// The wrong body of the run of row 2838: a name of blanks passed.
+/// The wrong body of an early model run: a name of blanks passed.
 #[test]
 fn is_empty_where_the_source_says_white_space_is_flagged() {
     let members = r#"

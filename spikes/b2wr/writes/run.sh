@@ -1,15 +1,15 @@
 #!/bin/sh
-# Row 2966: the converted RealWorld handlers against EF Core running a synthetic copy
+# The converted RealWorld handlers against EF Core running a synthetic copy
 # of the same model and handler logic (judge/), on SQLite and PostgreSQL. Compares the
 # answer, the writes (by triggers) and all rows; then two requests at once.
 # RealWorld is read from a copy and never built or run. For PostgreSQL the copy's UseSqlite
 # calls are turned into UseNpgsql, as spikes/b2w does for its app. RW_ENGINES=sqlserver
-# (row 3036) turns the copy's default provider to the sample's own SQL Server branch; there the
+# turns the copy's default provider to the sample's own SQL Server branch; there the
 # write log is read from the database's log and the four faults that need a trigger are not run.
 # Case sets (RW_SETS, default all): cases (article/comment delete, favourites), follow,
 # create (comment and article create), edit (article edit; refused until converted).
-# probe (row 2986, not in the default): a later read of a new article's tags; a null tag.
-# users (row 3025, not in the default): login, registration and own-user change against the
+# probe (not in the default): a later read of a new article's tags; a null tag.
+# users (not in the default): login, registration and own-user change against the
 # C#'s own handlers and hasher, over HTTP (users/users.sh).
 # A date made during the run
 # is compared by rule (judge/Program.cs, Dates). "refused" and "different" are counted apart.
@@ -33,9 +33,9 @@ trap 'exit 130' INT TERM
 # No step may hang: a lock is a result.
 limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 
-dotnet build "$here/judge" -c Release -v q --source "$feed" --artifacts-path "$work/judge-2966" \
+dotnet build "$here/judge" -c Release -v q --source "$feed" --artifacts-path "$work/judge-writes" \
   >"$work/out/judge.log" 2>&1 || { cat "$work/out/judge.log"; exit 1; }
-judge="$work/judge-2966/bin/judge/release/judge.dll"
+judge="$work/judge-writes/bin/judge/release/judge.dll"
 
 # $1 engine: a converted copy of RealWorld with the driver, built as $work/rw-$1.bin
 build() {
@@ -63,7 +63,7 @@ build() {
 
 start_postgres() {
   password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
-  container="row2986-pg-$$"
+  container="conv-writes-pg-$$"
   POSTGRES_PASSWORD="$password" docker run -d --rm --pull never --name "$container" \
     --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD -p 127.0.0.1:0:5432 \
     sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f >/dev/null

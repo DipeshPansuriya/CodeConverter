@@ -1,4 +1,4 @@
-//! String calls with .NET's meaning, written out in place (row 2920): invariant
+//! String calls with .NET's meaning, written out in place: invariant
 //! lower case, `Trim()`, `s[..n]` in UTF-16 units and `Replace` of a
 //! `[GeneratedRegex]` of one character class or literal, with or without `+`.
 //! Every other pattern is refused.

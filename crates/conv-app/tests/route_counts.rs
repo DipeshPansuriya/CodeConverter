@@ -1,4 +1,4 @@
-//! Row 2998: the counts of routes (answer, stop part way, may stop), pinned
+//! The counts of routes (answer, stop part way, may stop), pinned
 //! on a planted mediator project, on the `mini` fixture, and on RealWorld
 //! when `fixtures/cache` has it
 //! (`cargo test -p conv-app --test route_counts -- --ignored`).
@@ -165,7 +165,7 @@ fn the_counts_of_realworld() {
         "Routes: 15 answer with real code, 3 may stop (cannot be told), 0 waiting (501), 1 closed \
          (501), 0 not there (404), 19 in total."
     );
-    // Row 3025: the password check is converted, so none stops.
+    // The password check is converted, so none stops.
     assert_eq!(
         stopping,
         "0 converted or need-review function(s) stop at run time on a part that is not \

@@ -1,5 +1,5 @@
 //! A project's extension method on a `DbSet` or an `IQueryable` whose body is
-//! a query chain known here (row 2919): the queries read its steps in place.
+//! a query chain known here: the queries read its steps in place.
 //! Only steps that take no value are known.
 
 use std::collections::BTreeMap;

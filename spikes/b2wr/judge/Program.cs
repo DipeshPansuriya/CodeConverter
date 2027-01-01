@@ -1,4 +1,4 @@
-// The judge for RealWorld-shaped writes (row 2920), after spikes/b2w. EF runs each case of ../cases.tsv on a fresh copy of one seed.
+// The judge for RealWorld-shaped writes, after spikes/b2w. EF runs each case of ../cases.tsv on a fresh copy of one seed.
 //   run     <engine> <base> <results> <sql>   EF side: results and statements
 //   prepare <engine> <base> <list>            a fresh copy per case for the converted side
 //   report  <engine> <base> <said> <results>  converted side: what it said, plus what is stored

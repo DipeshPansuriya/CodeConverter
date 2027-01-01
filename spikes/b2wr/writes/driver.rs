@@ -1,4 +1,4 @@
-// Row 2966: the converted RealWorld handlers, called directly (the transaction
+// The converted RealWorld handlers, called directly (the transaction
 // behaviour is not converted). The head is ../rust_main.rs. A handler that is still a
 // stub panics with its BE-X code: that is "refused".
 //   main steps <tx|bare> "op,slug,commentId,person ..."

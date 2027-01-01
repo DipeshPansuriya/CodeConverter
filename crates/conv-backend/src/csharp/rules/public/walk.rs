@@ -11,7 +11,7 @@ use super::world::{
 use super::{AROUND, IMPLICIT, MOST_UNITS, REQUESTS, VERIFIED};
 
 /// How bad; the worst wins. Writing ranks above reading the caller, so
-/// `User` says that nothing on the way writes (row 2914, F1).
+/// `User` says that nothing on the way writes (F1).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum Level {
     Clean,

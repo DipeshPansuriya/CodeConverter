@@ -1,4 +1,4 @@
-// Row 3050: the planted app in Chrome. Converts nothing itself; serve the built
+// The planted app in Chrome. Converts nothing itself; serve the built
 // output of fixtures/angular/hooks on 4301 first.
 import assert from 'node:assert/strict';
 import { browser } from './cdp.mjs';

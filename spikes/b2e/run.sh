@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3009: the planted project's own C# beside its conversion, with KARAN_REVIEWED_PROGRAM on
+# The planted project's own C# beside its conversion, with REVIEWED_PROGRAM on
 # (in a throwaway copy of HEAD only), on loopback and SQLite. About a minute on a warm build.
 #   sh spikes/b2e/run.sh              exit 0 only when nothing is more lenient or different
 #   B2E_WORK   folder to keep between runs (build cache); default a temp folder, removed at the end
@@ -23,9 +23,9 @@ mkdir -p "$work/src"
 git -C "$root" archive HEAD -- . ':(exclude)fixtures/heldout' | tar -x -C "$work/src"
 ln -s "$root/.tools" "$work/src/.tools"
 switch=$work/src/crates/conv-backend/src/csharp/rules/setup/program.rs
-sed 's/^\(pub(in super::super) const KARAN_REVIEWED_PROGRAM: bool = \)false;/\1true;/' "$switch" >"$work/program.rs"
+sed 's/^\(pub(in super::super) const REVIEWED_PROGRAM: bool = \)false;/\1true;/' "$switch" >"$work/program.rs"
 cp "$work/program.rs" "$switch"
-grep -q 'const KARAN_REVIEWED_PROGRAM: bool = true;' "$switch" ||
+grep -q 'const REVIEWED_PROGRAM: bool = true;' "$switch" ||
   { echo "the switch was not found in $switch" >&2; exit 2; }
 # cargo goes by file times: without this it reuses the build of another copy
 find "$work/src/crates" -type f -exec touch {} +

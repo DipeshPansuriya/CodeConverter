@@ -1,4 +1,4 @@
-# Row 3050: one line per screen of look/screens.jsonl.
+# One line per screen of look/screens.jsonl.
 import json
 
 for line in open('look/screens.jsonl'):

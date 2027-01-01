@@ -66,7 +66,7 @@ impl<'t> World<'t> {
     }
 
     /// A class that may handle a request and names it, or its interface,
-    /// through a `using` alias: which request it takes is not told (row 2989).
+    /// through a `using` alias: which request it takes is not told.
     pub(super) fn aliased_handler(&self) -> Option<&str> {
         let alias = |written: &str| {
             written

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Row 3040: the converted FastAPI reads answer from a PostgreSQL database we
+# The converted FastAPI reads answer from a PostgreSQL database we
 # fill ourselves. No Python of a project runs; no image is pulled.
 # Use: spikes/p5/run.sh <codeconverter> <cargo target folder>
 set -eu
@@ -60,7 +60,7 @@ count=$(curl -s "$base/api/tags" | python3 -I -c 'import json,sys; print(len(jso
 [ "$count" = 2006 ] && echo "ok   2006 tags" || { echo "FAIL tags: $count"; failed=1; }
 ask /api/articles '' 501
 
-# Row 3041: the login check, with tokens the test makes with a made-up key.
+# The login check, with tokens the test makes with a made-up key.
 # With PYTHON_LOGIN_REVIEWED off the address is closed.
 if grep -q 'mod py_login;' "$work/p5sample/src/main.rs"; then
   kill "$server" 2>/dev/null || true

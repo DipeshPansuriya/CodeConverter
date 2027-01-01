@@ -1,6 +1,6 @@
 # Round 3 research: can the backend conversion be 100% automatic?
 
-Author: Neha. Ledger row 2782. All pages opened or searched 2026-12-23. Research only: Mahesh decides the plan.
+All pages opened or searched 2026-12-23. Research only: the designer decides the plan.
 Does not repeat [gap-research-backend.md](gap-research-backend.md) or [baseline-qwen3-8b.md](baseline-qwen3-8b.md).
 
 Tags: **[P]** page I opened. **[S]** seen only in a search summary, check before relying on it. **[V]** vendor or self-report. **[R]** research paper (authors' own measure, not re-run by us). **[O]** my inference. **UNVERIFIED** = not confirmed. [n] = source list.

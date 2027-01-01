@@ -507,7 +507,7 @@ fn prove(source: &Path, out: &Path, app: Option<&str>, report: &Report) {
             for line in behaviour::lines(&kept) {
                 println!("{}", plain(&line));
             }
-            let reviewed = conv_runner::compare::front::KARAN_REVIEWED_FRONT;
+            let reviewed = conv_runner::compare::front::REVIEWED_FRONT;
             for line in behaviour::how_to_start(source, out, app, reviewed) {
                 println!("{}", plain(&line));
             }
@@ -528,9 +528,9 @@ fn show_front(
     yes: bool,
 ) -> Result<u8, Box<dyn Error>> {
     use conv_runner::boxed::{Consent, cancel_on_signal};
-    use conv_runner::compare::front::{KARAN_REVIEWED_FRONT, NOT_REVIEWED};
+    use conv_runner::compare::front::{NOT_REVIEWED, REVIEWED_FRONT};
 
-    if !KARAN_REVIEWED_FRONT {
+    if !REVIEWED_FRONT {
         return Err(NOT_REVIEWED.into());
     }
     if conv_runner::BOX_IS_OFF {

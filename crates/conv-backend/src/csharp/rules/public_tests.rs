@@ -27,7 +27,7 @@ fn run(source: &str) -> Reach {
     reach(&project, "src/A.cs", "C", "Get")
 }
 
-/// The reading of a route that writes (row 2983).
+/// The reading of a route that writes.
 fn run_write(source: &str) -> Reach {
     let project = Project {
         root: "/x".into(),
@@ -40,7 +40,7 @@ fn run_write(source: &str) -> Reach {
     reach_at(&project, "src/A.cs", "C", "Get", None, &[], reading)
 }
 
-/// Row 2983: reading the clock changes nothing, when it is System's own.
+/// Reading the clock changes nothing, when it is System's own.
 #[test]
 fn a_write_may_read_the_system_clock_and_nothing_like_it() {
     let c = |expr: &str, rest: &str| controller("", &get(expr)) + rest;
@@ -712,7 +712,7 @@ fn print_the_samples() {
     }
 }
 
-/// Karan F1: what writes, what reads the caller and what is not followed are
+/// F1: what writes, what reads the caller and what is not followed are
 /// each kept; a higher one never hides that something writes.
 #[test]
 fn writing_and_reading_the_caller_do_not_hide_each_other() {
@@ -807,7 +807,7 @@ public class Writes(Db db) : IRequestHandler<P, int> { public int Handle(P p) =>
     }
 }
 
-/// Row 2989, L2: a second handler whose request or interface is spelled
+/// L2: A second handler whose request or interface is spelled
 /// through an alias is not told apart, so no send is followed.
 #[test]
 fn a_handler_spelled_through_an_alias_closes_the_send() {
@@ -842,7 +842,7 @@ public class Reads : IRequestHandler<Q, int> { public int Handle(Q q) => 1; }\n\
     }
 }
 
-/// Row 2983, ownership: that a write reads the caller is not hidden by that it
+/// Ownership: that a write reads the caller is not hidden by that it
 /// saves, and more of the request than the caller still closes it.
 #[test]
 fn a_write_that_saves_still_says_it_reads_the_caller() {
@@ -865,7 +865,7 @@ fn a_write_that_saves_still_says_it_reads_the_caller() {
     assert!(matches!(more, Reach::Request(_)), "{more:?}");
 }
 
-/// Row 3025: a name in a property pattern is read, and two enums of libraries.
+/// A name in a property pattern is read, and two enums of libraries.
 #[test]
 fn a_property_pattern_reads_and_library_enums_are_known() {
     let c = |expr: &str, rest: &str| controller("", &get(expr)) + rest;
@@ -885,7 +885,7 @@ fn a_property_pattern_reads_and_library_enums_are_known() {
     assert_ne!(run(&c("return CascadeMode.Stop;", own)), Reach::Clean);
 }
 
-/// Row 3025: `request.User` of a request class is not who calls.
+/// `request.User` of a request class is not who calls.
 #[test]
 fn a_user_property_of_a_request_is_not_the_caller() {
     use super::accounts::with_switch;
@@ -917,7 +917,7 @@ fn a_user_property_of_a_request_is_not_the_caller() {
     }
 }
 
-/// Row 3014: a value of EF's `EntityState` is a constant, and nothing else by
+/// A value of EF's `EntityState` is a constant, and nothing else by
 /// that name is.
 #[test]
 fn a_state_of_ef_is_no_call() {

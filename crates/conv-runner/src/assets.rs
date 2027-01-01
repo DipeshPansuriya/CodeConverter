@@ -1,4 +1,4 @@
-//! Row 2917: a .NET build writes where the web files are (static web assets) as
+//! A .NET build writes where the web files are (static web assets) as
 //! whole paths of the box that built, some below `obj` or the box's package
 //! folder. A second box has another path and no `obj`, so the app would not
 //! start in it. The folders that the copy leaves behind are put inside the

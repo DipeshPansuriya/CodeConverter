@@ -2,7 +2,7 @@
 """The proposed change to conv_db.rs, applied to a generated copy (never to the template).
 usage: trial.py <generated conv_db.rs> trace|trial
 trace: every driver error is printed (both sides of the before/after table get this).
-trial: the proposal of row 2935."""
+trial: the load proposal."""
 import sys
 
 path, mode = sys.argv[1], sys.argv[2]

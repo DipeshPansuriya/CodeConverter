@@ -1,6 +1,6 @@
-// Row 2966: the actions of the ../judge cases, done with the converter's change tracker
+// The actions of the ../judge cases, done with the converter's change tracker
 // (conv_db). Only the cases the tracker can express: no navigation or collection changes;
-// updates (row 2920) are of plain columns. `main <case>`; prints what is sent and each save.
+// updates are of plain columns. `main <case>`; prints what is sent and each save.
 use crate::conv_db::{Context, Model, Parent, Rule, SaveError, Val};
 
 type Ctx = Context<()>;

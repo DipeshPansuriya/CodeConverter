@@ -1,5 +1,5 @@
 //! A query held in a local, narrowed by `q = q.Where(..)` and then counted or
-//! projected (row 2919). Each step that is taken keeps its values; the text is
+//! projected. Each step that is taken keeps its values; the text is
 //! put together where the query runs, from fixed parts only.
 
 use tree_sitter::Node;
