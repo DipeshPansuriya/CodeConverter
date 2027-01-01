@@ -1159,9 +1159,11 @@ mod tests {
         assert!(boxed.prove(Path::new(SANDBOX), "(version 1)(oops").is_err());
     }
 
-    /// For a failed restore: whether the box reaches the port at all, by an
-    /// IPv4 and by an IPv4-mapped address, and what the system says it denied.
-    fn why_not_reached(boxed: &LockedBox, port: u16) -> String {
+    /// For a failed restore: whether the box reaches the feed's port, by an
+    /// IPv4 and by an IPv4-mapped address, whether the same restore reaches the
+    /// feed with .NET held to IPv4, and what the system says it denied.
+    fn why_not_reached(boxed: &LockedBox, feed: &Mirror) -> String {
+        let port = feed.port();
         let profile = LockedBox::profile(&Network::Feed(port));
         let mut said = String::new();
         for host in ["127.0.0.1", "::ffff:127.0.0.1"] {
@@ -1169,6 +1171,22 @@ mod tests {
             probe.args(["-v", "-z", "-n", "-w", "5", host, &port.to_string()]);
             said += &format!("{host}: {:?}\n", probe.output());
         }
+        let restore = boxed.root.join("restore");
+        let mut again = boxed.command(&profile, &boxed.dotnet.join("dotnet"));
+        again
+            .args(["restore", "-m:1", "-nodeReuse:false", "-p:NuGetAudit=false"])
+            .arg("--configfile")
+            .arg(restore.join("NuGet.config"))
+            .env("DOTNET_SYSTEM_NET_DISABLEIPV6", "1")
+            .current_dir(restore.join("p0"));
+        let output = again.output().map(|o| {
+            let text = String::from_utf8_lossy(&o.stdout).into_owned();
+            (o.status, text)
+        });
+        said += &format!(
+            "restore with DOTNET_SYSTEM_NET_DISABLEIPV6=1: sent {}, {output:?}\n",
+            feed.sent().0
+        );
         let log = Command::new("/usr/bin/log")
             .args(["show", "--last", "2m", "--style", "compact", "--predicate"])
             .arg(r#"eventMessage CONTAINS "deny(" AND eventMessage CONTAINS "network""#)
@@ -1214,12 +1232,13 @@ mod tests {
             panic!("{done:?}")
         };
         assert_ne!(run.exit_code, Some(0));
-        assert!(run.stdout.contains("Made.Up.Nothing"), "{run:?}");
+        // First, as it says why when the feed cannot be reached.
         assert!(
             run.sent > 0,
             "the feed was not asked: {run:?}\n{}",
-            why_not_reached(&boxed, feed.port())
+            why_not_reached(&boxed, &feed)
         );
+        assert!(run.stdout.contains("Made.Up.Nothing"), "{run:?}");
         assert!(!boxed.source_dir().join("ran-in-restore").exists());
     }
 
