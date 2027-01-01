@@ -888,13 +888,13 @@ fn a_property_pattern_reads_and_library_enums_are_known() {
 /// Row 3025: `request.User` of a request class is not who calls.
 #[test]
 fn a_user_property_of_a_request_is_not_the_caller() {
-    use super::accounts::with_accounts;
+    use super::accounts::with_switch;
     let c = |ctor: &str, get: &str, rest: &str| controller(ctor, get) + rest;
     let request = "public class Ask { public string User { get; set; } }\n";
     let asked = "[HttpGet] public object Get(Ask ask) { return ask.User; }";
-    let found = with_accounts(true, || run(&c("", asked, request)));
+    let found = with_switch(true, || run(&c("", asked, request)));
     assert_eq!(found, Reach::Clean);
-    let off = with_accounts(false, || run(&c("", asked, request)));
+    let off = with_switch(false, || run(&c("", asked, request)));
     assert_ne!(off, Reach::Clean);
     // The controller's own, and one of a class of a library, still are.
     for (get, rest) in [
@@ -912,7 +912,7 @@ fn a_user_property_of_a_request_is_not_the_caller() {
             "public class Ask : Vendor.Hub { public string User { get; set; } }\n",
         ),
     ] {
-        let found = with_accounts(true, || run(&c("", get, rest)));
+        let found = with_switch(true, || run(&c("", get, rest)));
         assert_ne!(found, Reach::Clean, "{get} {rest}");
     }
 }

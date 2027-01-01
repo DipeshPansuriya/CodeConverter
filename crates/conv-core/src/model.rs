@@ -859,7 +859,8 @@ pub const BEFORE_SHARING: &str = "check before you share: ";
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Sharing {
     /// Secrets of the source that stand in `src/`.
-    pub secrets: Vec<WrittenSecret>,
+    #[serde(rename = "secrets")]
+    pub left_in_src: Vec<WrittenSecret>,
     /// Lines that handle a secret and hold none: a setting's name, a claim, a
     /// message.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

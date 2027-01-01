@@ -1,7 +1,7 @@
 //! Account handlers (row 3025): each shape with the switch on, and its planted
 //! wrong neighbour that stays refused.
 
-use crate::csharp::rules::accounts::with_accounts;
+use crate::csharp::rules::accounts::with_switch;
 use crate::csharp::rules::tests::{convert_project, one, part_of};
 
 const MANIFEST: &str = "<Project Sdk=\"Microsoft.NET.Sdk.Web\"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup><ItemGroup><PackageReference Include=\"Microsoft.EntityFrameworkCore.Sqlite\" Version=\"10.0.0\" /></ItemGroup></Project>";
@@ -34,7 +34,7 @@ public class Caller
 
 /// `Caller.Go` of this body, with the switch as said.
 fn written(on: bool, method: &str) -> String {
-    with_accounts(on, || on_database(&["Sqlite"], method))
+    with_switch(on, || on_database(&["Sqlite"], method))
 }
 
 /// `Caller.Go` of this body, on the databases the start-up names.

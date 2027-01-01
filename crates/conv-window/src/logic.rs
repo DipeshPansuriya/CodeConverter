@@ -456,7 +456,7 @@ pub fn why_it_ended(errors: &[String]) -> String {
 pub fn share_warning(report: &Report) -> Option<String> {
     let sharing = report.sharing.as_ref()?;
     let mut said = Vec::new();
-    match sharing.secrets.len() {
+    match sharing.left_in_src.len() {
         0 => {}
         1 => said.push("1 secret is written in the new code".to_owned()),
         n => said.push(format!("{n} secrets are written in the new code")),
@@ -481,7 +481,7 @@ pub const STOPPING_UNCHECKED: &str = "No login check, and they stop on a part no
 pub fn share_places(report: &Report) -> Vec<(&'static str, Vec<String>)> {
     let mut groups = Vec::new();
     if let Some(sharing) = &report.sharing {
-        let secrets = sharing.secrets.iter().map(|w| {
+        let secrets = sharing.left_in_src.iter().map(|w| {
             let name = w.name.as_deref().unwrap_or("looks like a secret");
             format!("{} line {}: {name}", w.file, w.line)
         });

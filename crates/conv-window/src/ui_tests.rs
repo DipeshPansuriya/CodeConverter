@@ -588,8 +588,12 @@ fn a_failed_start_shows_our_reason_and_the_apps_words_only_on_request() {
     seen.enter("Show details");
     seen.says("may hold private data");
     seen.says("refused");
-    for secret in ["ZQK", "blue", "horse", "carol"] {
-        assert!(!seen.text().contains(secret), "{secret}:\n{}", seen.text());
+    for planted in ["ZQK", "blue", "horse", "carol"] {
+        assert!(
+            !seen.text().contains(planted),
+            "{planted}:\n{}",
+            seen.text()
+        );
     }
 }
 

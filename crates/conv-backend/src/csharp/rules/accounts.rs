@@ -14,13 +14,13 @@ const OPEN_DIALECTS: &[Dialect] = &[Dialect::Sqlite, Dialect::Postgres];
 #[cfg(test)]
 std::thread_local! {
     /// What [`opens`] says in this test: what is shipped, unless the test
-    /// asks for the other side with [`with_accounts`].
+    /// asks for the other side with [`with_switch`].
     static ACCOUNTS: std::cell::Cell<bool> = const { std::cell::Cell::new(KARAN_REVIEWED_ACCOUNTS) };
 }
 
 /// Runs `test` as if the switch said `on`.
 #[cfg(test)]
-pub(super) fn with_accounts<T>(on: bool, test: impl FnOnce() -> T) -> T {
+pub(super) fn with_switch<T>(on: bool, test: impl FnOnce() -> T) -> T {
     let before = ACCOUNTS.replace(on);
     let found = test();
     ACCOUNTS.set(before);

@@ -1410,8 +1410,8 @@ fn a_body_the_drift_check_flagged_and_a_retry_corrected_is_marked() {
     let drifts: &str = "2 - 1 + StatusCode::NOT_FOUND";
     let (_run, llm, v) = reviewed(&[("f", Some(drifts)), ("f", Some(COMPLETE))]);
     assert_eq!(llm.calls("f"), 2);
-    let account = result(&v, "f").account.clone().unwrap();
-    assert!(account.drift.is_empty() && account.corrected, "{account:?}");
+    let tally = result(&v, "f").account.clone().unwrap();
+    assert!(tally.drift.is_empty() && tally.corrected, "{tally:?}");
 }
 
 #[test]
