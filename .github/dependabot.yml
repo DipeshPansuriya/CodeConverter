@@ -27,11 +27,3 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
-
-  # The spike keeps old versions on purpose: its results are compared with them.
-  - package-ecosystem: "pip"
-    directory: "/spikes/p2"
-    schedule: { interval: "weekly", day: "monday", time: "06:00", timezone: "Asia/Kolkata" }
-    open-pull-requests-limit: 0
-    ignore:
-      - dependency-name: "*"
