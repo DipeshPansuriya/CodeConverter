@@ -4,7 +4,7 @@
 const fs = require('fs');
 const vm = require('vm');
 const page = fs.readFileSync(process.argv[2], 'utf8');
-const scripts = [...page.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
+const scripts = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)];
 const block = id => scripts.find(x => x[1].includes(`id="${id}"`))[2];
 
 class El {

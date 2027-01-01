@@ -722,7 +722,7 @@ fn to_share(report: &Report) -> Option<(&Sharing, usize)> {
     let open = report.routes.iter().filter(|r| opens(r)).count();
     let any = open > 0
         || !stopping_routes(report).is_empty()
-        || !sharing.secrets.is_empty()
+        || !sharing.left_in_src.is_empty()
         || !sharing.handled.is_empty()
         || !sharing.access.is_empty()
         || !sharing.unread.is_empty()
@@ -767,7 +767,7 @@ pub fn sharing_line(report: &Report) -> Option<String> {
         "Before you share this app: {} secret(s) written into src, {} place(s) that handle \
          secrets, {} converted function(s) that decide access, {open} open route(s){writes}{stops}{unread}. \
          See {}.",
-        sharing.secrets.len(),
+        sharing.left_in_src.len(),
         sharing.handled.len(),
         sharing.access.len(),
         crate::pipeline::REPORT_MD
@@ -834,7 +834,7 @@ fn before_sharing(out: &mut String, report: &Report) {
     let _ = write!(
         out,
         "\n## Before you share this app\n\n### Secrets written into `src/`: {}\n\n",
-        sharing.secrets.len()
+        sharing.left_in_src.len()
     );
     let place = |w: &WrittenSecret| {
         let name = w
@@ -843,7 +843,7 @@ fn before_sharing(out: &mut String, report: &Report) {
             .map_or_else(|| "looks like a secret".into(), quote);
         format!("{} line {}: {name}", quote(&w.file), w.line)
     };
-    listed(out, &sharing.secrets, place);
+    listed(out, &sharing.left_in_src, place);
     if !sharing.handled.is_empty() {
         let _ = write!(
             out,

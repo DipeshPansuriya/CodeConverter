@@ -2296,13 +2296,13 @@ fn statements_are_accounted_for_by_rule_and_numbered_for_the_model() {
         .collect();
     let mut with_statements = 0;
     for function in functions.iter().filter(|f| f.status != Status::Manual) {
-        let Some(account) = &function.account else {
+        let Some(tally) = &function.account else {
             continue;
         };
-        assert_eq!(account.by, WrittenBy::Rules);
-        assert!(account.accounted(), "{}: {account:?}", function.symbol.0);
-        assert_eq!(account.matched, account.statements);
-        with_statements += usize::from(account.statements > 0);
+        assert!(tally.by == WrittenBy::Rules, "{}", function.symbol.0);
+        assert!(tally.accounted(), "{}", function.symbol.0);
+        assert!(tally.matched == tally.statements, "{}", function.symbol.0);
+        with_statements += usize::from(tally.statements > 0);
     }
     assert!(with_statements >= 2, "{with_statements}");
     let holes: Vec<_> = converted.drafts.iter().flat_map(|d| &d.1.holes).collect();

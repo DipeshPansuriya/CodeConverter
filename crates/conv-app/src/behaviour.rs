@@ -501,12 +501,14 @@ mod tests {
         fs::write(out.path().join("Cargo.toml"), text).unwrap();
         fs::create_dir(out.path().join("src")).unwrap();
         fs::write(out.path().join("src/main.rs"), "fn main() {}\n").unwrap();
-        let locked = Command::new("cargo")
-            .args(["generate-lockfile", "--offline"])
+        // Writes the lock file and downloads the crates: the build below runs
+        // offline, and a clean computer has none of them yet.
+        let fetched = Command::new("cargo")
+            .arg("fetch")
             .current_dir(out.path())
             .status()
             .unwrap();
-        assert!(locked.success());
+        assert!(fetched.success());
         let program = build(out.path(), &Default::default()).unwrap();
         assert!(!program.starts_with(out.path().canonicalize().unwrap()));
         assert!(!out.path().join("target").exists());

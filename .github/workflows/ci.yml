@@ -14,11 +14,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Same gates as scripts/check.sh; the licence gate runs in its own job below.
-  build-test:
-    name: build-test
+  # Same gates as scripts/check.sh, side by side; the licence gate has its own
+  # job below. The tests are split by crate, and "rest" takes every crate that
+  # the others do not name, so that a new crate is tested without a change here.
+  checks:
+    name: checks (${{ matrix.group }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: lint
+            minutes: 20
+          - group: backend
+            crates: --package conv-backend
+            minutes: 45
+          - group: app
+            crates: --package conv-app
+            minutes: 45
+          - group: rest
+            crates: --workspace --exclude conv-backend --exclude conv-app
+            minutes: 45
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: ${{ matrix.minutes }}
     env:
       RUSTUP_TOOLCHAIN: "1.100.1"   # wins over rust-toolchain.toml
     steps:
@@ -35,6 +52,7 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: crates/conv-angular/helper
       - name: Fetch the pinned public samples the tests read
+        if: matrix.group != 'lint'
         run: |
           fetch() {
             git init -q "fixtures/cache/$1"
@@ -46,11 +64,13 @@ jobs:
           fetch CleanArchitecture jasontaylordev/CleanArchitecture daf46a6d250f85cf27e0489229f05cd3ccdde891
       # One test runs the licence gate on a generated project and needs the binary here.
       - run: cargo install cargo-deny --version 0.22.3 --locked --root ./.tools
+        if: matrix.group == 'backend'
       - run: cargo fmt --all --check
+        if: matrix.group == 'lint'
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-        if: ${{ !cancelled() }}
-      - run: cargo test --workspace --locked
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.group == 'lint' }}
+      - run: cargo test ${{ matrix.crates }} --locked --no-fail-fast
+        if: matrix.group != 'lint'
 
   licences:
     name: licences
@@ -64,3 +84,19 @@ jobs:
         with:
           command: check licenses bans sources
           arguments: --locked
+
+  # The one check the branch rule asks for: it passes only if all the others did.
+  build-test:
+    name: build-test
+    needs: [checks, licences]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - env:
+          CHECKS: ${{ needs.checks.result }}
+          LICENCES: ${{ needs.licences.result }}
+        run: |
+          echo "checks: $CHECKS, licences: $LICENCES"
+          [ "$CHECKS" = success ] && [ "$LICENCES" = success ]

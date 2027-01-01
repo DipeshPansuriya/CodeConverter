@@ -3,7 +3,7 @@
 # converted app is compared with it, on one throw-away PostgreSQL database.
 # The sample's code runs only in the box. Its own migrations make the tables.
 # Use: spikes/p2/run.sh <converted app binary> [sample folder]
-# Before: spikes/p2/venv holds requirements.txt (see report row-3035).
+# Before: make spikes/p2/venv from requirements.in (the versions of the comparison).
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 converted=$1

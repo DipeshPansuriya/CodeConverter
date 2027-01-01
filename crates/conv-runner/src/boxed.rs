@@ -361,6 +361,17 @@ impl LockedBox {
             pair.push(value);
             command.arg("-D").arg(pair);
         }
+        // An install in a home folder: .NET walks the path to itself, so the
+        // folders above it are known by name. Nothing in them can be listed or read.
+        let mut profile = profile.to_string();
+        for (i, above) in self.dotnet.ancestors().skip(1).enumerate() {
+            let mut pair = std::ffi::OsString::from(format!("DOTNET_UP{i}="));
+            pair.push(above);
+            command.arg("-D").arg(pair);
+            profile.push_str(&format!(
+                "(allow file-read-metadata (literal (param \"DOTNET_UP{i}\")))\n"
+            ));
+        }
         command.arg("-p").arg(profile).arg(program);
         let mut path = self.dotnet.clone().into_os_string();
         path.push(":/usr/bin:/bin");
@@ -589,6 +600,9 @@ impl LockedBox {
         self.prove_found(&profile)?;
         let mut command = self.command(&profile, program);
         command.envs(env.iter().map(|(k, v)| (*k, v.as_str())));
+        // .NET reaches 127.0.0.1 by its IPv4-mapped IPv6 form, which older
+        // macOS (15) refuses in the box. Set last, so `env` cannot replace it.
+        command.env("DOTNET_SYSTEM_NET_DISABLEIPV6", "1");
         Ok(command)
     }
 
@@ -1148,6 +1162,35 @@ mod tests {
         assert!(boxed.prove(Path::new(SANDBOX), "(version 1)(oops").is_err());
     }
 
+    /// Older macOS would refuse the box's .NET without it, also when a caller
+    /// names the setting.
+    #[test]
+    fn dotnet_in_the_box_is_held_to_ipv4() {
+        let source = tempfile::tempdir().unwrap();
+        let boxed = boxed(source.path());
+        let name = "DOTNET_SYSTEM_NET_DISABLEIPV6";
+        for env in [vec![], vec![(name, "0".to_string())]] {
+            let command = boxed
+                .prepared(&Network::None, Path::new("/bin/ls"), &env)
+                .unwrap();
+            let set = command.get_envs().find(|(key, _)| *key == name);
+            assert_eq!(set.and_then(|(_, v)| v?.to_str()), Some("1"), "{env:?}");
+        }
+    }
+
+    /// For a failed restore: whether the box reaches the feed's port, by an
+    /// IPv4 and by an IPv4-mapped address.
+    fn why_not_reached(boxed: &LockedBox, port: u16) -> String {
+        let profile = LockedBox::profile(&Network::Feed(port));
+        let mut said = String::new();
+        for host in ["127.0.0.1", "::ffff:127.0.0.1"] {
+            let mut probe = boxed.command(&profile, Path::new("/usr/bin/nc"));
+            probe.args(["-v", "-z", "-n", "-w", "5", host, &port.to_string()]);
+            said += &format!("{host}: {:?}\n", probe.output());
+        }
+        said
+    }
+
     /// The restore runs no file of the project, and .NET reaches only the feed.
     /// The store of this test has nothing, so nothing leaves this computer.
     #[test]
@@ -1180,8 +1223,13 @@ mod tests {
             panic!("{done:?}")
         };
         assert_ne!(run.exit_code, Some(0));
+        // First, as it says more when the feed cannot be reached.
+        assert!(
+            run.sent > 0,
+            "the feed was not asked: {run:?}\n{}",
+            why_not_reached(&boxed, feed.port())
+        );
         assert!(run.stdout.contains("Made.Up.Nothing"), "{run:?}");
-        assert!(run.sent > 0, "the feed was not asked: {run:?}");
         assert!(!boxed.source_dir().join("ran-in-restore").exists());
     }
 

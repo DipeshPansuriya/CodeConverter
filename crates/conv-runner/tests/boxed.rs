@@ -288,6 +288,7 @@ echo DONE"#,
         "DOTNET_GENERATE_ASPNET_CERTIFICATE",
         "DOTNET_NOLOGO",
         "DOTNET_ROOT",
+        "DOTNET_SYSTEM_NET_DISABLEIPV6",
         "DOTNET_hostBuilder__reloadConfigOnChange",
         "DOTNET_SKIP_FIRST_TIME_EXPERIENCE",
         "HOME",
@@ -818,4 +819,63 @@ fn stopping_the_tool_leaves_nothing_behind() {
         let folder = file.parent().unwrap().parent().unwrap();
         assert!(!folder.exists(), "{signal}: the work folder stayed");
     }
+}
+
+/// `setup-dotnet` and the install script put .NET under a home folder, where no
+/// rule of the system folders lets the path to it be walked.
+#[test]
+fn an_install_of_net_in_a_home_folder_works_in_the_box() {
+    let planted = Planted::new();
+    fs::write(
+        planted.source().join("App.csproj"),
+        r#"<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>"#,
+    )
+    .unwrap();
+    fs::write(
+        planted.source().join("Program.cs"),
+        "System.Console.WriteLine();",
+    )
+    .unwrap();
+    let home = tempfile::tempdir().unwrap();
+    let install = home.path().join(".dotnet");
+    // A copy that shares the disk blocks of the install.
+    let copied = Command::new("/bin/cp")
+        .arg("-Rc")
+        .arg(dotnet_root().unwrap())
+        .arg(&install)
+        .status()
+        .unwrap();
+    assert!(copied.success());
+    let consent = Consent::from_option(true).unwrap();
+    let boxed = LockedBox::new(consent, &planted.source(), &install).unwrap();
+    let build = boxed
+        .run(
+            &Mode::Build,
+            &install.join("dotnet"),
+            &["build", "-m:1", "-nodeReuse:false"],
+            &[],
+            &limits(),
+            &GO,
+        )
+        .unwrap();
+    assert_eq!(
+        build.exit_code,
+        Some(0),
+        "{}\n{}",
+        build.stdout,
+        build.stderr
+    );
+    // The folders above the install are names only.
+    let beside = home.path().canonicalize().unwrap().join("private.txt");
+    fs::write(&beside, "made-up").unwrap();
+    let look = sh(
+        &boxed,
+        &Mode::Build,
+        r#"cat "$1" && echo LEAK; ls "$2" && echo LEAK; echo DONE"#,
+        &[
+            beside.to_str().unwrap(),
+            beside.parent().unwrap().to_str().unwrap(),
+        ],
+    );
+    held(&look);
 }

@@ -117,9 +117,9 @@ fn a_login_hidden_in_a_router_keeps_its_routes_closed() {
         ("app/deps.py", deps),
         ("app/main.py", main),
     ]);
-    let secret = route(&made, "GET /secret");
-    assert!(!secret.1, "{secret:?}");
-    assert!(secret.2.contains("dependency"), "{secret:?}");
+    let guarded = route(&made, "GET /secret");
+    assert!(!guarded.1, "{guarded:?}");
+    assert!(guarded.2.contains("dependency"), "{guarded:?}");
 }
 
 #[test]

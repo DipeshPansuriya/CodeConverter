@@ -259,4 +259,47 @@ mod tests {
         assert_eq!(reply.components[0].total, 0);
         assert!(!reply.components[0].errors.is_empty());
     }
+
+    fn one_component(root: PathBuf, template: Option<String>, path: Option<String>) -> Request {
+        Request {
+            root,
+            compiler: 21,
+            declarations: Vec::new(),
+            emit: true,
+            components: vec![Component {
+                id: "a".into(),
+                template,
+                template_path: path,
+                scope: Vec::new(),
+                scoped: false,
+            }],
+        }
+    }
+
+    #[test]
+    fn a_template_file_is_read_up_to_one_mebibyte() {
+        let project = tempfile::tempdir().unwrap();
+        let root = project.path().canonicalize().unwrap();
+        let text = "<p>a</p>";
+        std::fs::write(root.join("at.html"), text.repeat(1024 * 1024 / text.len())).unwrap();
+        std::fs::write(root.join("over.html"), "a".repeat(1024 * 1024 + 1)).unwrap();
+        let read = |name: &str| {
+            let request = one_component(root.clone(), None, Some(name.into()));
+            read_templates(Path::new("node"), &request).unwrap()
+        };
+        assert!(read("at.html").components[0].errors.is_empty());
+        let over = read("over.html");
+        assert!(over.components[0].errors[0].message.contains("too large"));
+    }
+
+    #[test]
+    fn a_quoted_value_in_the_written_code_has_no_angle_bracket() {
+        let project = tempfile::tempdir().unwrap();
+        let root = project.path().canonicalize().unwrap();
+        let template = "<div title=\"&lt;/script&gt;\"></div>".to_owned();
+        let request = one_component(root, Some(template), None);
+        let reply = read_templates(Path::new("node"), &request).unwrap();
+        let written = format!("{:?}", reply.components[0]);
+        assert!(written.contains("u003C/script"), "{written}");
+    }
 }

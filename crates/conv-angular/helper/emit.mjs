@@ -4,7 +4,10 @@
 class Unsupported extends Error {}
 const no = (why) => { throw new Unsupported(why); };
 const kindOf = (node) => node.constructor.name.replace(/\$\d+$/, '');
-const q = (text) => JSON.stringify(text);
+// A string literal for the written code. `<`, `>` and the two line separators are
+// escaped too, so the literal stays inert wherever the file's text ends up.
+const ESCAPED = { '<': '\\u003C', '>': '\\u003E', '\u2028': '\\u2028', '\u2029': '\\u2029' };
+const q = (text) => JSON.stringify(text).replace(/[<>\u2028\u2029]/g, (c) => ESCAPED[c]);
 const lineOf = (node) => (node.sourceSpan ?? node.startSourceSpan)?.start.line + 1 || 0;
 const RANK = { converted: 0, check: 1, left: 2 };
 
@@ -154,7 +157,6 @@ export function emit(ng, parsed, component, declarations, slotsOf) {
   };
   const fragment = (parts) => (parts.length === 1 && parts[0].startsWith('<') ? parts[0] : `<>${parts.join('\n')}</>`);
   const nodesOf = (nodes, scope) => nodes.map((n) => one(n, scope)).filter(Boolean);
-  const block = (nodes, scope) => fragment(nodesOf(nodes, scope));
   // Its own key, so that no element of one branch is used again by another: Angular destroys a branch.
   const keyed = (nodes, scope) => `<Fragment key="b${++counter}">${nodesOf(nodes, scope).join('\n')}</Fragment>`;
 
@@ -216,7 +218,6 @@ export function emit(ng, parsed, component, declarations, slotsOf) {
       }
       case 'SwitchBlock': {
         const groups = node.groups ?? node.cases.map((c) => ({ cases: [c], children: c.children, own: c }));
-        let out = 'null';
         let fallback = 'null';
         const built = groups.map((group) => {
           const body = keyed(group.children, scope);
@@ -225,7 +226,7 @@ export function emit(ng, parsed, component, declarations, slotsOf) {
           if (group.cases.some((c) => !c.expression)) fallback = body;
           return { tests: group.cases.filter((c) => c.expression).map((c) => `value === ${p(c.expression)}`), body };
         });
-        out = fallback;
+        let out = fallback;
         for (const g of built.reverse()) if (g.tests.length) out = `(${g.tests.join(' || ')}) ? ${g.body} : ${out}`;
         return `{((value: any) => ${out})(${p(node.expression)})}`;
       }
@@ -321,7 +322,6 @@ export function emit(ng, parsed, component, declarations, slotsOf) {
       return '<RouterOutlet parent={ng} />';
     }
     const attrs = [], props = [], classes = [], styles = [], on = [], inputs = [], outputs = [], extra = [];
-    let form;
     let html = false;
     const names = new Set([...node.attributes.map((a) => a.name), ...node.inputs.map((i) => i.name)]);
     const inputType = node.attributes.find((a) => a.name === 'type')?.value;
@@ -329,7 +329,6 @@ export function emit(ng, parsed, component, declarations, slotsOf) {
       if (!current.form) no(`${name} outside a [formGroup]`);
       return current.form;
     };
-    const formOf = node.formGroup;
     for (const a of node.attributes) {
       const name = plainName(a.name);
       if (comp?.inputs.includes(name)) inputs.push(`${q(name)}: ${q(a.value)}`);
@@ -414,7 +413,6 @@ export function emit(ng, parsed, component, declarations, slotsOf) {
     if (tag === 'form' && (names.has('formGroup') || !names.has('action')) && !on.some((o) => o.startsWith('"submit"'))) on.push('"submit": () => false');
     // Angular turns the browser's own checks off on the forms it takes over.
     if (tag === 'form' && (names.has('formGroup') || !names.has('action')) && !names.has('ngNativeValidate')) attrs.push(`${q('novalidate')}: ${q('')}`);
-    if (formOf) form = formOf;
     const spec = [['attrs', attrs], ['props', props], ['classes', classes], ['styles', styles], ['on', on]]
       .filter(([, l]) => l.length).map(([k, l]) => `${k}: {${l.join(', ')}}`).concat(extra);
     if (extra.some((e) => e.startsWith('control:'))) env.check('forms run on the ported form model: check them');

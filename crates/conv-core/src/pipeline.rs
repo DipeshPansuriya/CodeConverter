@@ -1254,7 +1254,7 @@ fn sharing(
     for path in source_code.map(|f| &f.path).collect::<BTreeSet<_>>() {
         if let Some(text) = store.read(path)? {
             let (secrets, handled) = values.written_apart(path, &text);
-            found.secrets.extend(secrets);
+            found.left_in_src.extend(secrets);
             found.handled.extend(handled);
         }
     }

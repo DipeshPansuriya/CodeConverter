@@ -758,7 +758,7 @@ fn a_handler_asks_the_hasher_only_behind_the_account_switch() {
     files.push(("Gate.cs", GATE.to_owned()));
     // Account handlers are opened per database: the source names one.
     files.push(("Data.cs", "using Microsoft.EntityFrameworkCore;\nnamespace App;\npublic class Row { public int Id { get; set; } }\npublic class Data(DbContextOptions<Data> o) : DbContext(o) { public DbSet<Row> Rows => Set<Row>(); }\npublic static class Kept { public static void Add(WebApplicationBuilder b) { b.Services.AddDbContext<Data>(o => o.UseSqlite(\"Data Source=a.db\")); } }\n".to_owned()));
-    let on = crate::csharp::rules::accounts::with_accounts(true, || made(&files));
+    let on = crate::csharp::rules::accounts::with_switch(true, || made(&files));
     for part in [
         "crate::conv_auth::Verified::Rehash",
         "ArgumentNullException",
@@ -769,7 +769,7 @@ fn a_handler_asks_the_hasher_only_behind_the_account_switch() {
     // A3: the program does not start without the key of the old rows.
     let asked = "conv_login_setting(\"PasswordHasher:LegacyKey\");";
     assert!(on.contains(asked), "{on}");
-    let off = crate::csharp::rules::accounts::with_accounts(false, || made(&files));
+    let off = crate::csharp::rules::accounts::with_switch(false, || made(&files));
     assert!(off.contains("not_converted(\"PasswordHasher:LegacyKey is not set\")"));
     assert!(!off.contains(asked));
     assert!(!off.contains("ArgumentNullException") && !off.contains("Verified::Rehash\n        {"));
